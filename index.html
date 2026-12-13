@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#061522">
+  <title>River Masters</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.babylonjs.com/babylon.js"></script>
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div class="topbar">
+    <div class="brand"><span class="mark">RM</span><span>RIVER <b>MASTERS</b></span></div>
+    <div class="top-actions"><button id="soundBtn" class="glass small">SOUND ON</button><button id="cameraBtn" class="glass small">CAMERA</button></div>
+  </div>
+  <div class="hud">
+    <div class="metric"><small>SPEED</small><strong><span id="speed">0</span><i> km/h</i></strong></div>
+    <div class="metric right"><small>RACE DISTANCE</small><strong><span id="distance">0.0</span><i> km</i></strong></div>
+  </div>
+  <div class="race-strip"><span class="live-dot"></span><span id="modeLabel">FREE CRUISE</span><span class="sep">•</span><span id="rivalLabel">RIVAL READY</span></div>
+  <div class="minimap-wrap"><div class="map-title">NAVIGATION <span>● LIVE</span></div><canvas id="minimap" width="240" height="160"></canvas><div class="map-foot">DESTINATION <b id="destination">OPEN WATER</b></div></div>
+  <div class="bottom-hud">
+    <div class="steer-area"><div class="control-label">STEER</div><div id="stick" class="stick"><div class="stick-knob"></div></div></div>
+    <div class="drive-controls"><button id="brake" class="drive brake">BRAKE</button><button id="throttle" class="drive throttle"><span>▲</span><b>THROTTLE</b></button><button id="boost" class="boost">BOOST</button></div>
+  </div>
+  <div class="view-switch"><button data-view="chase" class="active">CHASE</button><button data-view="low">LOW</button><button data-view="top">DRONE</button><button data-view="rival">RIVAL</button></div>
+  <div id="startScreen" class="start-screen">
+    <div class="start-card">
+      <div class="eyebrow">YOUR WATER. YOUR CHALLENGE.</div>
+      <h1>RULE THE<br><em>WATER.</em></h1>
+      <p>Take the helm. Find your line. Own the journey.</p>
+      <div class="mode-grid"><button data-mode="FREE CRUISE">FREE CRUISE<span>Explore the water</span></button><button data-mode="QUICK RACE">QUICK RACE<span>Race the rival</span></button><button data-mode="TIME TRIAL">TIME TRIAL<span>Beat your best</span></button><button data-mode="MARATHON">MARATHON<span>Long-distance challenge</span></button></div>
+      <div class="start-note">FIRST VOYAGE · OCEAN TEST WORLD</div>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
