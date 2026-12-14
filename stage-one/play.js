@@ -2,7 +2,7 @@ import {createState,STAGES,selectPiece,placePiece,returnPiece,startStage} from "
 
 const $=id=>document.getElementById(id);
 const gallery=$("gallery"),board=$("board"),tray=$("tray"),message=$("message");
-const PHOTO_FILES={Lion:"Lion_front_view_portrait.jpg",Tiger:"Tiger_(15931475963).jpg",Elephant:"African_elephant_high_resolution.jpg",Owl:"An_owl_portrait_(52264733713).jpg",Wolf:"Grey_Wolf_Portrait.jpg"};
+const PHOTO_FILES={Lion:"Lion_front_view_portrait.jpg",Palace:"Taj_Mahal_in_March_2004.jpg",Portrait:"Girl_with_a_Pearl_Earring.jpg",Chess:"ChessSet.jpg",City:"New_York_City_at_night_HDR.jpg"};
 const PROGRESS_KEY="echo-water-unlocked-stage-v1";
 let unlocked=1,stageIndex=0,state=null,seconds=0,movesLeft=0,errors=0,clock=null,previewTimer=null,studyClock=null,activeGame=false,autoGallery=null,autoGameGallery=null,artworkUrl="";
 const photoUrl=stage=>"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(PHOTO_FILES[stage.animal])+"?width=1800";
@@ -50,7 +50,7 @@ const FEATURE_GAMES=[
  {id:"picture",title:"Picture Reconstruction",kicker:"MEMORY · 5 STAGES",description:"Study a photograph, watch it break into fragments, then rebuild the image from memory.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Taj_Mahal_in_March_2004.jpg?width=1400"},
  {id:"sliding",title:"Sliding Worlds",kicker:"SLIDING · 3 STAGES",description:"Slide each picture tile through the empty space until the full image returns.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/New_York_City_at_night_HDR.jpg?width=1400"},
  {id:"rotation",title:"Rotation Lab",kicker:"ROTATION · 5 STAGES",description:"Turn each photographic fragment until every part faces the right direction.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Rubiks_cube.jpg?width=1400"},
- {id:"shape",title:"Shape Logic",kicker:"LOGIC · 5 STAGES",description:"Read geometric patterns, colour sequences and visual rules to find the missing piece.",image:""}
+ {id:"shape",title:"Shape Logic",kicker:"LOGIC · 5 STAGES",description:"Read geometric patterns, colour sequences and visual rules to find the missing piece.",image:"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 1200 800%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x2=%271%27 y2=%271%27%3E%3Cstop stop-color=%27%23111c31%27/%3E%3Cstop offset=%271%27 stop-color=%27%233b3155%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%271200%27 height=%27800%27 fill=%27url(%23g)%27/%3E%3Cpath d=%27M600 100 1030 400 600 700 170 400Z%27 fill=%27%23e9bd72%27/%3E%3Ccircle cx=%27600%27 cy=%27400%27 r=%27145%27 fill=%27%237dc8c1%27/%3E%3Cpath d=%27M600 230 760 400 600 570 440 400Z%27 fill=%27%23d78d78%27/%3E%3C/svg%3E"}
 ];
 let featureTimer=null,featureIndex=0,gameRailDirection=1;
 function setFeatured(i){
@@ -87,7 +87,7 @@ gallery.addEventListener("pointerup",()=>{if(document.getElementById("galleryVie
 function openIntro(index){
  if(index+1>unlocked)return;
  stopTimers();stageIndex=index;const stage=STAGES[index],url=stagePhoto(stage);
- $("introImage").src=url;$("introImage").alt=stage.animal+" wildlife photograph";
+ $("introImage").src=url;$("introImage").alt=stage.animal+" photograph";
  $("introPhotoLabel").textContent="STAGE "+String(stage.id).padStart(2,"0")+" · "+stage.name;
  $("introEyebrow").textContent="PICTURE RECONSTRUCTION · STAGE "+String(stage.id).padStart(2,"0");
  $("introTitle").textContent=stage.name.replace(/\b\w/g,c=>c.toUpperCase());
