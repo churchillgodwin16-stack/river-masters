@@ -8,7 +8,7 @@ let unlocked=1,stageIndex=0,state=null,seconds=0,movesLeft=0,errors=0,clock=null
 const photoUrl=stage=>"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(PHOTO_FILES[stage.animal])+"?width=1800";
 function loadProgress(){try{unlocked=Math.max(1,Math.min(STAGES.length,Number(localStorage.getItem(PROGRESS_KEY))||1));}catch{unlocked=1;}}
 function saveProgress(){try{localStorage.setItem(PROGRESS_KEY,String(unlocked));}catch{}}
-function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));window.scrollTo({top:0,behavior:"smooth"});if(id==="galleryView")startGalleryAuto();else stopGalleryAuto();if(id==="homeView")startGameGalleryAuto();else stopGameGalleryAuto();}
+function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.body.classList.toggle("playing",id==="gameView");window.scrollTo({top:0,behavior:"smooth"});if(id==="galleryView")startGalleryAuto();else stopGalleryAuto();if(id==="homeView")startGameGalleryAuto();else stopGameGalleryAuto();}
 function stopTimers(){clearInterval(clock);clearInterval(studyClock);clearTimeout(previewTimer);clock=studyClock=previewTimer=null;}
 function stagePhoto(stage){return photoUrl(stage);}
 function renderGallery(){
@@ -31,7 +31,7 @@ const FEATURE_GAMES=[
  {id:"rotation",title:"Rotation Lab",kicker:"ROTATION · 5 STAGES",description:"Turn each photographic fragment until every part faces the right direction.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/African_elephant_high_resolution.jpg?width=1400"},
  {id:"shape",title:"Shape Logic",kicker:"LOGIC · 5 STAGES",description:"Read the shape and colour pattern, then choose the missing piece.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/An_owl_portrait_(52264733713).jpg?width=1400"}
 ];
-let featureTimer=null,featureIndex=0;
+let featureTimer=null,featureIndex=0,gameRailDirection=1;
 function setFeatured(i){
  featureIndex=i%FEATURE_GAMES.length;const game=FEATURE_GAMES[featureIndex];
  $("featuredGame").dataset.game=game.id;$("featuredImage").src=game.image;
@@ -41,12 +41,13 @@ function setFeatured(i){
 }
 function startGameGalleryAuto(){
  stopGameGalleryAuto();const rail=$("gameGallery");
- if(!rail||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ if(!rail||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;gameRailDirection=1;
  autoGameGallery=setInterval(()=>{
   if(!$("homeView").classList.contains("active")||rail.matches(":hover"))return;
   const end=rail.scrollWidth-rail.clientWidth;if(end<20)return;
-  const next=rail.scrollLeft+rail.clientWidth*.72;
-  if(next>=end-8)rail.scrollTo({left:0,behavior:"smooth"});else rail.scrollTo({left:next,behavior:"smooth"});
+  let next=rail.scrollLeft+gameRailDirection*rail.clientWidth*.55;
+  if(next>=end-4){next=end;gameRailDirection=-1;}else if(next<=4){next=0;gameRailDirection=1;}
+  rail.scrollTo({left:next,behavior:"smooth"});
  },4300);
 }
 function startFeatureRotation(){
@@ -322,7 +323,7 @@ if(gameRail){
  $("featuredGame").addEventListener("click",()=>launchGame($("featuredGame").dataset.game));
 }
 
-$("exitGame").addEventListener("click",()=>{renderGallery();showView("galleryView");});
+$("exitGame").addEventListener("click",()=>showView("homeView"));
 $("slideExit").addEventListener("click",()=>showView("homeView"));
 $("slideStart").addEventListener("click",startSliding);
 $("slideShuffle").addEventListener("click",()=>{slideActive=false;clearInterval(slideClock);startSliding();});
