@@ -47,6 +47,7 @@ function openSliding(index){
  const stage=SLIDE_STAGES[slideIndex];slideImage=stage.image;
  slideTiles=Array.from({length:SLIDE_SIZE*SLIDE_SIZE},(_,i)=>i);
  slideMoves=stage.moves;slideSeconds=stage.time;
+ $("slideTime").textContent=fmt(slideSeconds);
  $("slideTitle").textContent=stage.name.toUpperCase();
  $("slideStage").textContent=String(stage.id).padStart(2,"0");
  $("slideTime").textContent=fmt(slideSeconds);$("slideMoves").textContent=slideMoves;
@@ -127,7 +128,7 @@ function moveSlideTile(position){
  if(!adjacent)return;
  [slideTiles[position],slideTiles[blank]]=[slideTiles[blank],slideTiles[position]];
  slideMoves--;renderSlideBoard();$("slideMoves").textContent=slideMoves;
- if(slideTiles.every((tile,index)=>tile===index)){finishSliding(true,"complete");return;}
+ if(slideTiles[SLIDE_SIZE*SLIDE_SIZE-1]===null&&slideTiles.slice(0,-1).every((tile,index)=>tile===index)){finishSliding(true,"complete");return;}
  if(slideMoves<=0){finishSliding(false,"moves");return;}
 }
 function startSliding(){
