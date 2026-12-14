@@ -152,3 +152,41 @@ background-size:173px 157px,211px 191px,239px 207px,197px 183px,263px 223px;anim
 
 /* Guided first-stage coach and travelling water */
 .tutorial-card{margin:0 auto 12px;max-width:690px;padding:14px 16px;border:1px solid #a9e9dc55;border-radius:14px;background:linear-gradient(120deg,#103b42,#102d35);box-shadow:0 10px 30px #0003}.tutorial-step{font-size:8px;letter-spacing:1.8px;color:#8fe8df;font-weight:800}.tutorial-card strong{display:block;font-family:'Playfair Display',serif;font-size:18px;margin:5px 0}.tutorial-card p{font-size:11px;line-height:1.55;color:#c1d8d0;margin:0 0 10px}.tutorial-next{border:0;background:transparent;color:#f1d28f;font-size:9px;letter-spacing:1.3px;font-weight:800;padding:5px 0}.pipe-water{opacity:0;transition:opacity .2s}.tile.water-active .pipe-water{opacity:1}.completion-stats{font-size:10px;letter-spacing:1.5px;color:#e8f4dc;margin:0 0 16px}.tile.water-active{animation:waterPulse .7s ease-in-out infinite alternate}@keyframes waterPulse{from{filter:brightness(1)}to{filter:brightness(1.24)}}
+
+/* River channel presentation: the board should read as a living watercourse, not a row of blinking blocks. */
+.board-wrap{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(160deg,#183f3d,#102d32 70%,#123b40);padding:13px}
+.board-wrap:before{content:"";position:absolute;z-index:-1;left:-9%;top:36%;width:118%;height:29%;border-radius:50%;background:linear-gradient(180deg,#55f1e7,#138fa0 25%,#087184 68%,#45d8d0);filter:drop-shadow(0 0 18px #3be6e7aa);transform:rotate(-12deg);opacity:.7}
+.board-wrap:after{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 0 45%,#5cf6e733,transparent 28%),radial-gradient(ellipse at 100% 55%,#5cf6e722,transparent 28%),repeating-linear-gradient(120deg,transparent 0 22px,#d8fff20a 23px 24px)}
+.tile{background:linear-gradient(145deg,#41675b,#24483f 70%,#173a38);border:1px solid #b8e5c45c;box-shadow:inset 0 2px 7px #d5fff22b,inset 0 -8px 12px #071f1e88,0 3px 8px #061b1b99}
+.tile.empty{background:linear-gradient(145deg,#31574c,#1b3c37);opacity:.86}
+.pipe-svg{width:94%;height:94%;filter:drop-shadow(0 2px 3px #001b20)}
+.pipe-base{stroke:#b5a17a;stroke-width:24;stroke-linecap:round;stroke-linejoin:round}
+.pipe-water{stroke:#6ff9f0;stroke-width:14;stroke-linecap:round;stroke-linejoin:round;opacity:0;stroke-dasharray:8 13}
+.pipe-core{stroke:#e0fff7;stroke-width:2.4;opacity:.7}
+.tile.water-active .pipe-water{opacity:1;animation:waterTravel .48s linear infinite;filter:drop-shadow(0 0 7px #45f4ff)}
+.tile.water-active{animation:none;box-shadow:inset 0 0 12px #2de8e777,0 0 9px #39e8ec88}
+.tile.water-leak .pipe-water{stroke:#b9ffff;opacity:1}
+.tile.source-tile:before{content:"";position:absolute;inset:-25%;background:radial-gradient(circle,#5cfff4aa,transparent 60%);animation:springGlow 1.8s ease-in-out infinite}
+.source-label{color:#7df5ed}
+.garden-tile{background:linear-gradient(145deg,#b4d67c,#4d9b67)!important}
+@keyframes waterTravel{to{stroke-dashoffset:-42}}
+@keyframes springGlow{50%{opacity:.35;transform:scale(.8)}}
+.stage-rail{grid-column:1/-1;margin:-8px 3.5% 24px;padding:16px 18px;border:1px solid #b8e7c52b;border-radius:17px;background:linear-gradient(110deg,#0b292bc9,#153a37a8);box-shadow:0 15px 38px #0002}
+.rail-heading{display:flex;justify-content:space-between;color:#a9d9c0;font-size:8px;letter-spacing:2px;font-weight:900;margin-bottom:11px}
+.rail-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.rail-stage{min-height:68px;display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;align-items:center;column-gap:9px;padding:9px;border:1px solid #d7f2dc1c;border-radius:11px;background:#ffffff06;opacity:.7}
+.rail-stage b{grid-row:1/3;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:#24544b;color:#c8ebc6;font-family:Georgia,serif}
+.rail-stage span{font-size:8px;letter-spacing:1px;color:#e2f3e5;font-weight:900}
+.rail-stage small{font-size:9px;color:#91b9a7}
+.rail-stage.active{opacity:1;border-color:#a8e8cb88;background:linear-gradient(120deg,#2d756b55,#ffffff08)}
+.journey-path{display:flex;align-items:center;justify-content:center;gap:12px;margin:5px 0 14px;color:#d9eecb}
+.path-spark,.path-lock{font-size:20px;color:#f1d28f;text-shadow:0 0 15px #f2d28f}
+.path-line{width:clamp(50px,14vw,130px);height:3px;background:linear-gradient(90deg,#e4d08b,#67e1bd);border-radius:4px;box-shadow:0 0 12px #7be6c4;animation:pathGrow 1.8s ease-out both}
+.journey-path small{font-size:9px;letter-spacing:1px;color:#c5dfcb}
+.restore-actions{display:flex;flex-direction:column;align-items:center;gap:10px}
+.restore-actions .quiet-btn{background:#ffffff12}
+.compact-help{margin:0 3px 12px;padding:0;color:#a9d2c2;font-size:10px;line-height:1.5}
+.compact-help strong{display:block;color:#f0d393;font-size:8px;letter-spacing:1.5px;margin-bottom:4px}
+.compact-help span{display:block}
+@keyframes pathGrow{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
+@media(max-width:760px){.intro-screen{grid-template-columns:1fr;gap:18px;padding:20px 0 25px}.intro-art{height:42vh;min-height:260px}.intro-copy{max-width:none;padding:0 4%}.intro-copy h1{font-size:48px;margin:12px 0}.intro-copy>p{font-size:12px;margin:8px 0}.stage-meta{margin:12px 0}.stage-rail{margin:0 0 20px;padding:12px}.rail-stage{grid-template-columns:27px 1fr;padding:7px;gap:6px}.rail-stage b{width:26px;height:26px}.rail-stage span{font-size:7px}.rail-stage small{font-size:8px}}
