@@ -296,3 +296,11 @@ background-size:173px 157px,211px 191px,239px 207px,197px 183px,263px 223px;anim
 .tile.garden-tile .tile-symbol{font-size:clamp(22px,4vw,36px);color:#fff0a4;text-shadow:0 0 10px #fff}
 .river-run-line{stroke:#a8fff3;stroke-width:24;stroke-dasharray:5 20;filter:drop-shadow(0 0 8px #20e9ef) drop-shadow(0 0 15px #38d7e9)}
 @media(max-width:760px){.garden-backdrop{object-position:center}.puzzle-hud{margin-bottom:6px}.tile.channel{border-radius:5px}.pipe-base{stroke-width:28}.pipe-water{stroke-width:17}}
+
+.garden-backdrop~.mountain,.garden-backdrop~.tree,.garden-backdrop~.pond,.garden-backdrop~.lotus,.garden-backdrop~.bird,.garden-backdrop~.restore-water{display:none!important}
+.garden-scene:before{background:linear-gradient(180deg,#153e1c12 0%,transparent 50%,#092f1c44 100%)}
+.tile.source-tile:after{content:"";position:absolute;z-index:4;left:-13px;top:38%;width:23px;height:24%;min-height:14px;border:3px solid #b8fff4;border-right:0;border-radius:18px 0 0 18px;background:linear-gradient(180deg,#b9fff4,#24b9d2);box-shadow:0 0 13px #43f6f1;pointer-events:none}
+.board-wrap{overflow:visible}
+.board{position:relative}
+.tile.source-tile{overflow:visible}
+@media(max-width:760px){.tile.source-tile:after{left:-8px;width:15px;border-width:2px}}
