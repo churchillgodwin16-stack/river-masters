@@ -303,7 +303,7 @@ function render(){
  state.tray.forEach(id=>{
   const b=document.createElement("button");b.className="piece"+(state.selected===id?" selected":"");
   b.setAttribute("aria-label","Select picture fragment");b.innerHTML=art(id);b.disabled=!activeGame;
-  b.addEventListener("click",()=>{if(!activeGame)return;selectPiece(state,id);message.textContent=state.selected===null?"Fragment deselected.":"Fragment selected. Now choose where it belongs.";render();});
+  b.addEventListener("click",()=>{if(!activeGame)return;const emptySlot=state.board.findIndex(value=>value===null);if(emptySlot<0)return;selectPiece(state,id);const result=placePiece(state,emptySlot);if(result.ok){movesLeft--;if(result.correct){playMatchSound();message.textContent=result.complete?"Every fragment is home. The photograph is restored.":"Fragment placed in position "+(emptySlot+1)+". Choose the next fragment.";}else{errors++;seconds=Math.max(0,seconds-5);message.textContent="That fragment may not belong here. It is in position "+(emptySlot+1)+". Tap it on the board to return it, or keep building.";}afterMove();}else render();});
   tray.append(b);
  });
  renderHud();
