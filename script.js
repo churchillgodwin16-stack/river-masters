@@ -16,7 +16,7 @@ function showSafeWaterFallback(reason){
   stick.addEventListener('pointermove',e=>{if(drag)move(e);});
   function release(){drag=false;steer=0;knob.style.transform='translate(0,0)';}
   stick.addEventListener('pointerup',release);stick.addEventListener('pointercancel',release);
-  function hold(id,down,up){const el=document.getElementById(id);el.addEventListener('pointerdown',e=>{e.preventDefault();if(el.setPointerCapture)el.setPointerCapture(e.pointerId);down();});const release=e=>{if(e)e.preventDefault();up();};el.addEventListener('pointerup',release);el.addEventListener('pointercancel',release);el.addEventListener('contextmenu',e=>e.preventDefault());}
+  function hold(id,down,up){const el=document.getElementById(id);el.addEventListener('pointerdown',e=>{e.preventDefault();if(el.setPointerCapture)el.setPointerCapture(e.pointerId);el.classList.add('is-held');down();});const release=e=>{if(e)e.preventDefault();el.classList.remove('is-held');up();};el.addEventListener('pointerup',release);el.addEventListener('pointercancel',release);el.addEventListener('contextmenu',e=>e.preventDefault());}
   hold('throttle',()=>throttle=1,()=>throttle=0);hold('brake',()=>brake=true,()=>brake=false);hold('boost',()=>boost=true,()=>boost=false);
   addEventListener('keydown',e=>{if(e.key==='ArrowUp')throttle=1;if(e.key==='ArrowLeft')steer=-1;if(e.key==='ArrowRight')steer=1;if(e.key==='ArrowDown')brake=true;});
   addEventListener('keyup',e=>{if(e.key==='ArrowUp')throttle=0;if(['ArrowLeft','ArrowRight'].includes(e.key))steer=0;if(e.key==='ArrowDown')brake=false;});
