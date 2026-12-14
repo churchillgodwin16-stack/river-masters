@@ -4,11 +4,11 @@ const $=id=>document.getElementById(id);
 const gallery=$("gallery"),board=$("board"),tray=$("tray"),message=$("message");
 const PHOTO_FILES={Lion:"Lion_front_view_portrait.jpg",Tiger:"Tiger_(15931475963).jpg",Elephant:"African_elephant_high_resolution.jpg",Owl:"An_owl_portrait_(52264733713).jpg",Wolf:"Grey_Wolf_Portrait.jpg"};
 const PROGRESS_KEY="echo-water-unlocked-stage-v1";
-let unlocked=1,stageIndex=0,state=null,seconds=0,movesLeft=0,errors=0,clock=null,previewTimer=null,studyClock=null,activeGame=false,autoGallery=null,artworkUrl="";
+let unlocked=1,stageIndex=0,state=null,seconds=0,movesLeft=0,errors=0,clock=null,previewTimer=null,studyClock=null,activeGame=false,autoGallery=null,autoGameGallery=null,artworkUrl="";
 const photoUrl=stage=>"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(PHOTO_FILES[stage.animal])+"?width=1800";
 function loadProgress(){try{unlocked=Math.max(1,Math.min(STAGES.length,Number(localStorage.getItem(PROGRESS_KEY))||1));}catch{unlocked=1;}}
 function saveProgress(){try{localStorage.setItem(PROGRESS_KEY,String(unlocked));}catch{}}
-function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));window.scrollTo({top:0,behavior:"smooth"});if(id==="galleryView")startGalleryAuto();else stopGalleryAuto();}
+function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));window.scrollTo({top:0,behavior:"smooth"});if(id==="galleryView")startGalleryAuto();else stopGalleryAuto();if(id==="homeView")startGameGalleryAuto();else stopGameGalleryAuto();}
 function stopTimers(){clearInterval(clock);clearInterval(studyClock);clearTimeout(previewTimer);clock=studyClock=previewTimer=null;}
 function stagePhoto(stage){return photoUrl(stage);}
 function renderGallery(){
@@ -23,6 +23,11 @@ function renderGallery(){
   card.addEventListener("click",()=>{if(open)openIntro(i);});
   gallery.append(card);
  });
+}
+function stopGameGalleryAuto(){clearInterval(autoGameGallery);autoGameGallery=null;}
+function startGameGalleryAuto(){
+ stopGameGalleryAuto();const rail=$("gameGallery");if(!rail||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ autoGameGallery=setInterval(()=>{if(!document.getElementById("homeView").classList.contains("active")||rail.matches(":hover"))return;const end=rail.scrollWidth-rail.clientWidth;if(end<20)return;const next=rail.scrollLeft+rail.clientWidth*.7;if(next>=end-8)rail.scrollTo({left:0,behavior:"smooth"});else rail.scrollTo({left:next,behavior:"smooth"});},5200);
 }
 function startGalleryAuto(){
  stopGalleryAuto();if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
@@ -181,7 +186,31 @@ function begin(){
 function restartGame(){openGame();}
 $("backGallery").addEventListener("click",()=>{renderGallery();showView("galleryView");});
 $("backHome").addEventListener("click",()=>showView("homeView"));
+
 $("explorePicture").addEventListener("click",()=>{renderGallery();showView("galleryView");});
+const gameRail=$("gameGallery");
+if(gameRail){
+ gameRail.addEventListener("pointerdown",stopGameGalleryAuto);
+ gameRail.addEventListener("touchstart",stopGameGalleryAuto,{passive:true});
+ gameRail.addEventListener("pointerup",()=>{if($("homeView").classList.contains("active"))setTimeout(startGameGalleryAuto,4500);});
+ gameRail.querySelectorAll("[data-game]").forEach(card=>card.addEventListener("click",()=>{
+  const game=card.dataset.game;
+  if(game==="picture"){renderGallery();showView("galleryView");return;}
+  const concepts={
+   sliding:{name:"Sliding Worlds",description:"A photograph is divided into a grid with one open space. Slide neighbouring fragments into that space, plan each move and restore the complete picture. This puzzle family will have its own stages, move limits and difficulty progression."},
+   rotation:{name:"Rotation Lab",description:"Scattered fragments begin facing different directions. Rotate each piece until the image aligns and the full photograph is restored. Later stages can introduce mixed rotations and more complex layouts."},
+   shape:{name:"Shape Logic",description:"Study the outlines, discover which shapes connect and complete increasingly intricate visual patterns. Each stage will introduce new rules and connection challenges."}
+  };
+  const item=concepts[game];if(!item)return;
+  $("modalEyebrow").textContent="ECHO WATER · GAME CONCEPT";
+  $("modalTitle").textContent=item.name;
+  $("resultText").textContent=item.description+" This game type is planned as a separate playable experience with its own stage progression.";
+  $("modalAction").textContent="Back to puzzle collection";
+  $("modalAction").onclick=()=>{$("complete").classList.add("hidden");showView("homeView");};
+  $("complete").classList.remove("hidden");
+ }));
+}
+
 $("exitGame").addEventListener("click",()=>{renderGallery();showView("galleryView");});
 $("startGame").addEventListener("click",openGame);
 $("start").addEventListener("click",begin);
