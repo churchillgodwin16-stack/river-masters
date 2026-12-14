@@ -42,8 +42,8 @@ function refreshFlow(){
   }
  }
  tiles.forEach(t=>{const on=wet.has(key(t.userData.r,t.userData.c));t.userData.waterPieces.forEach(w=>w.visible=on)});
- const finalCell=byCell.get(key(...route[route.length-1]));
- const reached=!!finalCell&&wet.has(key(...route[route.length-1]))&&(finalCell.userData.correctMask&N)!==0;
+ const goalTile=byCell.get(key(...goal));
+ const reached=!!goalTile&&wet.has(key(...goal));
  $('status').textContent=reached?'Water reached the garden inlet. Release it into the garden.':wet.size?'Water has reached '+wet.size+' connected channels. Keep routing it.':'The channels are dry. Find the first connection.';
  return reached
 }
@@ -64,13 +64,15 @@ function resize(){if(!renderer)return;const w=$('scene').clientWidth,h=$('scene'
 function animate(){
  const elapsed=clock.getElapsedTime(),pulse=1.05+Math.sin(elapsed*3.2)*.18;
  mat.water.emissiveIntensity=pulse;
- const active=wet.size>0;
+ let flowing=0;
+ while(flowing<route.length&&wet.has(key(...route[flowing])))flowing++;
+ const active=flowing>0,span=Math.max(1,flowing);
  flowDrops.forEach((drop,i)=>{
-   drop.visible=active&&i<Math.max(1,wet.size*2);
+   drop.visible=active&&i<Math.min(flowDrops.length,flowing*2);
    if(!drop.visible)return;
-   const span=Math.max(1,wet.size),p=((elapsed*.42+i/flowDrops.length)%1)*span;
-   const index=Math.min(route.length-1,Math.floor(p)),fraction=p-index;
-   const a=route[index],b=route[Math.min(index+1,route.length-1)];
+   const p=((elapsed*.42+i/flowDrops.length)%1)*span;
+   const index=Math.min(flowing-1,Math.floor(p)),fraction=p-index;
+   const a=route[index],b=route[Math.min(index+1,flowing-1)];
    const sx=-(cols-1)*.82/2,sz=-(rows-1)*.82/2;
    drop.position.set(sx+(a[1]+(b[1]-a[1])*fraction)*.82,.63,sz+(a[0]+(b[0]-a[0])*fraction)*.82);
  });
