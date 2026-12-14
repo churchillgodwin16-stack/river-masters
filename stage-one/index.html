@@ -472,6 +472,29 @@ body.reviewing .game-controls .secondary{background:linear-gradient(145deg,#f7f9
  #slidingView .slide-board{width:min(100%,480px);margin:7px auto 10px}
 }
 
+
+/* Immersive play: hide stage navigation and let the puzzle dominate the screen. */
+body.sliding-immersive #slidingView .slide-picker-head,
+body.sliding-immersive #slidingView .gallery-shell,
+body.sliding-immersive #slidingView #slideExit{display:none!important}
+body.sliding-immersive #slidingView{min-height:calc(100dvh - 16px);display:flex;flex-direction:column;justify-content:flex-start;padding-top:max(8px,env(safe-area-inset-top))}
+body.sliding-immersive #slidingView .play-top{align-items:center;margin:0 0 8px;padding-right:112px;min-height:44px}
+body.sliding-immersive #slidingView .play-top .eyebrow{display:none}
+body.sliding-immersive #slidingView .play-title{font-size:clamp(17px,5vw,23px);letter-spacing:1.5px}
+body.sliding-immersive #slidingView .hud{margin:0 0 12px;flex-shrink:0}
+body.sliding-immersive #slidingView .slide-controls{position:absolute;top:max(10px,env(safe-area-inset-top));right:12px;z-index:5;margin:0;padding:0}
+body.sliding-immersive #slidingView .slide-controls strong{display:none}
+body.sliding-immersive #slidingView .slide-controls button{min-width:96px;padding:10px 13px}
+body.sliding-immersive #slidingView .slide-board{width:min(100%,calc(100vw - 20px),calc(100dvh - 185px));max-width:none;flex:1 1 auto;min-height:0;max-height:calc(100dvh - 170px);aspect-ratio:1;align-self:center;margin:0 auto}
+body.sliding-immersive #slidingView .slide-tile{min-width:0;min-height:0}
+body.sliding-immersive #slidingView .gallery-hint{display:none}
+@media(max-width:600px){
+ body.sliding-immersive #slidingView{padding-left:10px;padding-right:10px}
+ body.sliding-immersive #slidingView .hud{gap:6px;margin-bottom:10px}
+ body.sliding-immersive #slidingView .stat{padding:8px 5px}
+ body.sliding-immersive #slidingView .slide-board{width:min(calc(100vw - 20px),calc(100dvh - 185px));max-height:calc(100dvh - 170px)}
+}
+
 </style></head><body><main>
 <header class="top"><div class="brand"><i>✦</i>PUZZLE WORLD</div><div class="top-note">PUZZLE COLLECTION</div></header>
 <section id="homeView" class="view active">
