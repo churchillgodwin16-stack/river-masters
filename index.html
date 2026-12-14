@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#061522">
   <title>RIVER MASTERS — River Racing</title>
   <link rel="stylesheet" href="style.css">
-  <script src="https://cdn.babylonjs.com/babylon.js"></script>
+
 </head>
 <body>
   <canvas id="game"></canvas>
@@ -35,6 +35,11 @@
     </div>
   </div>
   <div id="toast" class="toast"></div>
-  <script src="script.js"></script>
+  <script>
+    (function(){
+      function load(src,fail){var s=document.createElement("script");s.src=src;s.onload=function(){var g=document.createElement("script");g.src="script.js";document.body.appendChild(g);};s.onerror=fail;document.head.appendChild(s);}
+      load("https://cdn.babylonjs.com/babylon.js",function(){load("https://cdn.jsdelivr.net/npm/babylonjs@7.54.3/babylon.js",function(){document.getElementById("startScreen").innerHTML="<div class=\"start-card\"><h1>3D ENGINE<br>UNAVAILABLE</h1><p>River Masters could not load its 3D engine. Check your connection and reload.</p></div>";});});
+    })();
+  </script>
 </body>
 </html>
