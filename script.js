@@ -1,4 +1,54 @@
 (() => {
+function showSafeWaterFallback(reason){
+  const base=document.getElementById('game');
+  const layer=document.createElement('canvas');
+  layer.id='water-fallback';
+  Object.assign(layer.style,{position:'fixed',inset:'0',width:'100%',height:'100%',display:'block',zIndex:'0',pointerEvents:'none'});
+  document.body.insertBefore(layer,document.body.firstChild);
+  const c=layer.getContext('2d');
+  const mini=document.getElementById('minimap'),m=mini.getContext('2d');
+  let w=0,h=0,t=0,speed=0,steer=0,throttle=0,brake=false,boost=false;
+  function resize(){w=layer.width=Math.max(1,innerWidth*devicePixelRatio);h=layer.height=Math.max(1,innerHeight*devicePixelRatio);c.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);}
+  resize();addEventListener('resize',resize);
+  const stick=document.getElementById('stick'),knob=stick.querySelector('.stick-knob');let drag=false;
+  function move(e){const r=stick.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,lim=34;steer=Math.max(-1,Math.min(1,dx/lim));knob.style.transform='translate('+Math.max(-lim,Math.min(lim,dx))+'px,0)';}
+  stick.addEventListener('pointerdown',e=>{drag=true;stick.setPointerCapture(e.pointerId);move(e);});
+  stick.addEventListener('pointermove',e=>{if(drag)move(e);});
+  function release(){drag=false;steer=0;knob.style.transform='translate(0,0)';}
+  stick.addEventListener('pointerup',release);stick.addEventListener('pointercancel',release);
+  function hold(id,down,up){const el=document.getElementById(id);el.addEventListener('pointerdown',e=>{e.preventDefault();el.setPointerCapture(e.pointerId);down();});['pointerup','pointercancel','lostpointercapture'].forEach(v=>el.addEventListener(v,up));}
+  hold('throttle',()=>throttle=1,()=>throttle=0);hold('brake',()=>brake=true,()=>brake=false);hold('boost',()=>boost=true,()=>boost=false);
+  addEventListener('keydown',e=>{if(e.key==='ArrowUp')throttle=1;if(e.key==='ArrowLeft')steer=-1;if(e.key==='ArrowRight')steer=1;if(e.key==='ArrowDown')brake=true;});
+  addEventListener('keyup',e=>{if(e.key==='ArrowUp')throttle=0;if(['ArrowLeft','ArrowRight'].includes(e.key))steer=0;if(e.key==='ArrowDown')brake=false;});
+  document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{document.getElementById('modeLabel').textContent=b.dataset.mode;document.getElementById('startScreen').style.display='none';});
+  let last=0;
+  function frame(now){
+    const dt=Math.min((now-last)/1000,.04)||0;last=now;t+=dt;
+    speed=Math.max(0,Math.min(48,speed+throttle*(boost?28:17)*dt-(brake?28:3.8)*dt));
+    const sw=innerWidth,sh=innerHeight,dpr=devicePixelRatio;
+    c.clearRect(0,0,sw,sh);
+    const sky=c.createLinearGradient(0,0,0,sh*.58);sky.addColorStop(0,'#8bc8df');sky.addColorStop(1,'#e3d5b6');c.fillStyle=sky;c.fillRect(0,0,sw,sh);
+    const horizon=sh*.39;
+    c.fillStyle='#315d50';c.beginPath();c.moveTo(0,horizon+18);c.lineTo(sw*.12,horizon-22);c.lineTo(sw*.24,horizon+12);c.lineTo(sw*.39,horizon-30);c.lineTo(sw*.55,horizon+14);c.lineTo(sw*.72,horizon-24);c.lineTo(sw*.9,horizon+8);c.lineTo(sw,horizon-15);c.lineTo(sw,sh);c.lineTo(0,sh);c.fill();
+    const water=c.createLinearGradient(0,horizon,0,sh);water.addColorStop(0,'#2b91ad');water.addColorStop(.45,'#08718f');water.addColorStop(1,'#032d4a');c.fillStyle=water;c.fillRect(0,horizon,sw,sh-horizon);
+    c.save();c.beginPath();c.rect(0,horizon,sw,sh-horizon);c.clip();
+    for(let i=0;i<42;i++){const y=horizon+((i*31+t*(speed*.7+10))%(sh-horizon));const spread=(y-horizon)/(sh-horizon);const x=((i*137+t*(i%2?18:-13))%sw+sw)%sw;c.strokeStyle=i%3?'rgba(190,240,246,.23)':'rgba(255,255,255,.42)';c.lineWidth=.5+spread*2;c.beginPath();c.moveTo(x-8-spread*28,y);c.lineTo(x+8+spread*42,y);c.stroke();}
+    c.restore();
+    const cx=sw/2+steer*sw*.09,by=sh*.73;
+    c.save();c.translate(cx,by);c.rotate(-steer*.12);
+    c.fillStyle='rgba(0,15,25,.35)';c.beginPath();c.ellipse(0,32,sw*.12,18,0,0,Math.PI*2);c.fill();
+    c.fillStyle='#d9e5e9';c.beginPath();c.moveTo(-sw*.095,0);c.lineTo(-sw*.055,-48);c.lineTo(-sw*.026,-92);c.lineTo(0,-116);c.lineTo(sw*.026,-92);c.lineTo(sw*.055,-48);c.lineTo(sw*.095,0);c.lineTo(sw*.07,24);c.lineTo(-sw*.07,24);c.closePath();c.fill();
+    c.fillStyle='#0b344c';c.beginPath();c.moveTo(-sw*.053,-48);c.lineTo(-sw*.026,-91);c.lineTo(0,-108);c.lineTo(sw*.026,-91);c.lineTo(sw*.053,-48);c.closePath();c.fill();
+    c.fillStyle='#1ca7c5';c.fillRect(-sw*.035,-42,sw*.07,10);c.fillStyle='#142d3c';c.fillRect(-sw*.018,-25,sw*.036,22);
+    c.restore();
+    document.getElementById('speed').textContent=Math.round(speed*1.85);
+    document.getElementById('distance').textContent=(t*speed/3600).toFixed(2);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+try {
+
 const canvas=document.getElementById('game'), mini=document.getElementById('minimap'), mctx=mini.getContext('2d');
 const engine=new BABYLON.Engine(canvas,true,{preserveDrawingBuffer:false,stencil:true,antialias:true});
 const scene=new BABYLON.Scene(engine); scene.clearColor=new BABYLON.Color4(.48,.72,.82,1); scene.fogMode=BABYLON.Scene.FOGMODE_EXP2;scene.fogDensity=.0018;scene.fogColor=new BABYLON.Color3(.48,.72,.82);
@@ -48,5 +98,8 @@ scene.onBeforeRenderObservable.add(()=>{
  drawMap();
 });
 function drawMap(){mctx.clearRect(0,0,240,160);mctx.fillStyle='#0a354b';mctx.fillRect(0,0,240,160);mctx.strokeStyle='#4c91a7';mctx.globalAlpha=.35;mctx.lineWidth=1;for(let x=0;x<240;x+=24){mctx.beginPath();mctx.moveTo(x,0);mctx.lineTo(x,160);mctx.stroke();}for(let y=0;y<160;y+=24){mctx.beginPath();mctx.moveTo(0,y);mctx.lineTo(240,y);mctx.stroke();}mctx.globalAlpha=1;const px=120+Math.max(-90,Math.min(90,player.position.x*.18)),py=126; mctx.fillStyle='#59e5ff';mctx.beginPath();mctx.arc(px,py,5,0,Math.PI*2);mctx.fill();mctx.fillStyle='#ff785e';mctx.beginPath();mctx.arc(120+Math.max(-90,Math.min(90,rival.position.x*.18)),Math.max(12,py-(rival.position.z-player.position.z)*.18),4,0,Math.PI*2);mctx.fill();mctx.strokeStyle='#70e9ff';mctx.setLineDash([4,4]);mctx.beginPath();mctx.moveTo(px,py);mctx.lineTo(120,14);mctx.stroke();mctx.setLineDash([]);}
-engine.runRenderLoop(()=>scene.render());window.addEventListener('resize',()=>engine.resize());
+engine.runRenderLoop(()=>{try{scene.render();}catch(err){engine.stopRenderLoop();showSafeWaterFallback(err.message);}});
+engine.onContextLostObservable.add(()=>{engine.stopRenderLoop();showSafeWaterFallback('WebGL context lost');});
+window.addEventListener('resize',()=>engine.resize());
+} catch(err) { console.error('River Masters 3D startup failed:',err); showSafeWaterFallback(err.message); }
 })();
