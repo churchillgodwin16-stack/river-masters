@@ -1,45 +1,21 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-  <meta name="theme-color" content="#061522">
-  <title>RIVER MASTERS — River Racing</title>
-  <link rel="stylesheet" href="style.css">
-
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071c25"><meta name="description" content="Restore forgotten gardens by solving beautiful water-flow puzzles.">
+<title>Echo Water — Restore the gardens</title><link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <canvas id="game"></canvas>
-  <div class="topbar">
-    <div class="brand"><span class="mark">RM</span><span class="brand-title">RIVER <b>MASTERS</b><small>HIGH-SPEED RIVER RACING</small></span></div>
-    <div class="top-actions"><button id="soundBtn" class="glass small">SOUND ON</button><button id="cameraBtn" class="glass small">CAMERA</button></div>
-  </div>
-  <div class="hud">
-    <div class="metric"><small>SPEED</small><strong><span id="speed">0</span><i> km/h</i></strong></div>
-    <div class="metric right"><small>RACE DISTANCE</small><strong><span id="distance">0.0</span><i> km</i></strong></div>
-  </div>
-  <div class="race-strip"><span class="live-dot"></span><span id="modeLabel">FREE CRUISE</span><span class="sep">•</span><span id="rivalLabel">RIVAL READY</span></div>
-  <div class="minimap-wrap"><div class="map-title">NAVIGATION <span>● LIVE</span></div><canvas id="minimap" width="240" height="160"></canvas><div class="map-foot">DESTINATION <b id="destination">OPEN WATER</b></div></div>
-  <div class="bottom-hud">
-    <div class="steer-area"><div class="control-label">STEER</div><div id="stick" class="stick"><div class="stick-knob"></div></div></div>
-    <div class="drive-controls"><button id="brake" class="drive brake">REVERSE</button><button id="throttle" class="drive throttle"><span>▲</span><b>THROTTLE</b></button><button id="boost" class="boost">BOOST</button></div>
-  </div>
-  <div class="view-switch"><button data-view="chase" class="active">CHASE</button><button data-view="low">LOW</button><button data-view="top">DRONE</button><button data-view="rival">RIVAL</button></div>
-  <div id="startScreen" class="start-screen">
-    <div class="start-card">
-      <div class="eyebrow">YOUR WATER. YOUR CHALLENGE.</div>
-      <h1>RULE THE<br><em>WATER.</em></h1>
-      <p>Take the helm. Find your line. Own the journey.</p>
-      <div class="mode-grid"><button data-mode="FREE CRUISE">FREE CRUISE<span>Explore the water</span></button><button data-mode="QUICK RACE">QUICK RACE<span>Race the rival</span></button><button data-mode="TIME TRIAL">TIME TRIAL<span>Beat your best</span></button><button data-mode="MARATHON">MARATHON<span>Long-distance challenge</span></button></div>
-      <div class="start-note">RIVER COURSE · FIRST RUN</div>
-    </div>
-  </div>
-  <div id="toast" class="toast"></div>
-  <script>
-    (function(){
-      function load(src,fail){var s=document.createElement("script");s.src=src;s.onload=function(){var g=document.createElement("script");g.src="script.js";document.body.appendChild(g);};s.onerror=fail;document.head.appendChild(s);}
-      load("https://cdn.babylonjs.com/babylon.js",function(){load("https://cdn.jsdelivr.net/npm/babylonjs@7.54.3/babylon.js",function(){document.getElementById("startScreen").innerHTML="<div class=\"start-card\"><h1>3D ENGINE<br>UNAVAILABLE</h1><p>River Masters could not load its 3D engine. Check your connection and reload.</p></div>";});});
-    })();
-  </script>
-</body>
-</html>
+<body><main id="app">
+<header class="topbar"><a class="brand" href="#"><span class="brand-mark">✦</span><span><strong>ECHO WATER</strong><small>RESTORE WHAT WAS LOST</small></span></a><div class="top-actions"><span class="world-pill"><i></i> GARDEN JOURNEY</span><button id="soundBtn" class="icon-btn">♫</button></div></header>
+<section id="introScreen" class="screen intro-screen">
+<div class="intro-art garden-scene alive" id="introGarden"><div class="sun-glow"></div><div class="mountain mountain-back"></div><div class="mountain mountain-front"></div><div class="tree tree-left"><i></i><b></b></div><div class="tree tree-right"><i></i><b></b></div><div class="pond"><span></span><span></span><span></span></div><div class="lotus lotus-one">✿</div><div class="lotus lotus-two">✿</div><div class="bird bird-one">⌁</div><div class="bird bird-two">⌁</div><div class="scene-caption"><span class="scene-kicker">A MEMORY OF THE GARDEN</span><strong id="introGardenName">THE FORGOTTEN GARDEN</strong><p id="introStory"></p></div></div>
+<div class="intro-copy"><div class="eyebrow"><span class="spark"></span> A WORLD WAITING TO BLOOM</div><h1>Every garden<br>has a <em>story.</em></h1><p id="introPrompt">But something stopped the water. Find the path. Bring life back.</p><div class="stage-meta"><span id="introStage">WORLD 01 · STAGE 01</span><span id="introDifficulty">BEGINNER</span></div><button id="beginBtn" class="primary-btn">ENTER THE GARDEN <span>→</span></button></div>
+</section>
+<section id="gameScreen" class="screen game-screen hidden">
+<div class="game-heading"><div><div class="eyebrow"><span class="spark"></span><span id="worldLabel"></span></div><h2 id="levelTitle"></h2></div><button id="restartBtn" class="quiet-btn">↻ <span>RESTART</span></button></div>
+<div class="game-layout"><section class="puzzle-panel"><div class="puzzle-topline"><span class="source-label"><i class="water-dot"></i> SPRING SOURCE</span><span class="destination-label">GARDEN INLET <i>✿</i></span></div><div class="board-wrap"><div id="board" class="board" role="group" aria-label="Water channel puzzle board"></div></div><div class="board-help"><span>↻</span> TAP A CHANNEL TO ROTATE IT</div><div class="puzzle-actions"><button id="testBtn" class="primary-btn flow-btn">RELEASE THE WATER <span>↗</span></button><button id="hintBtn" class="hint-btn">HINT</button></div></section>
+<aside class="side-panel"><div class="timer-card"><span class="small-label">TIME TO RESTORE</span><strong id="timer">02:00</strong><div class="timer-track"><i id="timerBar"></i></div><small>Plan your route, then release the spring.</small></div><div class="objective-card"><span class="small-label">YOUR MISSION</span><strong>Bring water to the garden</strong><p>Rotate the stone channels until every connection leads from the spring to the garden inlet.</p><div class="objective-icons"><span>◉</span><span>↗</span><span>✿</span></div></div><div class="legend-card"><span class="small-label">CHANNEL GUIDE</span><div><i class="legend-line straight"></i> Straight channel</div><div><i class="legend-line corner"></i> Turning channel</div><div><i class="legend-line tee"></i> Junction</div><div><i class="legend-rock"></i> Blocked stone</div></div></aside></div>
+<div class="game-foot"><span id="moveCount">0 CHANNEL TURNS</span><span>THE GARDEN IS WAITING <b>✧</b></span></div></section>
+<section id="restoreScreen" class="screen restore-screen hidden"><div class="restore-art garden-scene alive restored" id="restoreGarden"><div class="sun-glow"></div><div class="mountain mountain-back"></div><div class="mountain mountain-front"></div><div class="tree tree-left"><i></i><b></b></div><div class="tree tree-right"><i></i><b></b></div><div class="pond"><span></span><span></span><span></span></div><div class="lotus lotus-one">✿</div><div class="lotus lotus-two">✿</div><div class="bird bird-one">⌁</div><div class="bird bird-two">⌁</div><div class="restore-water"></div><div class="restore-message"><span class="eyebrow">YOU BROUGHT IT BACK</span><h1 id="restoreTitle">THE GARDEN<br><em>IS ALIVE.</em></h1><p id="restoreText"></p><div class="stars">✦ ✦ ✦</div><button id="nextBtn" class="primary-btn">NEXT GARDEN <span>→</span></button></div></div></section>
+<div id="message" class="toast" role="status" aria-live="polite"></div><div id="timeoutModal" class="modal hidden"><div class="modal-card"><span class="modal-icon">⌛</span><div class="eyebrow">THE SPRING HAS RUN DRY</div><h2>Time is up.</h2><p>The garden is still waiting. Take another look at the channels and try again.</p><button id="retryBtn" class="primary-btn">TRY THIS STAGE AGAIN <span>↻</span></button></div></div>
+</main><script src="script.js"></script></body></html>
