@@ -24,18 +24,40 @@ function renderGallery(){
   gallery.append(card);
  });
 }
+function stopGalleryAuto(){clearInterval(autoGallery);autoGallery=null;}
 function stopGameGalleryAuto(){clearInterval(autoGameGallery);autoGameGallery=null;}
+
+/* Original Puzo sound design: soft environmental ambience and a clear match chime. */
+let soundContext=null,ambientSource=null,ambientGain=null,soundReady=false;
+function enableGameSound(){
+ if(soundReady)return;
+ const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+ soundContext=new AC();soundContext.resume();soundReady=true;
+ const length=soundContext.sampleRate*3,buffer=soundContext.createBuffer(1,length,soundContext.sampleRate),data=buffer.getChannelData(0);
+ for(let i=0;i<length;i++)data[i]=(Math.random()*2-1)*.22;
+ const noise=soundContext.createBufferSource();noise.buffer=buffer;noise.loop=true;
+ const filter=soundContext.createBiquadFilter();filter.type="lowpass";filter.frequency.value=360;
+ ambientGain=soundContext.createGain();ambientGain.gain.value=.018;
+ noise.connect(filter);filter.connect(ambientGain);ambientGain.connect(soundContext.destination);noise.start();ambientSource=noise;
+}
+function playMatchSound(){
+ if(!soundContext)return;
+ const now=soundContext.currentTime;
+ [660,880,1100].forEach((hz,i)=>{const osc=soundContext.createOscillator(),gain=soundContext.createGain();osc.type="sine";osc.frequency.value=hz;gain.gain.setValueAtTime(.0001,now+i*.055);gain.gain.exponentialRampToValueAtTime(.075,now+i*.055+.025);gain.gain.exponentialRampToValueAtTime(.0001,now+i*.055+.24);osc.connect(gain);gain.connect(soundContext.destination);osc.start(now+i*.055);osc.stop(now+i*.055+.26);});
+}
+document.addEventListener("pointerdown",enableGameSound,{once:true,passive:true});
 const FEATURE_GAMES=[
- {id:"picture",title:"Picture Reconstruction",kicker:"MEMORY · 5 STAGES",description:"Study a photograph, watch it break into fragments, then rebuild the image from memory.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Lion_front_view_portrait.jpg?width=1400"},
- {id:"sliding",title:"Sliding Worlds",kicker:"SLIDING · 3 STAGES",description:"Slide each picture tile through the empty space until the full image returns.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Tiger_(15931475963).jpg?width=1400"},
- {id:"rotation",title:"Rotation Lab",kicker:"ROTATION · 5 STAGES",description:"Turn each photographic fragment until every part faces the right direction.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/African_elephant_high_resolution.jpg?width=1400"},
- {id:"shape",title:"Shape Logic",kicker:"LOGIC · 5 STAGES",description:"Read the shape and colour pattern, then choose the missing piece.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/An_owl_portrait_(52264733713).jpg?width=1400"}
+ {id:"picture",title:"Picture Reconstruction",kicker:"MEMORY · 5 STAGES",description:"Study a photograph, watch it break into fragments, then rebuild the image from memory.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Taj_Mahal_in_March_2004.jpg?width=1400"},
+ {id:"sliding",title:"Sliding Worlds",kicker:"SLIDING · 3 STAGES",description:"Slide each picture tile through the empty space until the full image returns.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/New_York_City_at_night_HDR.jpg?width=1400"},
+ {id:"rotation",title:"Rotation Lab",kicker:"ROTATION · 5 STAGES",description:"Turn each photographic fragment until every part faces the right direction.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Rubiks_cube.jpg?width=1400"},
+ {id:"shape",title:"Shape Logic",kicker:"LOGIC · 5 STAGES",description:"Read geometric patterns, colour sequences and visual rules to find the missing piece.",image:""}
 ];
 let featureTimer=null,featureIndex=0,gameRailDirection=1;
 function setFeatured(i){
  featureIndex=i%FEATURE_GAMES.length;const game=FEATURE_GAMES[featureIndex];
  $("featuredGame").dataset.game=game.id;$("featuredImage").src=game.image;
  $("featuredImage").alt=game.title+" featured game artwork";
+ const preview=$("featurePreviewGrid");if(preview){preview.innerHTML="";for(let n=0;n<12;n++){const tile=document.createElement("span");tile.style.backgroundImage="url('"+(game.image||"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 120 90%27%3E%3Crect width=%27120%27 height=%2790%27 fill=%27%23121e32%27/%3E%3Cpath d=%27M60 8 112 45 60 82 8 45Z%27 fill=%27%23e7bd77%27/%3E%3C/svg%3E")+"')";tile.style.backgroundPosition=(n%4*33.333)+"% "+(Math.floor(n/4)*50)+"%";preview.append(tile);}}
  $("featuredTitle").textContent=game.title;$("featuredKicker").textContent=game.kicker;
  $("featuredDescription").textContent=game.description;
 }
@@ -233,6 +255,7 @@ function render(){
     const result=placePiece(state,slot);
     if(result.ok){
      movesLeft--;
+     if(result.correct)playMatchSound();
      if(!result.correct){errors++;seconds=Math.max(0,seconds-5);message.textContent="Not quite. Five seconds deducted. You can return that fragment, but returning it also costs a move.";}
      else message.textContent=result.complete?"Every fragment is home. The photograph is restored.":"Correct. One more part of the photograph is back in place.";
      afterMove();
