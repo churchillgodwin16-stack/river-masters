@@ -438,6 +438,11 @@ body.reviewing .game-controls .secondary{background:linear-gradient(145deg,#f7f9
  #slidingView .slide-board{width:min(100%,430px);margin-top:10px}
 }
 
+
+#slidingView .slide-picker-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 1px 1px;color:#f0f3f8}
+#slidingView .slide-picker-head strong{font-size:9px;letter-spacing:1.7px;font-weight:950}
+#slidingView .slide-picker-head span{font-size:8px;letter-spacing:1px;font-weight:850;color:#aab7ca}
+
 </style></head><body><main>
 <header class="top"><div class="brand"><i>✦</i>PUZZLE WORLD</div><div class="top-note">PUZZLE COLLECTION</div></header>
 <section id="homeView" class="view active">
@@ -457,9 +462,9 @@ body.reviewing .game-controls .secondary{background:linear-gradient(145deg,#f7f9
 </section>
 </section>
 <section id="slidingView" class="view">
-<div class="play-top"><div><div class="eyebrow">PUZZLE WORLD · SLIDING</div><div class="play-title" id="slideTitle">SLIDING WORLDS</div></div><button class="back" id="slideExit">ALL PUZZLES ×</button></div>
+<div class="play-top"><div><div class="eyebrow">PUZZLE WORLD · SLIDING</div><div class="play-title" id="slideTitle">SLIDING WORLDS</div></div><button class="back" id="slideExit">ALL GAMES ×</button></div>
 <div class="hud"><div class="stat"><span>TIME LEFT</span><strong id="slideTime">02:00</strong></div><div class="stat"><span>MOVES LEFT</span><strong id="slideMoves">80</strong></div><div class="stat"><span>STAGE</span><strong id="slideStage">01</strong></div><div class="stat"><span>BEST</span><strong id="slideBest">—</strong></div></div>
-<div class="gallery-shell"><div class="gallery" id="slideStages" aria-label="Sliding Worlds stages"></div></div><div class="sliding-intro"><img id="slidePhoto" alt="Wildlife puzzle picture"><div><strong>Slide. Think. Restore.</strong><p>Move a tile beside the empty space. Rebuild the picture.</p><button class="primary" id="slideStart">Start puzzle</button><button class="secondary" id="slideShuffle">New shuffle</button></div></div>
+<div class="slide-picker-head"><strong>CHOOSE YOUR PICTURE</strong><span>17 WORLDS · SWIPE ↔</span></div><div class="gallery-shell"><div class="gallery" id="slideStages" aria-label="Choose from 17 Sliding Worlds pictures"></div></div><div class="sliding-intro"><img id="slidePhoto" alt="Wildlife puzzle picture"><div><strong>Slide. Think. Restore.</strong><p>Move a tile beside the empty space. Restore the picture.</p><button class="primary" id="slideStart">Start puzzle</button><button class="secondary" id="slideShuffle">New shuffle</button></div></div>
 <div class="slide-board" id="slideBoard" aria-label="Sliding picture puzzle"></div>
 <div class="gallery-hint" id="slideMessage">Tap a tile next to the empty space.</div>
 </section>
