@@ -10,3 +10,29 @@
 .dead-preview .tree i,.dead-preview .tree b{background:radial-gradient(circle at 35% 30%,#817c61,#4b4d3c 70%,#343b32);box-shadow:none}
 .dead-preview .bird{opacity:0;transition:opacity .6s}
 .dead-preview .pond span{animation:none;opacity:0}
+
+/* Echo Water polish pass: tactile stone, luminous water and restorative atmosphere */
+.tile.channel{transition:transform .22s cubic-bezier(.2,.8,.2,1),filter .22s,box-shadow .22s}
+.pipe-svg{transition:transform .24s cubic-bezier(.2,.8,.2,1)}
+.tile.channel:focus-visible{outline:3px solid #e7f6b1;outline-offset:2px;z-index:2}
+.tile.channel:hover{filter:brightness(1.13)}
+.tile.water-active{animation:waterPulse .65s ease-in-out infinite alternate}
+.tile.water-active .pipe-water{stroke-dasharray:13 7;animation:waterTravel .48s linear infinite}
+.tile.goal.water-active{background:linear-gradient(145deg,#d5e98c,#66b98a);box-shadow:0 0 25px #b5f7a9}
+.hint-pulse{outline:3px solid #ffe39b!important;outline-offset:-3px;animation:hintGlow .55s ease-in-out 2}
+.flow-btn:disabled{opacity:.75;filter:saturate(.75);cursor:wait}
+.restore-art .sun-glow{width:360px;height:360px;top:4%;left:calc(50% - 180px);background:#fff5b8bb;filter:blur(55px);animation:sunBloom 2.5s ease-out both}
+.restore-art .pond{height:38%;background:linear-gradient(180deg,#75f1d7,#1ba9a1 55%,#075b68)}
+.restore-art .tree{filter:drop-shadow(0 8px 12px #082f2766)}
+.restore-art .lotus{z-index:5}
+.restore-art .bird{z-index:5;color:#efffe4;text-shadow:0 0 10px #fff}
+.restore-water{z-index:4;mix-blend-mode:screen;opacity:.62}
+.scene-caption{box-shadow:0 12px 35px #06231e33}
+.intro-art .tree-left{left:2%;width:29%}.intro-art .tree-right{right:1%;width:32%}
+.intro-art .lotus-one{left:39%;bottom:19%}.intro-art .lotus-two{left:72%;bottom:13%}
+.board-help{user-select:none}
+@keyframes waterPulse{from{filter:brightness(1)}to{filter:brightness(1.28)}}
+@keyframes waterTravel{to{stroke-dashoffset:-20}}
+@keyframes hintGlow{50%{box-shadow:0 0 24px #ffe39b;filter:brightness(1.4)}}
+@keyframes sunBloom{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
