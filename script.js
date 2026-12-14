@@ -133,7 +133,7 @@ const player=new BABYLON.TransformNode('player',scene);parts.forEach(x=>x.parent
 const rival=player.clone('rival');rival.position.set(7,0,42);rival.scaling.setAll(.88);const rivalMat=new BABYLON.StandardMaterial('rivalmat',scene);rivalMat.diffuseColor=new BABYLON.Color3(.9,.23,.12);rival.getChildMeshes().forEach(x=>{x.material=rivalMat});
 function island(x,z,s=1){const land=BABYLON.MeshBuilder.CreateCylinder('island',{height:3*s,diameter:22*s,tessellation:7},scene);land.position.set(x,1.0*s,z);const mat=new BABYLON.StandardMaterial('landmat',scene);mat.diffuseColor=new BABYLON.Color3(.19,.34,.24);land.material=mat;for(let i=0;i<9;i++){const t=BABYLON.MeshBuilder.CreateCylinder('tree',{height:4*s,diameterTop:0,diameterBottom:1.8*s,tessellation:6},scene);t.position.set(x+(Math.random()-.5)*17*s,3*s,z+(Math.random()-.5)*17*s);const tm=new BABYLON.StandardMaterial('treemat',scene);tm.diffuseColor=new BABYLON.Color3(.08,.25,.15);t.material=tm;}}
 // Keep this first river course clear; islands will be introduced as mapped obstacles later.
-const boats=[];let speed=0,steer=0,throttle=0,braking=false,boosting=false,mode='FREE CRUISE',elapsed=0,distance=0,view='chase',soundOn=true,engineSound=null;
+const boats=[];let speed=0,steer=0,throttle=0,reversing=false,boosting=false,mode='FREE CRUISE',elapsed=0,distance=0,view='chase',soundOn=true,engineSound=null;
 let audioCtx=null,osc=null,gain=null;
 function startAudio(){if(audioCtx||!soundOn)return;try{audioCtx=new(window.AudioContext||window.webkitAudioContext)();osc=audioCtx.createOscillator();gain=audioCtx.createGain();osc.type='sawtooth';osc.frequency.value=55;gain.gain.value=.012;osc.connect(gain);gain.connect(audioCtx.destination);osc.start();engineSound=true;}catch(e){}}
 function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1800)}
@@ -147,21 +147,28 @@ function moveStick(e){const r=stick.getBoundingClientRect(),cx=r.left+r.width/2,
 stick.addEventListener('pointerdown',e=>{dragging=true;stick.setPointerCapture(e.pointerId);moveStick(e);});stick.addEventListener('pointermove',e=>{if(dragging)moveStick(e);});function release(){dragging=false;steer=0;knob.style.transform='translate(0,0)';}stick.addEventListener('pointerup',release);stick.addEventListener('pointercancel',release);stick.addEventListener('lostpointercapture',release);
 const th=document.getElementById('throttle'),br=document.getElementById('brake'),bo=document.getElementById('boost');
 function hold(el,down,up){el.addEventListener('pointerdown',e=>{e.preventDefault();if(el.setPointerCapture)el.setPointerCapture(e.pointerId);down();});const release=e=>{if(e)e.preventDefault();up();};el.addEventListener('pointerup',release);el.addEventListener('pointercancel',release);el.addEventListener('contextmenu',e=>e.preventDefault());}
-hold(th,()=>throttle=1,()=>throttle=0);hold(br,()=>braking=true,()=>braking=false);hold(bo,()=>boosting=true,()=>boosting=false);
-window.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='w')throttle=1;if(e.key==='ArrowLeft'||e.key==='a')steer=-1;if(e.key==='ArrowRight'||e.key==='d')steer=1;if(e.key==='ArrowDown'||e.key==='s')braking=true;});window.addEventListener('keyup',e=>{if(['ArrowUp','w'].includes(e.key))throttle=0;if(['ArrowLeft','a','ArrowRight','d'].includes(e.key))steer=0;if(['ArrowDown','s'].includes(e.key))braking=false;});
-const wakeMat=new BABYLON.StandardMaterial('wake',scene);wakeMat.diffuseColor=new BABYLON.Color3(.75,.94,1);wakeMat.alpha=.26;
+hold(th,()=>{throttle=1;reversing=false;},()=>throttle=0);hold(br,()=>{reversing=true;throttle=0;},()=>reversing=false);hold(bo,()=>boosting=true,()=>boosting=false);
+window.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='w')throttle=1;if(e.key==='ArrowLeft'||e.key==='a')steer=-1;if(e.key==='ArrowRight'||e.key==='d')steer=1;if(e.key==='ArrowDown'||e.key==='s')reversing=true;});window.addEventListener('keyup',e=>{if(['ArrowUp','w'].includes(e.key))throttle=0;if(['ArrowLeft','a','ArrowRight','d'].includes(e.key))steer=0;if(['ArrowDown','s'].includes(e.key))reversing=false;});
+const wakeMat=new BABYLON.StandardMaterial('wake',scene);wakeMat.diffuseColor=new BABYLON.Color3(.78,.94,1);wakeMat.emissiveColor=new BABYLON.Color3(.12,.22,.27);wakeMat.alpha=.48;wakeMat.specularColor=new BABYLON.Color3(.8,.95,1);
+const wakeLeft=BABYLON.MeshBuilder.CreateLines('wake-left',{points:[new BABYLON.Vector3(-.7,.04,-2),new BABYLON.Vector3(-1.3,.03,-5),new BABYLON.Vector3(-2.4,.02,-9),new BABYLON.Vector3(-3.8,.01,-14)],updatable:true},scene);
+const wakeRight=BABYLON.MeshBuilder.CreateLines('wake-right',{points:[new BABYLON.Vector3(.7,.04,-2),new BABYLON.Vector3(1.3,.03,-5),new BABYLON.Vector3(2.4,.02,-9),new BABYLON.Vector3(3.8,.01,-14)],updatable:true},scene);
+wakeLeft.color=new BABYLON.Color3(.72,.92,1);wakeRight.color=new BABYLON.Color3(.72,.92,1);wakeLeft.alpha=.7;wakeRight.alpha=.7;
 let waveTime=0;
 scene.onBeforeRenderObservable.add(()=>{
  const dt=Math.min(engine.getDeltaTime()/1000,.04);elapsed+=dt;waveTime+=dt;
- const accel=throttle*(boosting?38:26);speed+=accel*dt;if(braking)speed-=34*dt;else if(!throttle)speed-=Math.sign(speed)*Math.min(Math.abs(speed),4*dt);speed=Math.max(-16,Math.min(speed,boosting?52:42));
+ const accel=throttle*(boosting?38:26);if(throttle)speed=Math.min(boosting?52:42,speed+accel*dt);else if(reversing)speed=Math.max(-16,speed-22*dt);else speed-=Math.sign(speed)*Math.min(Math.abs(speed),5*dt);
  const turnFactor=.34+Math.abs(speed)/110;player.rotation.y+=steer*turnFactor*dt*1.15*(speed<0?-1:1);
  const nextX=player.position.x+Math.sin(player.rotation.y)*speed*dt*.58;
  const nextZ=player.position.z+Math.cos(player.rotation.y)*speed*dt*.58;
  const riverCenter=riverCenterX(nextZ),edge=Math.abs(nextX-riverCenter);
  if(edge>19){speed=0;player.rotation.y=Math.atan2(riverCenter-nextX,1);player.position.x=riverCenter+Math.sign(nextX-riverCenter)*19;if(!player._bankHit||elapsed-player._bankHit>1.5){toast('RIVER BANK — TURN BACK');player._bankHit=elapsed;}}
  else{player.position.x=nextX;player.position.z=nextZ;}
- player.position.y=Math.sin(waveTime*2.2+player.position.z*.025)*.10;player.rotation.z=-steer*Math.min(speed/80,.45)*.10;player.rotation.x=Math.sin(waveTime*1.7)*.018;
- distance+=speed*dt/3600;document.getElementById('speed').textContent=Math.round(Math.abs(speed)*2.05);document.getElementById('distance').textContent=distance.toFixed(2);
+ player.position.y=Math.sin(waveTime*1.5+player.position.z*.012)*.035;player.rotation.z=-steer*Math.min(Math.abs(speed)/80,.45)*.10;player.rotation.x=Math.sin(waveTime*1.2)*.009;
+ const wakeLength=2+Math.min(Math.abs(speed)*.19,10),wakeSpread=.7+Math.min(Math.abs(speed)*.055,2.2);
+ const wakePoints=(side)=>{const pts=[];for(let i=0;i<4;i++){const t=i/3,d=2+t*wakeLength,spread=.7+t*wakeSpread;pts.push(new BABYLON.Vector3(Math.sin(player.rotation.y)*-d+Math.cos(player.rotation.y)*side*spread,player.position.y+.035-t*.008,player.position.z-Math.cos(player.rotation.y)*d+Math.sin(player.rotation.y)*side*spread));}return pts;};
+ BABYLON.MeshBuilder.CreateLines('wake-left',{points:wakePoints(-1),instance:wakeLeft});BABYLON.MeshBuilder.CreateLines('wake-right',{points:wakePoints(1),instance:wakeRight});
+ wakeLeft.isVisible=Math.abs(speed)>2;wakeRight.isVisible=Math.abs(speed)>2;
+ distance+=Math.max(0,speed)*dt/3600;document.getElementById('speed').textContent=Math.round(Math.abs(speed)*2.05);document.getElementById('distance').textContent=distance.toFixed(2);
  const rivalSpeed=25+Math.sin(elapsed*.35)*3;rival.position.z+=rivalSpeed*dt*.42;rival.position.x=7+Math.sin(elapsed*.12)*5;rival.rotation.y=Math.sin(elapsed*.12)*.13;
  const gap=Math.round((rival.position.z-player.position.z)*2.4);document.getElementById('rivalLabel').textContent=gap>=0?'RIVAL '+gap+' m AHEAD':'RIVAL '+Math.abs(gap)+' m BEHIND';
 
