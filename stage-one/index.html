@@ -503,7 +503,8 @@ body.sliding-immersive #slidingView .slide-controls{position:static;order:-1;dis
 body.sliding-immersive #slidingView .slide-controls strong{display:block!important;font-size:11px;letter-spacing:1.5px;color:#e9edf5}
 body.sliding-immersive #slidingView .slide-controls button{position:static;min-width:100px;margin:0;padding:10px 15px}
 body.sliding-immersive #slidingView .hud{order:0;margin:0 0 12px;flex-shrink:0}
-body.sliding-immersive #slidingView .slide-board{order:1;width:min(calc(100vw - 20px),calc(100dvh - 160px));height:auto;max-width:none;max-height:none;flex:1 1 auto;min-height:0;aspect-ratio:1;align-self:center;margin:0 auto}
+body.sliding-immersive #slidingView{width:100%;box-sizing:border-box;align-items:stretch}
+body.sliding-immersive #slidingView .slide-board{order:1;display:grid;width:min(calc(100vw - 32px),calc(100dvh - 190px),480px);height:auto;max-width:480px;max-height:none;flex:0 0 auto;min-width:0;min-height:0;aspect-ratio:1;align-self:center;justify-self:center;position:relative;left:auto;right:auto;transform:none;margin:0 auto}
 body.sliding-immersive #slidingView .gallery-hint{display:none}
 @media(max-width:600px){
  body.sliding-immersive #slidingView .slide-controls{margin-bottom:10px}
@@ -512,7 +513,7 @@ body.sliding-immersive #slidingView .gallery-hint{display:none}
  body.sliding-immersive #slidingView .stat{padding:7px 5px}
  body.sliding-immersive #slidingView .stat span{font-size:7px;letter-spacing:1px}
  body.sliding-immersive #slidingView .stat strong{font-size:16px}
- body.sliding-immersive #slidingView .slide-board{width:min(calc(100vw - 16px),calc(100dvh - 145px))}
+ body.sliding-immersive #slidingView .slide-board{width:min(calc(100vw - 32px),calc(100dvh - 190px),480px);margin-left:auto!important;margin-right:auto!important}
 }
 
 </style></head><body><main>
