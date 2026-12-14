@@ -168,7 +168,19 @@ scene.onBeforeRenderObservable.add(()=>{
  if(gain&&osc){osc.frequency.setTargetAtTime(48+speed*2.4,audioCtx.currentTime,.08);gain.gain.setTargetAtTime(soundOn?.009:0,audioCtx.currentTime,.1);}
  drawMap();
 });
-function drawMap(){mctx.clearRect(0,0,240,160);mctx.fillStyle='#0a354b';mctx.fillRect(0,0,240,160);mctx.strokeStyle='#4c91a7';mctx.globalAlpha=.35;mctx.lineWidth=1;for(let x=0;x<240;x+=24){mctx.beginPath();mctx.moveTo(x,0);mctx.lineTo(x,160);mctx.stroke();}for(let y=0;y<160;y+=24){mctx.beginPath();mctx.moveTo(0,y);mctx.lineTo(240,y);mctx.stroke();}mctx.globalAlpha=1;const px=120+Math.max(-90,Math.min(90,player.position.x*.18)),py=126; mctx.fillStyle='#59e5ff';mctx.beginPath();mctx.arc(px,py,5,0,Math.PI*2);mctx.fill();mctx.fillStyle='#ff785e';mctx.beginPath();mctx.arc(120+Math.max(-90,Math.min(90,rival.position.x*.18)),Math.max(12,py-(rival.position.z-player.position.z)*.18),4,0,Math.PI*2);mctx.fill();mctx.strokeStyle='#70e9ff';mctx.setLineDash([4,4]);mctx.beginPath();mctx.moveTo(px,py);mctx.lineTo(120,14);mctx.stroke();mctx.setLineDash([]);}
+function drawMap(){
+ mctx.clearRect(0,0,240,160);
+ mctx.fillStyle='#20372d';mctx.fillRect(0,0,240,160);
+ mctx.lineCap='round';mctx.lineJoin='round';
+ function riverPath(offset=0){mctx.beginPath();for(let z=player.position.z+260;z>=player.position.z-105;z-=8){const x=120+(riverCenterX(z)-player.position.x)*.43+offset;const y=130-(z-player.position.z)*.34;if(z===player.position.z+260)mctx.moveTo(x,y);else mctx.lineTo(x,y);}}
+ riverPath();mctx.strokeStyle='#8c9870';mctx.lineWidth=61;mctx.stroke();
+ riverPath();mctx.strokeStyle='#167b9a';mctx.lineWidth=53;mctx.stroke();
+ riverPath();mctx.strokeStyle='rgba(155,225,235,.24)';mctx.lineWidth=1.5;mctx.stroke();
+ const ry=130-(rival.position.z-player.position.z)*.34,rx=120+(rival.position.x-player.position.x)*.43;
+ mctx.fillStyle='#ff765f';mctx.beginPath();mctx.arc(rx,ry,4,0,Math.PI*2);mctx.fill();
+ mctx.fillStyle='#fff';mctx.beginPath();mctx.moveTo(120,119);mctx.lineTo(114,134);mctx.lineTo(126,134);mctx.closePath();mctx.fill();
+ mctx.strokeStyle='rgba(255,255,255,.55)';mctx.lineWidth=1;mctx.strokeRect(1,1,238,158);
+}
 engine.runRenderLoop(()=>{try{scene.render();}catch(err){engine.stopRenderLoop();showSafeWaterFallback(err.message);}});
 engine.onContextLostObservable.add(()=>{engine.stopRenderLoop();showSafeWaterFallback('WebGL context lost');});
 window.addEventListener('resize',()=>engine.resize());
