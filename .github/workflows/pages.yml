@@ -2,7 +2,7 @@ name: Deploy Echo Water to GitHub Pages
 
 on:
   push:
-    branches: ["main", "echo-water-mobile-3d"]
+    branches: ["main", "echo-water-mobile-3d", "echo-water-stage-one-redesign"]
   workflow_dispatch:
 
 permissions:
