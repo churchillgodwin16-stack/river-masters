@@ -1,95 +1,84 @@
 <!doctype html>
-<html lang="en">
-<head>
+<html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#07101d"><title>Echo Water — Rebuild What Was Broken</title>
+<meta name="theme-color" content="#fbfaf7"><title>Echo Water — Rebuild What Was Broken</title>
 <style>
-:root{color-scheme:dark;--bg:#07101d;--panel:#101e30;--line:#7894b455;--gold:#f3c879;--muted:#9aabc0;--white:#f4f6fb}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom);overflow-x:hidden;color:var(--white);font:15px system-ui,-apple-system,sans-serif;background:radial-gradient(ellipse at 50% -18%,#42618b 0,#1b3150 26%,#0c1b30 58%,#050b16 100%);background-attachment:fixed}
-body:before,body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1}
-body:before{background:radial-gradient(circle at 12% 30%,#72c8ff18 0 1px,transparent 2px),radial-gradient(circle at 83% 18%,#f7d99a22 0 1px,transparent 2px),radial-gradient(circle at 72% 76%,#70e4d51c 0 1px,transparent 2px),radial-gradient(circle at 24% 84%,#a4c7ff1c 0 1px,transparent 2px);background-size:190px 190px,240px 240px,280px 280px,330px 330px}
-body:after{inset:-20%;background:radial-gradient(ellipse at 20% 45%,#3975a51b,transparent 38%),radial-gradient(ellipse at 80% 55%,#9b6c3b13,transparent 35%);filter:blur(24px)}
-main{width:min(100%,980px);margin:auto;padding:9px 0 30px}
-.top{display:flex;justify-content:space-between;align-items:center;padding:7px 3px 12px;border-bottom:1px solid #ffffff1b}
-.brand{font-size:12px;letter-spacing:3px;font-weight:900}.brand b{color:var(--gold);text-shadow:0 0 15px #f3c87988}.stage-tag{font-size:9px;color:#a9bfd8;letter-spacing:1.7px}
-.mission-deck{display:grid;grid-template-columns:minmax(142px,.78fr) minmax(0,1.22fr);gap:12px;align-items:stretch;margin:13px 0 12px}
-.deck-tools{min-width:0;padding:4px 2px;display:flex;flex-direction:column;justify-content:center}
-h1{font-size:clamp(21px,4.5vw,35px);line-height:1.02;letter-spacing:-1.3px;margin:0 0 7px}
-.intro{color:#aebfd3;font-size:11px;line-height:1.5;margin:0 0 12px}
-.worlds{display:grid;grid-template-columns:1fr;gap:6px;margin:0 0 10px}
-.world{width:100%;border:1px solid #8ba8ca44;border-radius:10px;background:linear-gradient(130deg,#1a2b42d9,#0b1728d9);color:#b9c9dc;padding:8px 9px;text-align:left;box-shadow:0 5px 16px #0003}
-.world strong{display:block;font-size:9px;letter-spacing:.5px}.world small{display:block;color:#8b9fb8;font-size:8px;margin-top:3px}
-.world.active{border-color:#eac47a;background:linear-gradient(140deg,#594525aa,#17273bdc);color:#fff1d0;box-shadow:0 0 18px #eac47a20}
-.world.locked{opacity:.55}
-.hud{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0 0 9px}
-.stat{padding:7px 8px;border:1px solid #8da9ca33;border-radius:9px;background:linear-gradient(145deg,#172a41bd,#0a1728d9);box-shadow:inset 0 1px #ffffff0b,0 6px 14px #0002}
-.stat span{display:block;font-size:7px;letter-spacing:1.2px;color:#9eb2cb}.stat strong{display:block;font-size:15px;margin-top:2px;font-variant-numeric:tabular-nums}
-.controls{display:flex;gap:6px;flex-wrap:wrap;margin:0}.action{border:1px solid #7189a877;border-radius:30px;background:linear-gradient(140deg,#1c3049,#101e31);color:#e7edf7;padding:9px 11px;font:800 9px system-ui;letter-spacing:.4px;box-shadow:0 6px 15px #0003}
-.action.primary{background:linear-gradient(110deg,#f6d99d,#dba94f);border:0;color:#241b0d;box-shadow:0 5px 18px #dba94f33}.action:disabled{opacity:.4}
-.preview-wrap{position:relative;width:100%;max-width:560px;margin:auto;aspect-ratio:1.2;border-radius:16px;overflow:hidden;background:#13243a;border:1px solid #a9c9e45c;box-shadow:0 15px 35px #0008,0 0 28px #79b9ed18,inset 0 1px #ffffff33}
-#previewArt{width:100%;height:100%;display:block;object-fit:cover}
-.preview-caption{position:absolute;left:0;right:0;bottom:0;padding:25px 9px 9px;text-align:center;font-size:8px;font-weight:800;letter-spacing:1.8px;background:linear-gradient(transparent,#07101dee);color:#f4e4c2}
-.preview-wrap.shattering{animation:breakAway .8s ease-in forwards;transform-origin:center}
-@keyframes breakAway{0%{filter:brightness(1)}35%{filter:brightness(1.7)}100%{opacity:0;transform:scale(.92) rotate(-2deg);filter:blur(5px)}}
-.arena{border:1px solid #829fbd55;border-radius:19px;background:linear-gradient(145deg,#172b43dc,#0a1728eF);padding:12px;box-shadow:0 20px 55px #0008,inset 0 1px #ffffff0c;backdrop-filter:blur(12px)}
-.arena-head{display:flex;justify-content:space-between;align-items:center;font-size:9px;font-weight:800;letter-spacing:1.6px;color:#c1d1e4;margin:1px 2px 10px}
-.phase{color:var(--gold);text-shadow:0 0 12px #f3c87955}
-.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;width:min(100%,430px);aspect-ratio:1.2;margin:auto;background:linear-gradient(145deg,#091321,#14253a);padding:5px;border-radius:13px;border:1px solid #91abc533;box-shadow:0 12px 32px #0006,inset 0 0 22px #0007}
-.slot{position:relative;min-width:0;aspect-ratio:1.2;border:1px dashed #91a9c466;border-radius:5px;background:linear-gradient(145deg,#192b40,#0c192a);padding:0;overflow:hidden}
-.slot.filled{border:1px solid #e6c77c99;box-shadow:inset 0 0 0 1px #fff2,0 0 10px #d8b66a20;animation:pieceSnap .22s ease-out}
-.slot.wrong{border-color:#ff777b;box-shadow:inset 0 0 0 2px #ff777b,0 0 16px #ff454566}
-@keyframes pieceSnap{0%{transform:scale(.86);filter:brightness(1.8)}100%{transform:scale(1);filter:brightness(1)}}
-.slot.selected{outline:2px solid var(--gold);outline-offset:-2px}.slot .piece-art{width:100%;height:100%;display:block}
-.slot-num{position:absolute;top:3px;left:4px;font-size:8px;color:#91a4bd}
-.tray-title{display:flex;justify-content:space-between;align-items:center;margin:14px 2px 8px;color:#c1d1e4;font-size:9px;letter-spacing:1.5px}.tray-title small{color:#91a5bd;letter-spacing:.4px}
-.tray{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:min(100%,430px);margin:auto}
-.piece{aspect-ratio:1.2;min-width:0;border:1px solid #8da5c477;border-radius:8px;background:#263b54;padding:0;overflow:hidden;box-shadow:0 4px 12px #0006;touch-action:manipulation}
-.piece.selected{outline:2px solid var(--gold);outline-offset:1px;transform:translateY(-2px);box-shadow:0 0 18px #e9bd6a55}.piece.used{visibility:hidden;pointer-events:none}.piece svg{width:100%;height:100%;display:block}
-.message{margin-top:12px;padding:11px 13px;border-left:2px solid var(--gold);border-radius:0 9px 9px 0;background:#091626c9;color:#c4d0df;font-size:11px;line-height:1.5;min-height:42px}
-.overlay{position:fixed;inset:0;z-index:5;background:#050912ed;display:grid;place-items:center;padding:22px}
-.modal{width:min(100%,430px);border:1px solid #9b8050;border-radius:20px;background:linear-gradient(145deg,#1d2b3e,#101827);padding:22px;text-align:center;box-shadow:0 25px 80px #000b}
-.modal h2{font-size:27px;margin:8px 0}.modal p{color:#b6c3d4;font-size:13px;line-height:1.6}.modal .action{margin-top:9px}.hidden{display:none!important}
-.shatter-layer{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);z-index:2;pointer-events:none}
-.shard{overflow:hidden;animation:shardFly .95s cubic-bezier(.2,.7,.2,1) forwards;border:1px solid #f4d18b55}
-.shard svg{width:100%;height:100%;display:block}
+:root{color-scheme:light;--ink:#202536;--muted:#758095;--gold:#d89a36;--red:#c65b42;--line:#e9e6df;--paper:#fbfaf7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 78% 0%,#fff0d9 0,transparent 34%),radial-gradient(ellipse at 8% 26%,#e9f2ff 0,transparent 38%),linear-gradient(145deg,#fff 0%,#fbfaf7 55%,#f5f2ed 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(#d99a3630 1px,transparent 1px),radial-gradient(#b65b4530 1px,transparent 1px);background-size:82px 82px,137px 137px;background-position:0 0,37px 48px;mask-image:linear-gradient(#0008,transparent 85%)}
+button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #d99a36;outline-offset:3px}
+main{width:min(1120px,100%);margin:auto;padding:env(safe-area-inset-top) clamp(17px,4vw,42px) 60px}
+.top{height:66px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #242b3515}
+.brand{font-weight:950;font-size:13px;letter-spacing:4px}.brand i{font-style:normal;color:var(--gold);margin-right:8px}.top-note{font-size:9px;font-weight:800;letter-spacing:2px;color:#9a8a74}
+.eyebrow{font-size:10px;letter-spacing:2.3px;font-weight:900;color:#a47a42;text-transform:uppercase}
+.hero{padding:35px 0 22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,.75fr);gap:28px;align-items:center}
+.hero h1{font-size:clamp(34px,6vw,62px);line-height:.99;letter-spacing:-3px;max-width:600px;margin:10px 0 13px}.hero p{color:var(--muted);max-width:500px;margin:0;font-size:15px}
+.hero-art{position:relative;min-height:175px;display:flex;align-items:center;justify-content:center;isolation:isolate}
+.orbit{position:absolute;width:min(270px,90%);aspect-ratio:1;border-radius:50%;border:1px solid #d89a3644;box-shadow:0 0 0 18px #d89a3609,0 0 0 42px #c65b4208;z-index:-1}
+.orbit:before,.orbit:after{content:"";position:absolute;border-radius:50%;background:linear-gradient(130deg,#e8b95f,#c45c43);box-shadow:0 4px 15px #bd784955}.orbit:before{width:11px;height:11px;top:13%;right:9%}.orbit:after{width:7px;height:7px;bottom:12%;left:10%}
+.hero-word{font-family:Georgia,serif;font-size:clamp(48px,8vw,88px);font-weight:bold;letter-spacing:-7px;color:#d69a43;text-shadow:0 12px 30px #d99a3629}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:20px 0 12px}.section-head h2{margin:4px 0 0;font-size:20px;letter-spacing:-.6px}.section-head p{margin:0;color:var(--muted);font-size:11px}
+.gallery-shell{position:relative;overflow:hidden;padding:4px 0 17px}
+.gallery{display:flex;gap:15px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:5px 2px 14px;touch-action:pan-x;overscroll-behavior-x:contain}.gallery::-webkit-scrollbar{display:none}
+.stage-card{position:relative;flex:0 0 min(76vw,270px);height:200px;border:1px solid #e8e2d8;border-radius:19px;background:linear-gradient(145deg,#fff,#f6f0e7);box-shadow:0 12px 30px #32313a0c;scroll-snap-align:start;overflow:hidden;text-align:left;padding:17px;color:var(--ink);transition:transform .25s,box-shadow .25s}
+.stage-card:before{content:"";position:absolute;width:160px;height:160px;border-radius:50%;right:-44px;top:-42px;background:radial-gradient(circle,#f1c97977,transparent 70%)}
+.stage-card.active{border-color:#d9aa61;box-shadow:0 14px 35px #d59a3a20}.stage-card:active{transform:scale(.985)}
+.card-top{display:flex;justify-content:space-between;align-items:center;position:relative}.card-no{font-size:10px;letter-spacing:2px;font-weight:900;color:#9b7542}.lock{font-size:9px;color:#8d96a4;font-weight:800;letter-spacing:1px}
+.card-title{position:absolute;left:17px;bottom:45px;font-size:23px;line-height:1.05;letter-spacing:-1px;font-weight:900;max-width:210px}.card-sub{position:absolute;left:18px;bottom:19px;color:#778092;font-size:11px}.card-symbol{position:absolute;right:17px;bottom:50px;font-size:39px;color:#d7a44e;opacity:.65}
+.gallery-hint{display:flex;align-items:center;gap:8px;color:#9299a5;font-size:10px}.gallery-hint:before{content:"";height:1px;width:24px;background:#d6a65d}
+.primary,.secondary,.back{border:0;border-radius:30px;padding:13px 20px;font-size:11px;font-weight:900;letter-spacing:.5px;transition:transform .2s,box-shadow .2s}
+.primary{color:#281d0d;background:linear-gradient(110deg,#f3d28c,#d99a3e);box-shadow:0 8px 20px #d99a3e33}.secondary{color:#3b4558;background:#fff;border:1px solid #e4e0d8}.back{background:transparent;color:#737e8f;padding:10px 4px}
+.primary:active,.secondary:active{transform:translateY(1px)}
+.view{display:none}.view.active{display:block}
+.intro-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);gap:30px;align-items:center;padding:28px 0 20px}
+.intro-photo{margin:0}.photo-frame{overflow:hidden;border-radius:24px;background:#eee;aspect-ratio:1.2;box-shadow:0 18px 45px #24252a17}.photo-frame img{width:100%;height:100%;object-fit:cover;display:block}.photo-label{font-size:9px;color:#a18a6b;letter-spacing:1.7px;margin-top:10px;font-weight:800}
+.intro-copy h1{font-size:clamp(34px,5vw,54px);letter-spacing:-2px;line-height:1;margin:10px 0 13px}.intro-copy p{color:var(--muted);font-size:14px;max-width:470px}.rules{display:grid;gap:9px;margin:22px 0;color:#555f70;font-size:12px}.rule{display:flex;gap:10px;align-items:center}.rule b{color:#c48c37;font-size:15px}
+.play-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 0 7px}.play-title{font-size:19px;font-weight:950;letter-spacing:-.6px}.play-stage{font-size:9px;letter-spacing:1.6px;color:#a17b46;font-weight:900}
+.hud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:9px 0 15px}.stat{padding:9px 10px 8px;border-bottom:2px solid #e6d8bd;background:#ffffff8a}.stat span{display:block;font-size:8px;letter-spacing:1.4px;color:#8992a0;font-weight:900}.stat strong{display:block;font-size:19px;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+.study-row{display:grid;grid-template-columns:minmax(150px,.72fr) minmax(0,1.28fr);gap:19px;align-items:start;margin:10px 0 20px}.study-copy{padding:8px 0}.study-copy h2{font-size:17px;line-height:1.1;margin:0 0 8px}.study-copy p{font-size:11px;color:#818b9a;margin:0 0 12px}.photo-frame.game-photo{aspect-ratio:1.5;border-radius:17px;box-shadow:0 9px 24px #25272c12}.photo-caption{font-size:9px;letter-spacing:1.2px;color:#a17b46;font-weight:900;margin-top:7px}
+.game-controls{display:flex;gap:8px;flex-wrap:wrap}.game-controls .primary,.game-controls .secondary{padding:10px 15px}
+.arena{padding:12px 0 0;margin-top:9px;border-top:1px solid #e9e4dc}
+.arena-head{display:flex;justify-content:space-between;align-items:center;margin:0 1px 12px}.arena-head strong{font-size:10px;letter-spacing:1.8px}.phase{font-size:9px;color:#bf8737;font-weight:950;letter-spacing:1.6px}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;width:min(100%,490px);aspect-ratio:1.2;margin:0 auto 18px}
+.slot{position:relative;min-width:0;aspect-ratio:1.2;border:1px dashed #c9cbd0;border-radius:9px;background:linear-gradient(145deg,#f3f2ef,#e9e9e8);padding:0;overflow:hidden;transition:border .2s,transform .2s}
+.slot.filled{border:1px solid #e3c38a;box-shadow:0 4px 12px #39332a12;animation:snap .2s ease-out}.slot.wrong{border-color:#c95b48;box-shadow:inset 0 0 0 2px #c95b48}.slot.selected{outline:2px solid #d99a3e;outline-offset:1px}
+.slot .piece-art{width:100%;height:100%;display:block}
+@keyframes snap{from{transform:scale(.94);filter:brightness(1.1)}to{transform:scale(1);filter:none}}
+.tray-title{display:flex;justify-content:space-between;align-items:center;margin:0 1px 10px;font-size:9px;letter-spacing:1.7px;font-weight:950;color:#626d7e}.tray-title small{font-size:9px;font-weight:500;letter-spacing:.2px;color:#9299a5}
+.tray{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;width:min(100%,490px);margin:auto}
+.piece{aspect-ratio:1.2;min-width:0;border:1px solid #e2ddd4;border-radius:11px;background:#fff;padding:0;overflow:hidden;box-shadow:0 6px 14px #32313a12;touch-action:manipulation;transition:transform .18s,box-shadow .18s}
+.piece.selected{outline:2px solid #d99a3e;outline-offset:2px;transform:translateY(-3px);box-shadow:0 10px 20px #d99a3e30}.piece.used{visibility:hidden;pointer-events:none}.piece svg{width:100%;height:100%;display:block}
+.message{max-width:720px;margin:18px auto 5px;padding:10px 0 10px 13px;border-left:2px solid #d99a3e;color:#697487;font-size:11px;line-height:1.6}
+.overlay{position:fixed;inset:0;z-index:5;background:#1b202b88;backdrop-filter:blur(8px);display:grid;place-items:center;padding:20px}.modal{width:min(100%,410px);border-radius:23px;background:#fff;padding:28px;text-align:center;box-shadow:0 25px 80px #0003}.modal h2{font-size:29px;line-height:1;margin:8px 0}.modal p{color:#727d8e;font-size:13px;line-height:1.6}.modal .primary{margin-top:8px}.hidden{display:none!important}
+.shatter-layer{position:absolute;inset:0;display:grid;z-index:2;pointer-events:none}.shard{overflow:hidden;animation:shardFly .95s cubic-bezier(.2,.7,.2,1) forwards;border:1px solid #fff8}.shard svg{width:100%;height:100%;display:block}
 @keyframes shardFly{0%{transform:translate(0,0) rotate(0) scale(1);opacity:1}65%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--turn)) scale(.45);opacity:0}}
-@media(max-width:390px){main{padding-top:6px}.mission-deck{grid-template-columns:minmax(116px,.78fr) minmax(0,1.22fr);gap:8px}.deck-tools{padding:1px}h1{font-size:20px}.intro{font-size:10px;margin-bottom:8px}.worlds{gap:4px;margin-bottom:7px}.world{padding:7px}.hud{gap:4px}.stat{padding:6px}.stat span{font-size:6px}.stat strong{font-size:13px}.preview-wrap{border-radius:12px}.arena{padding:8px}.board{gap:2px;padding:4px}.tray{gap:4px}.piece{border-radius:5px}.action{padding:8px 9px;font-size:8px}}
-@media(min-width:700px){main{padding-top:18px}.mission-deck{grid-template-columns:minmax(230px,.78fr) minmax(360px,1.22fr);gap:22px;margin:22px 0 18px}.deck-tools{padding:12px 8px}.intro{font-size:13px}.worlds{grid-template-columns:1fr 1fr 1fr}.world{min-width:0}.hud{grid-template-columns:repeat(4,minmax(0,1fr))}.preview-wrap{max-width:540px}.arena{padding:18px}.board{gap:5px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body><main>
-<header class="top"><div class="brand"><b>✦</b> ECHO WATER</div><div class="stage-tag">THE PUZZLE WORLDS</div></header>
-<section class="mission-deck" aria-label="Stage controls and reference photograph">
-<div class="deck-tools">
-<h1>Rebuild what was broken.</h1>
-<p class="intro">Study the image. Watch it appear in your memory. Trust your eyes and bring it back.</p>
-<nav class="worlds" aria-label="Puzzle worlds">
-<button class="world active"><strong>01 · PICTURE</strong><small>Reconstruction</small></button>
-<button class="world locked" disabled><strong>02 · SLIDING</strong><small>Coming next</small></button>
-<button class="world locked" disabled><strong>03 · ROTATION</strong><small>Coming next</small></button>
-</nav>
-<div class="hud">
-<div class="stat"><span>STAGE</span><strong id="stage">01</strong></div>
-<div class="stat"><span>MOVES</span><strong id="moves">0</strong></div>
-<div class="stat"><span>TIME LEFT</span><strong id="time">02:30</strong></div>
-<div class="stat"><span>MISPLACED</span><strong id="errors">0</strong></div>
-</div>
-<div class="controls"><button class="action primary" id="start">Begin the shatter</button><button class="action" id="restart">Restart stage</button></div>
-</div>
-<div class="preview-wrap" id="previewWrap">
-<svg id="previewArt" viewBox="0 0 600 500" role="img" aria-label="Wildlife reference photograph"></svg>
-<div class="preview-caption" id="previewCaption">REFERENCE IMAGE · STUDY FOR 8 SECONDS</div>
-</div>
+@media(max-width:600px){main{padding-left:19px;padding-right:19px}.top{height:58px}.hero{grid-template-columns:1fr;padding:25px 0 9px;gap:0}.hero-art{display:none}.hero h1{font-size:39px}.hero p{font-size:13px}.section-head{margin-top:22px}.section-head p{display:none}.stage-card{flex-basis:76vw;height:174px}.card-title{font-size:21px}.intro-layout{grid-template-columns:1fr;gap:18px;padding-top:19px}.intro-copy{order:-1}.intro-copy h1{font-size:39px}.photo-frame{aspect-ratio:1.2}.study-row{grid-template-columns:1fr;gap:8px}.study-copy{padding:0}.study-copy h2{font-size:15px}.study-copy p{margin-bottom:7px}.photo-frame.game-photo{aspect-ratio:1.45}.hud{gap:6px}.stat{padding:7px 7px 6px}.stat strong{font-size:17px}.board{gap:3px}.slot{border-radius:6px}.tray{gap:6px}.piece{border-radius:8px}.arena{margin-top:7px}.play-top{padding-top:10px}}
+@media(min-width:800px){.study-row{grid-template-columns:210px minmax(0,1fr);align-items:center}.game-photo-wrap{max-width:560px;margin-left:auto;width:100%}.board{max-width:530px}.tray{max-width:530px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body><main>
+<header class="top"><div class="brand"><i>✦</i>ECHO WATER</div><div class="top-note">A WORLD OF PUZZLE EXPERIENCES</div></header>
+<section id="galleryView" class="view active">
+<div class="hero"><div><div class="eyebrow">LOOK CLOSER. THINK DEEPER.</div><h1>Every picture has a way back.</h1><p>Explore a collection of visual challenges. Study, remember and rebuild what was broken — one discovery at a time.</p></div><div class="hero-art" aria-hidden="true"><div class="orbit"></div><div class="hero-word">EW</div></div></div>
+<div class="section-head"><div><div class="eyebrow">THE GAME COLLECTION</div><h2>Choose your experience</h2></div><p>Swipe to explore the worlds and stages</p></div>
+<div class="gallery-shell"><div class="gallery" id="gallery" aria-label="Swipe through game stages"></div></div>
+<div class="gallery-hint">Swipe the gallery to discover more stages</div>
 </section>
-<section class="arena">
-<div class="arena-head"><span>REBUILD WHAT WAS BROKEN</span><span class="phase" id="phase">MEMORISE</span></div>
+<section id="introView" class="view">
+<button class="back" id="backGallery">← &nbsp; ALL GAME EXPERIENCES</button>
+<div class="intro-layout"><figure class="intro-photo"><div class="photo-frame"><img id="introImage" alt="Lion wildlife photograph"></div><figcaption class="photo-label" id="introPhotoLabel">STAGE 01 · THE KING</figcaption></figure>
+<div class="intro-copy"><div class="eyebrow" id="introEyebrow">PICTURE RECONSTRUCTION · STAGE 01</div><h1 id="introTitle">The King</h1><p id="introDescription">Study this remarkable wildlife photograph. When the image breaks apart, trust your memory and rebuild the complete picture piece by piece.</p>
+<div class="rules"><div class="rule"><b>✦</b> Study the full photograph before it breaks.</div><div class="rule"><b>✦</b> Select each fragment, then choose its position.</div><div class="rule"><b>✦</b> Finish before either your time or moves run out.</div><div class="rule"><b>✦</b> Complete a stage to unlock the next one.</div></div>
+<button class="primary" id="startGame">Start this stage&nbsp; →</button></div></div>
+</section>
+<section id="gameView" class="view">
+<div class="play-top"><div><div class="eyebrow">PICTURE RECONSTRUCTION</div><div class="play-title" id="gameStageTitle">THE KING</div></div><div class="play-stage" id="gameStageNo">STAGE 01</div></div>
+<div class="hud"><div class="stat"><span>TIME LEFT</span><strong id="time">02:30</strong></div><div class="stat"><span>MOVES LEFT</span><strong id="movesLeft">26</strong></div><div class="stat"><span>MISPLACED</span><strong id="errors">0</strong></div><div class="stat"><span>STAGE</span><strong id="stage">01</strong></div></div>
+<div class="study-row"><div class="study-copy"><h2>Study. Remember. Rebuild.</h2><p>Look closely at the photograph. You can revisit it above the puzzle whenever you need to.</p><div class="game-controls"><button class="primary" id="start">Begin the shatter</button><button class="secondary" id="restart">Restart</button></div></div><figure class="intro-photo game-photo-wrap"><div class="photo-frame game-photo"><img id="gameImage" alt="Wildlife reference photograph"></div><figcaption class="photo-caption" id="photoCaption">THE KING · STUDY THE IMAGE</figcaption></figure></div>
+<section class="arena"><div class="arena-head"><strong>REBUILD WHAT WAS BROKEN</strong><span class="phase" id="phase">READY</span></div>
 <div class="board hidden" id="board" aria-label="Reconstruction board"></div>
-<div class="tray-title hidden" id="trayTitle"><span>SCATTERED PIECES</span><small>Choose a piece, then choose its place</small></div>
-<div class="tray hidden" id="tray"></div>
-<div class="message" id="message" aria-live="polite">Stage One: study the lion. In a moment the picture will break into sixteen pieces. Rebuild it with the reference close by.</div>
+<div class="tray-title hidden" id="trayTitle"><span>SCATTERED PIECES</span><small>Choose a piece, then choose its place</small></div><div class="tray hidden" id="tray"></div>
+<div class="message" id="message" aria-live="polite">Your challenge begins when you are ready. Study the photograph, then begin.</div></section>
 </section>
 </main>
-<div class="overlay hidden" id="complete"><div class="modal"><div style="font-size:35px">✦</div><div class="stage-tag">STAGE COMPLETE</div><h2>The image lives again.</h2><p id="resultText">You restored the portrait.</p><button class="action primary" id="next">Play again</button></div></div>
+<div class="overlay hidden" id="complete"><div class="modal"><div class="eyebrow" id="modalEyebrow">STAGE COMPLETE</div><h2 id="modalTitle">The image lives again.</h2><p id="resultText">You restored the portrait.</p><button class="primary" id="modalAction">Continue</button></div></div>
 <script type="module" src="./play.js"></script></body></html>
