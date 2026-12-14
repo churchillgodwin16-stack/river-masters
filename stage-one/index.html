@@ -496,7 +496,7 @@ body.sliding-immersive #slidingView .gallery-hint{display:none}
 }
 
 
-/* Full-screen gameplay: controls stay above; the largest possible square board fills the remaining area. */
+/* Full-screen gameplay: size the square board from the actual remaining grid row. */
 body.sliding-immersive{overflow:hidden}
 body.sliding-immersive main{width:100%;max-width:none;height:100dvh;min-height:100dvh;box-sizing:border-box;margin:0;padding:0;display:flex;flex-direction:column}
 body.sliding-immersive .top{display:none!important}
@@ -511,7 +511,7 @@ body.sliding-immersive #slidingView .slide-controls strong{display:block!importa
 body.sliding-immersive #slidingView .slide-controls button{position:static;min-width:100px;margin:0;padding:10px 15px}
 body.sliding-immersive #slidingView .hud{grid-row:2;width:100%;box-sizing:border-box;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 10px;flex:none}
 body.sliding-immersive #slidingView .stat{min-width:0}
-body.sliding-immersive #slidingView .slide-board{grid-row:3;grid-column:1;justify-self:center;align-self:center;display:grid;box-sizing:border-box;width:min(100%,calc(100dvh - 150px));height:auto;max-width:none;max-height:100%;aspect-ratio:1;min-width:0;min-height:0;flex:none;margin:0 auto;position:relative;left:auto;right:auto;transform:none}
+body.sliding-immersive #slidingView .slide-board{grid-row:3;grid-column:1;justify-self:center;align-self:center;display:grid;box-sizing:border-box;width:auto;height:100%;max-width:100%;max-height:100%;aspect-ratio:1;min-width:0;min-height:0;flex:none;margin:0 auto;position:relative;left:auto;right:auto;transform:none}
 body.sliding-immersive #slidingView .slide-tile{min-width:0;min-height:0}
 @media(max-width:600px){
  body.sliding-immersive #slidingView{padding-left:10px;padding-right:10px}
@@ -522,7 +522,7 @@ body.sliding-immersive #slidingView .slide-tile{min-width:0;min-height:0}
  body.sliding-immersive #slidingView .stat{padding:7px 5px}
  body.sliding-immersive #slidingView .stat span{font-size:7px;letter-spacing:1px}
  body.sliding-immersive #slidingView .stat strong{font-size:16px}
- body.sliding-immersive #slidingView .slide-board{width:min(100%,calc(100dvh - 145px));max-height:100%;margin-left:auto!important;margin-right:auto!important}
+ body.sliding-immersive #slidingView .slide-board{width:auto;height:100%;max-width:100%;max-height:100%;margin-left:auto!important;margin-right:auto!important}
 }
 </style></head><body><main>
 <header class="top"><div class="brand"><i>✦</i>PUZZLE WORLD</div><div class="top-note">PUZZLE COLLECTION</div></header>
