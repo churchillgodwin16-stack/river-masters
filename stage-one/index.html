@@ -38,6 +38,40 @@ button.action:disabled{opacity:.4}
 .legend{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;color:#c4d5c0;font-size:9px;margin-top:10px}.legend span{white-space:nowrap}
 @keyframes current{to{transform:translateX(45px)}}@media(max-width:480px){.world{padding:8px}.board{gap:3px}.tile{border-radius:6px}.tile small{font-size:6px}.hud{gap:6px}.metric strong{font-size:17px}.beds{gap:7px}.bed-card{padding:9px}.bottom button{padding:10px 12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+/* Puzzle-first presentation */
+body{background:#111b20;background-image:radial-gradient(ellipse at 50% 0%,#344e4b,#111b20 68%)}
+h1{font-family:system-ui,sans-serif;font-weight:750;letter-spacing:-1.5px}
+.sub{max-width:650px}
+.world{background:linear-gradient(145deg,#263b3c,#1b2c31 62%,#15272c);border:1px solid #8cb5ad55}
+.world:before{background:radial-gradient(ellipse at 50% 50%,#53705a55,transparent 70%);opacity:1}
+.world-head{font-size:10px}
+.stream{background:linear-gradient(90deg,#07566a,#25b7c0,#07566a);font-weight:800}
+.board{gap:4px;max-width:620px;padding:7px;border-radius:15px;background:#17282b99;border:1px solid #b5d2c622}
+.tile{border-radius:8px;background:linear-gradient(145deg,#a9a18a,#66634f);border:1px solid #d4c9a077;box-shadow:inset 0 2px 5px #fff4, inset 0 -5px 8px #101b1c88,0 3px 5px #0008;overflow:hidden}
+.tile.empty{background:linear-gradient(145deg,#354c43,#263a36);border-color:#9ab7a022;opacity:1}
+.tile.pipe{background:linear-gradient(145deg,#a9a28b,#706c59)}
+.tile svg{width:82%;height:82%;overflow:visible;pointer-events:none}
+.pipe-line{fill:none;stroke:#303b39;stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
+.pipe-core{fill:none;stroke:#d4c9a2;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.tile.wet .pipe-line{stroke:#075b69;filter:drop-shadow(0 0 4px #45e5e2)}
+.tile.wet .pipe-core{stroke:#50e1e0;stroke-dasharray:8 8;animation:waterflow .65s linear infinite}
+.tile.source svg,.tile.tank svg,.tile.gate svg,.tile.leak svg{width:88%;height:88%}
+.tile.source{background:linear-gradient(145deg,#49d5d4,#08717c)}
+.tile.tank{background:linear-gradient(145deg,#d7bd7c,#8b713e)}
+.tile.tank.ready{box-shadow:0 0 20px #ffdc7caa}
+.tile.gate.open{background:linear-gradient(145deg,#63d9c3,#147568)}
+.tile.leak{background:linear-gradient(145deg,#a75c48,#60382e)}
+.tile.selected{outline:3px solid #f2d58d;outline-offset:-3px}
+.tile small{font-size:clamp(5px,1.1vw,8px);bottom:3px;color:#f8f5df;text-shadow:0 1px 3px #000}
+.tile.empty small{display:none}
+.beds{margin-top:12px}
+.bed-card{background:#203438;border-color:#91b9b52b}
+.message{background:#1b3035;border-left-color:#65d7d2;min-height:48px}
+.legend{font-size:10px}
+@keyframes waterflow{to{stroke-dashoffset:-16}}
+@media(max-width:480px){.board{gap:3px;padding:4px}.tile{border-radius:6px}.tile small{font-size:5px}}
 </style></head><body><main>
 <header><div class="brand"><span>✦</span> ECHO WATER</div><div class="brand">THE ORCHARD · STAGE 01</div></header>
 <h1>The Orchard’s Broken Waterworks</h1><p class="sub">Bring the spring back through the old stone channels. Restore both orchard beds.</p>
