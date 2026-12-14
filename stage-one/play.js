@@ -1,4 +1,5 @@
 const $=id=>document.getElementById(id);
+let featuredTimer=null,featuredIndex=0,featuredFrame=0;
 
 const SLIDE_STAGES=[
  {id:1,name:"The King",image:"https://images.unsplash.com/photo-1711976219702-83c9fe83b07f?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=1800",time:300,moves:100},
@@ -176,7 +177,8 @@ function finishSliding(won,reason){
   $("modalAction").onclick=()=>{
    $("complete").classList.add("hidden");
    if(slideIndex+1<getUnlockedThrough())openSliding(slideIndex+1);
-   else showView("homeView");
+   else renderFeaturedDemo();
+showView("homeView");
   };
  }else{
   document.body.classList.remove("sliding-immersive");
@@ -188,6 +190,62 @@ function finishSliding(won,reason){
   $("modalAction").onclick=()=>{$("complete").classList.add("hidden");openSliding(slideIndex);startSliding();};
  }
 }
+
+/* The Explore feature runs a complete, readable gameplay sample for each of the three games.
+   It advances only after the current game's instruction and action sequence has finished. */
+const FEATURED_GAMES=[
+ {key:"sliding",name:"Sliding Worlds",kicker:"GAMEPLAY SAMPLE · SLIDING PUZZLE",description:"Watch picture tiles move one space at a time into the empty square. Match the picture to restore the complete image.",steps:["SLIDE A NEIGHBOURING TILE","THE EMPTY SPACE GUIDES EACH MOVE","RESTORE THE COMPLETE PICTURE"]},
+ {key:"rotation",name:"Rotation Lab",kicker:"GAMEPLAY SAMPLE · ROTATION PUZZLE",description:"Select a turned picture fragment and rotate it clockwise. Keep correcting the fragments until the picture is upright.",steps:["SELECT A TURNED FRAGMENT","ROTATE IT 90° CLOCKWISE","MAKE EVERY FRAGMENT UPRIGHT"]},
+ {key:"shape",name:"Shape Logic",kicker:"GAMEPLAY SAMPLE · PATTERN CHALLENGE",description:"Study the shape and colour pattern, identify the missing piece, then choose the answer that completes the rule.",steps:["STUDY THE ROW AND COLUMN RULE","FIND THE MISSING SHAPE","CHOOSE THE MATCHING ANSWER"]}
+];
+function renderFeaturedDemo(){
+ const game=FEATURED_GAMES[featuredIndex],root=$("featureDemo");
+ if(!root)return;
+ const status=$("featureDemoStatus");
+ $("featuredGame").dataset.game=game.key;
+ $("featuredKicker").textContent=game.kicker;
+ $("featuredTitle").textContent=game.name;
+ $("featuredDescription").textContent=game.description;
+ $("featuredGame").setAttribute("aria-label","Play featured game: "+game.name);
+ status.textContent="FEATURED GAME "+(featuredIndex+1)+" OF 3 · "+game.name.toUpperCase();
+ const cells=game.key==="shape"?["●","◆","▲","◆","▲","●","▲","●","?"]:[1,2,3,4,5,6,7,8,""];
+ root.innerHTML='<div class="feature-demo-caption">HOW TO PLAY · '+game.name.toUpperCase()+'</div><div class="feature-demo-board" id="featureDemoBoard">'+cells.map((v,i)=>'<div class="feature-demo-tile '+(v===""?"empty":"")+'" data-cell="'+i+'">'+v+'</div>').join("")+'</div><div class="feature-demo-progress" id="featureDemoProgress"></div>';
+ featuredFrame=0;
+ const board=$("featureDemoBoard"),tiles=()=>Array.from(board.children),progress=$("featureDemoProgress");
+ function update(){
+  const nodes=tiles(),step=featuredFrame%12;
+  nodes.forEach(n=>n.classList.remove("turn","correct"));
+  if(game.key==="sliding"){
+   const states=[[1,2,3,4,5,6,7,"",8],[1,2,3,4,5,6,7,8,""],[1,2,3,4,5,6,7,"",8],[1,2,3,4,5,6,"",7,8],[1,2,3,4,5,6,7,"",8]];
+   const state=states[Math.floor(step/2)%states.length];
+   nodes.forEach((n,i)=>{n.textContent=state[i];n.classList.toggle("empty",state[i]==="");});
+   if(step%2===1){const moving=nodes.find(n=>n.textContent==="8");if(moving)moving.style.transform="translate(-105%,0)";}
+   else nodes.forEach(n=>n.style.transform="");
+  }else if(game.key==="rotation"){
+   nodes.forEach((n,i)=>{n.textContent=["◉","◆","▲","◈","✦","●","⬟","◇","✧"][i];n.style.transform="";});
+   const target=nodes[(step*2+1)%8];target.classList.add("turn");target.style.transform="rotate(90deg) scale(.88)";
+   if(step>=8)nodes.forEach(n=>{n.classList.remove("turn");n.style.transform="";});
+  }else{
+   nodes.forEach((n,i)=>{n.textContent=["●","◆","▲","◆","▲","●","▲","●","?"][i];n.style.transform="";});
+   if(step>=7){nodes[8].textContent="◆";nodes[8].classList.add("correct");}
+   if(step>=9){nodes[8].textContent="✓";nodes[8].classList.add("correct");}
+  }
+  const instruction=game.steps[Math.min(2,Math.floor(step/4))];
+  status.textContent=game.name.toUpperCase()+" · "+instruction;
+  progress.style.width=((step+1)/12*100)+"%";
+  featuredFrame++;
+ }
+ update();
+ clearInterval(featuredTimer);
+ featuredTimer=setInterval(()=>{
+  update();
+  if(featuredFrame>=12){
+   clearInterval(featuredTimer);
+   featuredTimer=setTimeout(()=>{featuredIndex=(featuredIndex+1)%FEATURED_GAMES.length;renderFeaturedDemo();},1100);
+  }
+ },850);
+}
+
 function launchGame(game){
  if(game==="sliding"){openSliding(0);return;}
  if(game==="rotation"){window.location.assign("./rotation-lab.html");return;}
@@ -198,7 +256,7 @@ gameRail.addEventListener("click",event=>{
  const card=event.target.closest("[data-game]");if(!card)return;
  const game=card.getAttribute("data-game");if(game)launchGame(game);
 });
-$("featuredGame").addEventListener("click",()=>launchGame("sliding"));
+$("featuredGame").addEventListener("click",()=>launchGame($("featuredGame").dataset.game||"sliding"));
 $("slideExit").addEventListener("click",()=>{document.body.classList.remove("sliding-immersive");stopSlideClock();slideActive=false;$("complete").classList.add("hidden");showView("homeView");});
 $("slideStart").addEventListener("click",()=>{
  if(slideActive){
