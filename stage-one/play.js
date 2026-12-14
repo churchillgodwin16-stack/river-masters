@@ -23,7 +23,7 @@ function draw(){
   else if(r===3&&c===3){b.classList.add("tank");if(state.cisternFill>=3)b.classList.add("ready");if(state.sluiceOpen)b.classList.add("gate","open");b.innerHTML='<span class="glyph">'+(state.sluiceOpen?"▱":"▤")+'</span><small>'+(state.sluiceOpen?"OPEN":state.cisternFill+"/4")+'</small>';b.addEventListener("click",()=>{const result=openSluice(state);if(!result.ok)state.lastMessage=result.message;draw();});}
   else if(bed){b.classList.add("bed");if(state.beds[bed.id])b.classList.add("restored");b.innerHTML='<span class="glyph">'+(state.beds[bed.id]?"✿":"♧")+'</span><small>'+ (bed.id==="north-bed"?"NORTH":"SOUTH")+'</small>';b.disabled=true;}
   else if(cell){b.classList.add(cell.fixed?"block":"pipe");
-   if(cell.id==="leak"){b.classList.toggle("leak",!state.leakSealed);b.textContent=state.leakSealed?"✓":"↓";b.innerHTML='<span class="glyph">'+(state.leakSealed?"✓":"↓")+'</span><small>'+(state.leakSealed?"SEALED":"LEAK")+'</small>';b.disabled=state.leakSealed;}
+   if(cell.id==="leak"){b.classList.toggle("leak",!state.leakSealed);b.textContent=state.leakSealed?"✓":"↓";b.innerHTML='<span class="glyph">'+(state.leakSealed?"✓":"↓")+'</span><small>'+(state.leakSealed?"SEALED":"LEAK")+'</small>';b.disabled=state.leakSealed;if(!state.leakSealed)b.addEventListener("click",()=>actTile(cell));}
    else if(cell.id==="rock"){b.textContent="◆";b.disabled=true;}
    else{b.innerHTML='<span class="glyph">'+glyph(cell)+'</span><small>'+(cell.id==="junction"?"VALVE":"")+'</small>';b.classList.add("pipe");if(sim.wet.has(cell.id))b.classList.add("wet");b.addEventListener("click",()=>actTile(cell));}
   }else{b.classList.add("empty");b.disabled=true;b.textContent="";}
