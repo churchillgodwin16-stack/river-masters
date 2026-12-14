@@ -1,7 +1,7 @@
 const $=id=>document.getElementById(id);
 
 const SLIDE_STAGES=[
- {id:1,name:"The King",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Lion_front_view_portrait.jpg?width=1600",time:300,moves:100},
+ {id:1,name:"The King",image:"https://images.unsplash.com/photo-1711976219702-83c9fe83b07f?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=1800",time:300,moves:100},
  {id:2,name:"Marble Palace",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Taj_Mahal_in_March_2004.jpg?width=1600",time:300,moves:100},
  {id:3,name:"Woman Portrait",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Girl_with_a_Pearl_Earring.jpg?width=1600",time:300,moves:100},
  {id:4,name:"Chess Room",image:"https://commons.wikimedia.org/wiki/Special:FilePath/ChessSet.jpg?width=1600",time:300,moves:100},
