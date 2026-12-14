@@ -332,7 +332,7 @@ function finish(won,reason){
   $("modalEyebrow").textContent=selectedRebuildImage.difficulty+" · "+selectedRebuildImage.name.toUpperCase();
   $("modalTitle").textContent=reason==="moves"?"No moves remaining.":"Time is up.";
   $("resultText").textContent=reasonText+" "+selectedRebuildImage.name+" is still waiting to be rebuilt. Your "+state.moves+" moves and "+fmt(seconds)+" remaining time are recorded for this attempt. Retry it or choose another picture." ;
-  $("modalAction").textContent="Retry this stage";
+  $("modalAction").textContent="Retry this picture";
   $("modalAction").onclick=()=>openGame();
  }
 }
