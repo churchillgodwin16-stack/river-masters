@@ -92,13 +92,14 @@ export function openSluice(state){
 }
 export function branchStatus(state,side){
   const start=side==="north"?{r:2,c:3}:{r:4,c:3};
-  const result=connectedCells(state,{r:3,c:3,kind:"cistern"});
   // Trace outward from the cistern through only the selected branch's first riser.
   const riser=cellAt(state,start.r,start.c);
   if(!riser||!ports(riser.shape,riser.rotation).includes(side==="north"?"S":"N")) return false;
   const path=connectedCells(state,{r:start.r,c:start.c});
+  const terminal=cellAt(state,side==="north"?1:5,5);
   return path.wet.has((side==="north"?"north":"south")+"-run-b") &&
-    path.wet.has((side==="north"?"north":"south")+"-run-a");
+    path.wet.has((side==="north"?"north":"south")+"-run-a") &&
+    !!terminal && ports(terminal.shape,terminal.rotation).includes("E");
 }
 export function runIrrigationCycle(state){
   const intake=inspectIntake(state);
