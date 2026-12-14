@@ -67,14 +67,42 @@ main{width:min(1120px,100%);margin:auto;padding:env(safe-area-inset-top) clamp(1
 .piece.selected{outline:0;transform:translateY(-3px);filter:drop-shadow(0 0 5px #d99a3e) drop-shadow(0 7px 7px #34302b30);box-shadow:none}
 .piece.used{visibility:hidden}
 @media(max-width:600px){.board{gap:3px}.tray{gap:5px}}
+
+/* Echo Water puzzle collection: a swipeable discovery board, not a stack of app panels. */
+.game-gallery-shell{position:relative;margin:0 -2px}
+.game-gallery{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:7px 3px 18px;touch-action:pan-x;overscroll-behavior-x:contain}
+.game-gallery::-webkit-scrollbar{display:none}
+.game-card{position:relative;display:flex;flex:0 0 min(78vw,285px);height:255px;flex-direction:column;align-items:flex-start;text-align:left;scroll-snap-align:start;border:0;border-top:1px solid #e6dfd3;border-bottom:1px solid #e6dfd3;border-radius:0;background:linear-gradient(145deg,#ffffffd9,#f7f2e9aa);padding:15px 16px 13px;color:var(--ink);overflow:hidden}
+.game-card:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 82% 35%,#f2c66a22,transparent 48%);pointer-events:none}
+.game-card-live{border-top:2px solid #d6a14e;background:linear-gradient(145deg,#fffdf8,#f9f0df)}
+.game-card-kicker,.game-card strong,.game-card small,.game-card-foot{position:relative;z-index:1}
+.game-card-kicker{font-size:9px;font-weight:950;letter-spacing:1.5px;color:#a67a3c}
+.game-card strong{font-size:19px;letter-spacing:-.6px;margin-top:auto}
+.game-card small{font-size:10px;color:#788293;line-height:1.4;min-height:29px;margin-top:4px}
+.game-card-foot{font-size:8px;font-weight:950;letter-spacing:1.1px;color:#b27d35;margin-top:12px}
+.game-card-art{position:relative;display:flex;align-items:center;justify-content:center;align-self:center;width:100%;height:125px;margin:9px 0 8px;color:#c58e3e}
+.game-card-art i,.game-card-art b,.game-card-art em{position:absolute;display:grid;place-items:center;font-style:normal;font-size:40px;font-weight:400;text-shadow:0 8px 18px #a8793922}
+.game-card-art i{transform:translate(-39px,-8px) rotate(-13deg);font-size:34px}
+.game-card-art b{font-size:63px}
+.game-card-art em{transform:translate(43px,17px) rotate(14deg);font-size:34px}
+.art-picture:before{content:"";position:absolute;width:118px;height:92px;border:1px solid #d7a65377;border-radius:15px;transform:rotate(-7deg);box-shadow:0 10px 25px #c49a5420}
+.art-sliding:before{content:"";position:absolute;width:125px;height:96px;background:linear-gradient(90deg,#e8d5b2 32%,transparent 32% 34%,#f5ead7 34% 66%,transparent 66% 68%,#e8d5b2 68%),linear-gradient(#e8d5b2 32%,transparent 32% 34%,#f5ead7 34% 66%,transparent 66% 68%,#e8d5b2 68%);background-size:100% 100%;border:1px solid #c9a66f;border-radius:12px;transform:rotate(5deg);opacity:.7}
+.art-rotation:before{content:"";position:absolute;width:115px;height:85px;border:1px dashed #c58e3e;border-radius:50%;transform:rotate(-18deg)}
+.art-shape:before{content:"";position:absolute;width:105px;height:95px;border:1px solid #c58e3e;clip-path:polygon(50% 0,100% 25%,82% 100%,18% 100%,0 25%);background:#d7a6531a}
+@media(max-width:600px){.game-card{flex-basis:78vw;height:235px}.game-card-art{height:108px}}
 </style></head><body><main>
 <header class="top"><div class="brand"><i>✦</i>ECHO WATER</div><div class="top-note">A WORLD OF PUZZLE EXPERIENCES</div></header>
 <section id="homeView" class="view active">
 <div class="hero"><div><div class="eyebrow">WELCOME TO ECHO WATER</div><h1>Enter a world of challenges.</h1><p>Choose a game experience, discover its stages and take on each challenge at your own pace.</p></div><div class="hero-art" aria-hidden="true"><div class="orbit"></div><div class="hero-word">EW</div></div></div>
 <div class="section-head"><div><div class="eyebrow">FEATURED GAME</div><h2>Discover your next challenge</h2></div></div>
 <article class="feature-game"><div class="feature-image"><img id="homeLion" alt="Realistic lion wildlife photograph"></div><div class="feature-copy"><div class="eyebrow">NOW PLAYABLE · GAME 01</div><h2>Rebuild What Was Broken</h2><p>Study a remarkable photograph. Watch it shatter. Then trust your eyes and memory to bring every fragment back together.</p><div class="feature-meta"><span>PICTURE RECONSTRUCTION</span><span>5 STAGES</span></div><button class="primary" id="explorePicture">Explore this game&nbsp; →</button></div></article>
-<div class="section-head future-head"><div><div class="eyebrow">MORE WORLDS ARE COMING</div><h2>New ways to challenge your mind</h2></div></div>
-<div class="future-games"><article><span>02</span><h3>Sliding Worlds</h3><p>Move the pieces. Find the right order.</p><small>COMING SOON</small></article><article><span>03</span><h3>Rotation Lab</h3><p>Turn every fragment into its rightful place.</p><small>COMING SOON</small></article></div>
+<div class="section-head future-head"><div><div class="eyebrow">THE ECHO WATER COLLECTION</div><h2>Choose your kind of puzzle</h2></div><p>One home for many ways to think</p></div>
+<div class="game-gallery-shell"><div class="game-gallery" id="gameGallery" aria-label="Swipe through puzzle game types">
+<button class="game-card game-card-live" data-game="picture"><span class="game-card-kicker">01 · PLAY NOW</span><span class="game-card-art art-picture" aria-hidden="true"><i>✧</i><b>◈</b><em>✦</em></span><strong>Picture Reconstruction</strong><small>Study it. Watch it break. Bring it back.</small><span class="game-card-foot">5 STAGES · UNLOCK AS YOU PLAY →</span></button>
+<button class="game-card" data-game="sliding"><span class="game-card-kicker">02 · IN DEVELOPMENT</span><span class="game-card-art art-sliding" aria-hidden="true"><i>▧</i><b>▦</b><em>▤</em></span><strong>Sliding Worlds</strong><small>Slide each piece through the open space and restore the image.</small><span class="game-card-foot">IMAGE SLIDING · MULTIPLE STAGES</span></button>
+<button class="game-card" data-game="rotation"><span class="game-card-kicker">03 · IN DEVELOPMENT</span><span class="game-card-art art-rotation" aria-hidden="true"><i>↻</i><b>◩</b><em>⤾</em></span><strong>Rotation Lab</strong><small>Turn scattered image fragments until every part faces the right way.</small><span class="game-card-foot">ROTATION · MULTIPLE STAGES</span></button>
+<button class="game-card" data-game="shape"><span class="game-card-kicker">04 · IN DEVELOPMENT</span><span class="game-card-art art-shape" aria-hidden="true"><i>⬡</i><b>◇</b><em>⬢</em></span><strong>Shape Logic</strong><small>Discover which forms connect, fit and complete the pattern.</small><span class="game-card-foot">SHAPE & LOGIC · MULTIPLE STAGES</span></button>
+</div></div><div class="gallery-hint">Swipe sideways to explore the puzzle collection</div>
 </section>
 <section id="galleryView" class="view">
 <div class="hero"><div><div class="eyebrow">LOOK CLOSER. THINK DEEPER.</div><h1>Every picture has a way back.</h1><p>Explore a collection of visual challenges. Study, remember and rebuild what was broken — one discovery at a time.</p></div><div class="hero-art" aria-hidden="true"><div class="orbit"></div><div class="hero-word">EW</div></div></div>
