@@ -68,10 +68,10 @@ function riverCenterX(z){return Math.sin(z*.00115)*24+Math.sin(z*.0032)*5;}
 const leftBank=[],rightBank=[],leftShore=[],rightShore=[];
 for(let z=-1200;z<=1200;z+=12){
  const x=riverCenterX(z),bend=Math.cos(z*.0038)*.35+Math.cos(z*.0105)*.23;
- leftBank.push(new BABYLON.Vector3(x-24-bend*2,-.25,z));
- rightBank.push(new BABYLON.Vector3(x+24-bend*2,-.25,z));
- leftShore.push(new BABYLON.Vector3(x-31-bend*3,1.2,z));
- rightShore.push(new BABYLON.Vector3(x+31-bend*3,1.2,z));
+ leftBank.push(new BABYLON.Vector3(x-32-bend*2,-.25,z));
+ rightBank.push(new BABYLON.Vector3(x+32-bend*2,-.25,z));
+ leftShore.push(new BABYLON.Vector3(x-37-bend*3,1.2,z));
+ rightShore.push(new BABYLON.Vector3(x+37-bend*3,1.2,z));
 }
 const river=BABYLON.MeshBuilder.CreateRibbon('winding-river',{pathArray:[leftBank,rightBank],sideOrientation:BABYLON.Mesh.DOUBLESIDE},scene);
 river.material=waterMat;
@@ -80,11 +80,14 @@ bankMat.diffuseColor=new BABYLON.Color3(.31,.37,.19);
 bankMat.specularColor=new BABYLON.Color3(.08,.1,.05);
 const bankL=BABYLON.MeshBuilder.CreateRibbon('left-raised-bank',{pathArray:[leftBank,leftShore],sideOrientation:BABYLON.Mesh.DOUBLESIDE},scene);bankL.material=bankMat;
 const bankR=BABYLON.MeshBuilder.CreateRibbon('right-raised-bank',{pathArray:[rightBank,rightShore],sideOrientation:BABYLON.Mesh.DOUBLESIDE},scene);bankR.material=bankMat;
+const shoreFoamMat=new BABYLON.StandardMaterial('shore-foam',scene);shoreFoamMat.emissiveColor=new BABYLON.Color3(.18,.28,.24);shoreFoamMat.diffuseColor=new BABYLON.Color3(.55,.66,.48);
+const shoreLineL=BABYLON.MeshBuilder.CreateLines('left-water-edge',{points:leftBank.map(p=>new BABYLON.Vector3(p.x,-.12,p.z))},scene);shoreLineL.color=new BABYLON.Color3(.34,.48,.39);shoreLineL.alpha=.72;
+const shoreLineR=BABYLON.MeshBuilder.CreateLines('right-water-edge',{points:rightBank.map(p=>new BABYLON.Vector3(p.x,-.12,p.z))},scene);shoreLineR.color=new BABYLON.Color3(.34,.48,.39);shoreLineR.alpha=.72;
 // Tree-lined banks make the channel readable from the chase camera.
 for(let z=-1100;z<=1100;z+=48){
  const cx=riverCenterX(z);
  for(const side of [-1,1]){
-  const tx=cx+side*(40+Math.sin(z*.018)*2),tz=z+Math.sin(z*.07+side)*13;
+  const tx=cx+side*(46+Math.sin(z*.018)*2),tz=z+Math.sin(z*.07+side)*13;
   const trunk=BABYLON.MeshBuilder.CreateCylinder('river-tree-trunk',{height:5,diameter:.8,tessellation:7},scene);
   trunk.position.set(tx,1.7,tz);
   const bark=new BABYLON.StandardMaterial('bark-'+z+'-'+side,scene);bark.diffuseColor=new BABYLON.Color3(.25,.15,.08);trunk.material=bark;
@@ -161,7 +164,7 @@ scene.onBeforeRenderObservable.add(()=>{
  const nextX=player.position.x+Math.sin(player.rotation.y)*speed*dt*.58;
  const nextZ=player.position.z+Math.cos(player.rotation.y)*speed*dt*.58;
  const riverCenter=riverCenterX(nextZ),edge=Math.abs(nextX-riverCenter);
- if(edge>19){speed=0;player.rotation.y=Math.atan2(riverCenter-nextX,1);player.position.x=riverCenter+Math.sign(nextX-riverCenter)*19;if(!player._bankHit||elapsed-player._bankHit>1.5){toast('RIVER BANK — TURN BACK');player._bankHit=elapsed;}}
+ if(edge>26){speed=0;player.rotation.y=Math.atan2(riverCenter-nextX,1);player.position.x=riverCenter+Math.sign(nextX-riverCenter)*26;if(!player._bankHit||elapsed-player._bankHit>1.5){toast('RIVER BANK — TURN BACK');player._bankHit=elapsed;}}
  else{player.position.x=nextX;player.position.z=nextZ;}
  player.position.y=Math.sin(waveTime*1.5+player.position.z*.012)*.035;player.rotation.z=-steer*Math.min(Math.abs(speed)/80,.45)*.10;player.rotation.x=Math.sin(waveTime*1.2)*.009;
  const wakeLength=2+Math.min(Math.abs(speed)*.19,10),wakeSpread=.7+Math.min(Math.abs(speed)*.055,2.2);
@@ -180,8 +183,8 @@ function drawMap(){
  mctx.fillStyle='#20372d';mctx.fillRect(0,0,240,160);
  mctx.lineCap='round';mctx.lineJoin='round';
  function riverPath(offset=0){mctx.beginPath();for(let z=player.position.z+260;z>=player.position.z-105;z-=8){const x=120+(riverCenterX(z)-player.position.x)*.43+offset;const y=130-(z-player.position.z)*.34;if(z===player.position.z+260)mctx.moveTo(x,y);else mctx.lineTo(x,y);}}
- riverPath();mctx.strokeStyle='#8c9870';mctx.lineWidth=27;mctx.stroke();
- riverPath();mctx.strokeStyle='#167b9a';mctx.lineWidth=23;mctx.stroke();
+ riverPath();mctx.strokeStyle='#8c9870';mctx.lineWidth=35;mctx.stroke();
+ riverPath();mctx.strokeStyle='#167b9a';mctx.lineWidth=31;mctx.stroke();
  riverPath();mctx.strokeStyle='rgba(155,225,235,.24)';mctx.lineWidth=1.5;mctx.stroke();
  const ry=130-(rival.position.z-player.position.z)*.34,rx=120+(rival.position.x-player.position.x)*.43;
  mctx.fillStyle='#ff765f';mctx.beginPath();mctx.arc(rx,ry,4,0,Math.PI*2);mctx.fill();
