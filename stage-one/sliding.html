@@ -12,9 +12,9 @@
 </main>
 <script>
 const stages=[
-{id:1,name:"The King",animal:"Lion",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Lion_front_view_portrait.jpg?width=1200",time:120,moves:80},
-{id:2,name:"Striped Shadow",animal:"Tiger",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Tiger_(15931475963).jpg?width=1200",time:150,moves:95},
-{id:3,name:"Gentle Giant",animal:"Elephant",image:"https://commons.wikimedia.org/wiki/Special:FilePath/African_elephant_high_resolution.jpg?width=1200",time:180,moves:115}
+{id:1,name:"City Lights",animal:"City",image:"https://commons.wikimedia.org/wiki/Special:FilePath/New_York_City_at_night_HDR.jpg?width=1200",time:120,moves:80},
+{id:2,name:"Marble Palace",animal:"Palace",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Taj_Mahal_in_March_2004.jpg?width=1200",time:150,moves:95},
+{id:3,name:"Colour Cube",animal:"Cube",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Rubiks_cube.jpg?width=1200",time:180,moves:115}
 ];
 let unlocked=1,index=0,tiles=[],moves=0,seconds=0,active=false,timer=null,audio=null;
 function moveSound(){try{const A=window.AudioContext||window.webkitAudioContext;if(!audio)audio=new A();audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.type="triangle";o.frequency.value=430;g.gain.setValueAtTime(.07,audio.currentTime);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.12);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+.13);}catch(e){}}
