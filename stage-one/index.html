@@ -220,6 +220,43 @@ body.playing .slot-guide path{fill:#e5ebf1!important;stroke:#9baabc!important}
 body.playing .message{border-color:#d6a14e}
 body.playing .secondary{background:#fff;color:#34445a;border-color:#d6dfe8}
 @media(max-width:600px){body.playing .study-row{gap:9px}body.playing .study-copy h2{font-size:15px}}
+
+/* Rebuild: calm midnight-blue play surface, square picture fragments and a browsable image library. */
+body.playing{background:radial-gradient(ellipse at 50% -15%,#243a58 0,transparent 48%),linear-gradient(155deg,#080e19,#111e31 58%,#090f1a)!important;color:#edf3fb}
+body.playing main{max-width:900px}
+body.playing .top,body.playing .hero,body.playing .feature-game{display:none}
+body.playing .play-top{padding:12px 0 8px;border-bottom:1px solid #ffffff16}
+body.playing .eyebrow{color:#e7bd77}body.playing .play-title{color:#f4f6fb}body.playing .play-stage{color:#c8d2e1}body.playing .back{color:#dce5f1}
+body.playing .stat{background:#17263b;border:1px solid #ffffff16;border-bottom:2px solid #c89a51;border-radius:10px}
+body.playing .stat span{color:#aebbd0}body.playing .stat strong{color:#fff}
+body.playing .study-row{grid-template-columns:1fr;gap:9px;margin:7px 0 10px}
+body.playing .study-copy{order:2;padding:0}body.playing .study-copy h2{font-size:15px;color:#f5f7fb;margin:4px 0}body.playing .study-copy p{display:none}
+body.playing .game-photo-wrap{order:1;width:100%;margin:0;max-width:none}
+body.playing .photo-frame.game-photo{aspect-ratio:1.75;border-radius:0!important;background:transparent;box-shadow:none}
+body.playing .photo-frame.game-photo img{object-fit:contain}
+body.playing .photo-caption{color:#d7b775}
+body.playing .arena{border-top:1px solid #ffffff18;margin-top:12px}
+body.playing .arena-head strong{color:#f1f4fa}body.playing .phase{color:#e5bb72}
+body.playing .board{width:min(100%,510px);gap:3px;aspect-ratio:1!important}
+body.playing .slot{aspect-ratio:1!important;border:1px dashed #71839c!important;border-radius:2px!important;background:#192a40!important;overflow:hidden!important}
+body.playing .slot.filled{border:0!important;background:transparent!important}
+body.playing .slot .slot-guide{width:100%;height:100%;display:block}
+body.playing .tray{width:min(100%,510px);gap:7px}
+body.playing .piece{aspect-ratio:1!important;border-radius:2px!important;overflow:hidden!important;background:transparent!important;box-shadow:none!important}
+body.playing .piece svg{filter:none!important}body.playing .piece.selected{outline:2px solid #e7bd77;outline-offset:1px;filter:none!important}
+body.playing .message{color:#c3cedd;border-color:#d7ac64}
+.rebuild-picker{margin:9px 0 13px}
+.rebuild-picker-head{display:flex;justify-content:space-between;align-items:center;margin:0 1px 8px;color:#eaf0f8;font-size:9px;letter-spacing:1.5px}
+.rebuild-picker-head span{font-size:10px;letter-spacing:.2px;color:#9eacc0;font-weight:500}
+.rebuild-collection{display:flex;gap:9px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x;padding:2px 1px 9px}
+.rebuild-collection::-webkit-scrollbar{display:none}
+.rebuild-choice{flex:0 0 116px;width:116px;border:1px solid #ffffff20;background:#17263a;color:#eaf0f8;padding:0 0 7px;text-align:left;overflow:hidden;border-radius:7px}
+.rebuild-choice img{width:100%;height:76px;object-fit:cover;display:block}
+.rebuild-choice span{display:block;font-size:10px;font-weight:750;padding:6px 7px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rebuild-choice.active{border-color:#e8bd73;box-shadow:0 0 0 1px #e8bd7355}
+body.playing .slot .piece-art path{stroke:none!important}
+body.playing .piece-art{width:100%;height:100%;display:block}
+@media(max-width:600px){body.playing main{padding-left:15px;padding-right:15px}.rebuild-choice{flex-basis:108px;width:108px}.rebuild-choice img{height:70px}}
 </style></head><body><main>
 <header class="top"><div class="brand"><i>✦</i>PUZZLE WORLD</div><div class="top-note">PUZZLE COLLECTION</div></header>
 <section id="homeView" class="view active">
@@ -262,7 +299,8 @@ body.playing .secondary{background:#fff;color:#34445a;border-color:#d6dfe8}
 <section id="gameView" class="view">
 <div class="play-top"><div><div class="eyebrow">PUZZLE WORLD</div><div class="play-title" id="gameStageTitle">THE KING</div></div><div style="display:flex;align-items:center;gap:12px"><div class="play-stage" id="gameStageNo">STAGE 01</div><button class="back" id="exitGame">Exit&nbsp; ×</button></div></div>
 <div class="hud"><div class="stat"><span>TIME LEFT</span><strong id="time">02:30</strong></div><div class="stat"><span>MOVES LEFT</span><strong id="movesLeft">26</strong></div><div class="stat"><span>MISPLACED</span><strong id="errors">0</strong></div><div class="stat"><span>STAGE</span><strong id="stage">01</strong></div></div>
-<div class="study-row"><div class="study-copy"><h2>Study. Remember. Rebuild.</h2><p>Look closely at the photograph. You can revisit it above the puzzle whenever you need to.</p><div class="game-controls"><button class="primary" id="start">Begin the shatter</button><button class="secondary" id="restart">Restart</button></div></div><figure class="intro-photo game-photo-wrap"><div class="photo-frame game-photo"><img id="gameImage" alt="Wildlife reference photograph"></div><figcaption class="photo-caption" id="photoCaption">THE KING · STUDY THE IMAGE</figcaption></figure></div>
+<div class="study-row"><div class="study-copy"><h2>Study. Remember. Rebuild.</h2><p>Look closely at the photograph. You can revisit it above the puzzle whenever you need to.</p><div class="game-controls"><button class="primary" id="start">Begin the shatter</button><button class="secondary" id="restart">Restart</button></div></div><figure class="intro-photo game-photo-wrap"><div class="photo-frame game-photo"><img id="gameImage" alt="Selected picture to rebuild"></div><figcaption class="photo-caption" id="photoCaption">THE KING · STUDY THE IMAGE</figcaption></figure></div>
+<div class="rebuild-picker"><div class="rebuild-picker-head"><strong>CHOOSE YOUR PICTURE</strong><span>Swipe to explore</span></div><div class="rebuild-collection" id="rebuildCollection" aria-label="Choose a picture to rebuild"></div></div>
 <section class="arena"><div class="arena-head"><strong>REBUILD WHAT WAS BROKEN</strong><span class="phase" id="phase">READY</span></div>
 <div class="board hidden" id="board" aria-label="Reconstruction board"></div>
 <div class="tray-title hidden" id="trayTitle"><span>SCATTERED PIECES</span><small>Choose a piece, then choose its place</small></div><div class="tray hidden" id="tray"></div>
