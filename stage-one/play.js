@@ -24,10 +24,36 @@ function renderGallery(){
   gallery.append(card);
  });
 }
-function stopGameGalleryAuto(){clearInterval(autoGameGallery);autoGameGallery=null;}
+function stopGameGalleryAuto(){clearInterval(autoGameGallery);autoGameGallery=null;clearInterval(featureTimer);featureTimer=null;}
+const FEATURE_GAMES=[
+ {id:"picture",title:"Picture Reconstruction",kicker:"MEMORY · 5 STAGES",description:"Study a photograph, watch it break into fragments, then rebuild the image from memory.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Lion_front_view_portrait.jpg?width=1400"},
+ {id:"sliding",title:"Sliding Worlds",kicker:"SLIDING · 3 STAGES",description:"Slide each picture tile through the empty space until the full image returns.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Tiger_(15931475963).jpg?width=1400"},
+ {id:"rotation",title:"Rotation Lab",kicker:"ROTATION · 5 STAGES",description:"Turn each photographic fragment until every part faces the right direction.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/African_elephant_high_resolution.jpg?width=1400"},
+ {id:"shape",title:"Shape Logic",kicker:"LOGIC · 5 STAGES",description:"Read the shape and colour pattern, then choose the missing piece.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/An_owl_portrait_(52264733713).jpg?width=1400"}
+];
+let featureTimer=null,featureIndex=0;
+function setFeatured(i){
+ featureIndex=i%FEATURE_GAMES.length;const game=FEATURE_GAMES[featureIndex];
+ $("featuredGame").dataset.game=game.id;$("featuredImage").src=game.image;
+ $("featuredImage").alt=game.title+" featured game artwork";
+ $("featuredTitle").textContent=game.title;$("featuredKicker").textContent=game.kicker;
+ $("featuredDescription").textContent=game.description;
+}
 function startGameGalleryAuto(){
- stopGameGalleryAuto();const rail=$("gameGallery");if(!rail||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
- autoGameGallery=setInterval(()=>{if(!document.getElementById("homeView").classList.contains("active")||rail.matches(":hover"))return;const end=rail.scrollWidth-rail.clientWidth;if(end<20)return;const next=rail.scrollLeft+rail.clientWidth*.7;if(next>=end-8)rail.scrollTo({left:0,behavior:"smooth"});else rail.scrollTo({left:next,behavior:"smooth"});},5200);
+ stopGameGalleryAuto();const rail=$("gameGallery");
+ if(!rail||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ autoGameGallery=setInterval(()=>{
+  if(!$("homeView").classList.contains("active")||rail.matches(":hover"))return;
+  const end=rail.scrollWidth-rail.clientWidth;if(end<20)return;
+  const next=rail.scrollLeft+rail.clientWidth*.72;
+  if(next>=end-8)rail.scrollTo({left:0,behavior:"smooth"});else rail.scrollTo({left:next,behavior:"smooth"});
+ },4300);
+}
+function startFeatureRotation(){
+ clearInterval(featureTimer);
+ let chosen=0;try{const saved=JSON.parse(localStorage.getItem("puzo-feature-pick-v1")||"null");if(saved&&Date.now()-saved.at<24*60*60*1000&&Number.isInteger(saved.index))chosen=saved.index%FEATURE_GAMES.length;else{chosen=Math.floor(Math.random()*FEATURE_GAMES.length);localStorage.setItem("puzo-feature-pick-v1",JSON.stringify({index:chosen,at:Date.now()}));}}catch{chosen=0;}
+ setFeatured(chosen);
+ featureTimer=setInterval(()=>{featureIndex=(featureIndex+1)%FEATURE_GAMES.length;setFeatured(featureIndex);try{localStorage.setItem("puzo-feature-pick-v1",JSON.stringify({index:featureIndex,at:Date.now()}));}catch{}},24*60*60*1000);
 }
 function startGalleryAuto(){
  stopGalleryAuto();if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
@@ -282,11 +308,18 @@ $("backHome").addEventListener("click",()=>showView("homeView"));
 
 $("explorePicture").addEventListener("click",()=>{renderGallery();showView("galleryView");});
 const gameRail=$("gameGallery");
+function launchGame(game){
+ if(game==="picture"){stageIndex=0;openGame();showView("gameView");return;}
+ if(game==="sliding"){openSliding(0);startSliding();return;}
+ if(game==="rotation"){window.location.href="./rotation-lab.html";return;}
+ if(game==="shape"){window.location.href="./shape-logic.html";return;}
+}
 if(gameRail){
  gameRail.addEventListener("pointerdown",stopGameGalleryAuto);
  gameRail.addEventListener("touchstart",stopGameGalleryAuto,{passive:true});
  gameRail.addEventListener("pointerup",()=>{if($("homeView").classList.contains("active"))setTimeout(startGameGalleryAuto,4500);});
- gameRail.querySelectorAll("[data-game]").forEach(card=>card.addEventListener("click",(event)=>{event.preventDefault();const game=card.dataset.game;if(game==="picture"){stageIndex=0;openGame();showView("gameView");return;}if(game==="sliding"){openSliding(0);startSliding();return;}if(game==="rotation"){window.location.href="./rotation-lab.html";return;}if(game==="shape"){window.location.href="./shape-logic.html";return;}}));
+ gameRail.querySelectorAll("[data-game]").forEach(card=>card.addEventListener("click",()=>launchGame(card.dataset.game)));
+ $("featuredGame").addEventListener("click",()=>launchGame($("featuredGame").dataset.game));
 }
 
 $("exitGame").addEventListener("click",()=>{renderGallery();showView("galleryView");});
@@ -297,15 +330,6 @@ $("startGame").addEventListener("click",openGame);
 $("start").addEventListener("click",begin);
 $("restart").addEventListener("click",restartGame);
 $("modalAction").addEventListener("click",()=>{});
-loadProgress();loadSlideProgress();renderGallery();$("homeLion").src=stagePhoto(STAGES[0]);
-document.querySelectorAll(".mini-grid").forEach(grid=>{
- const size=3;grid.querySelectorAll(".mini-cell").forEach((cell,i)=>{
-  const row=Math.floor(i/size),col=i%size;
-  cell.style.backgroundImage='url("'+stagePhoto(STAGES[0])+'")';
-  cell.style.backgroundSize="300% 300%";
-  cell.style.backgroundPosition=(col*50)+"% "+(row*50)+"%";
- });
-});
-$("homeLion").addEventListener("error",()=>{$("homeLion").style.display="none";$("homeLion").parentElement.style.background="radial-gradient(circle at 60% 35%,#b7864c,#35485c 48%,#111b2b)";});
+loadProgress();loadSlideProgress();renderGallery();startFeatureRotation();
 $("slidePhoto").addEventListener("error",()=>{$("slidePhoto").style.opacity=".25";});
 showView("homeView");
