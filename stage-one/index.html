@@ -164,7 +164,7 @@ body:before{background-image:radial-gradient(#f4c97944 1px,transparent 1px),radi
 .feature-tag{position:absolute;left:10px;bottom:10px;padding:6px 9px;border-radius:5px;background:#07101dbb;border:1px solid #ffffff66;color:#f4d08a;font-size:8px;font-weight:950;letter-spacing:1.5px}
 .feature-copy .eyebrow{font-size:8px}.feature-copy h1{font-size:clamp(25px,4vw,39px);line-height:1.03;letter-spacing:-1.5px;margin:8px 0}.feature-copy p{font-size:11px;line-height:1.55;color:#aab5c5;margin:0 0 13px}
 .feature-cta{font-size:9px;font-weight:950;letter-spacing:1.4px;color:#f1c777}.feature-cta b{font-size:16px;margin-left:8px}
-@media(max-width:600px){.game-card{flex-basis:62vw;height:202px}.feature-showcase{grid-template-columns:1fr;gap:11px}.feature-visual{aspect-ratio:1.62}.feature-copy h1{font-size:28px}.feature-copy p{font-size:11px;max-width:440px}.feature-section{margin-top:12px}}
+@media(max-width:600px){.game-card{flex-basis:62vw;height:225px!important}.feature-showcase{grid-template-columns:1fr;gap:11px}.feature-visual{aspect-ratio:1.62}.feature-copy h1{font-size:28px}.feature-copy p{font-size:11px;max-width:440px}.feature-section{margin-top:12px}}
 
 
 /* Illustrated game cards and a quiet animated gameplay preview. */
@@ -178,7 +178,28 @@ body:before{background-image:radial-gradient(#f4c97944 1px,transparent 1px),radi
 .feature-preview-grid span{background-size:400% 300%;border:1px solid #ffffff22;animation:previewDrift 5.4s ease-in-out infinite alternate;opacity:.55}
 .feature-preview-grid span:nth-child(3n){animation-delay:-1.4s}.feature-preview-grid span:nth-child(4n){animation-delay:-2.6s}
 @keyframes previewDrift{0%{transform:translateY(0) rotate(0);opacity:.25}100%{transform:translateY(-3px) rotate(1deg);opacity:.78}}
-/* Bright, uncluttered reconstruction play surface; no enclosing mega-panel. */
+/* Clean floating collection cards: no visible card outline, corner frame or image labels. */
+.game-card{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;padding:8px 10px 12px!important;height:245px!important}
+.game-card:after{display:none}
+.game-card-art{height:145px!important;min-height:145px!important;margin:0 0 9px!important;border-radius:0!important}
+.game-card-art.photo-art{border-radius:0!important}
+.game-card-art.photo-art:after{display:none}
+.game-card .game-card-kicker,.game-card .art-stamp{display:none!important}
+.game-card strong{margin-top:0!important}
+.game-card small{min-height:30px!important}
+.card-play{position:relative!important;right:auto!important;bottom:auto!important;display:inline-flex;margin-top:9px;border:0!important;border-radius:20px;padding:7px 14px!important;background:linear-gradient(110deg,#f3d18c,#d99a3e)!important;color:#241a0b!important}
+.logic-art{background:
+ radial-gradient(circle at 25% 25%,#e6b866 0 12%,transparent 13%),
+ radial-gradient(circle at 75% 25%,#7dc8c1 0 12%,transparent 13%),
+ radial-gradient(circle at 25% 75%,#d78d78 0 12%,transparent 13%),
+ radial-gradient(circle at 75% 75%,#a8a8e8 0 12%,transparent 13%),
+ linear-gradient(135deg,#253b58,#111b2b 75%)!important;
+ box-shadow:inset 0 0 0 1px #e5bd7630}
+.logic-shapes{display:grid!important;grid-template-columns:repeat(3,44px)!important;gap:8px!important;transform:rotate(-6deg)}
+.logic-shapes i{height:44px!important;border:1px solid #ffffff30!important;background:linear-gradient(145deg,#2b405c,#111c2e)!important;box-shadow:0 7px 16px #0008}
+.feature-tag{display:none!important}
+.feature-visual{border-radius:0!important;box-shadow:none!important}
+
 body.playing{background:linear-gradient(145deg,#f8fafc,#edf3f8 58%,#f7f8fa);color:#202b3a}
 body.playing:before{opacity:.22}
 body.playing .top{border-color:#24364a18}
@@ -205,15 +226,15 @@ body.playing .secondary{background:#fff;color:#34445a;border-color:#d6dfe8}
 <div class="home-brandline"><strong>PUZZLE WORLD</strong><span>PLAY WITH YOUR MIND</span></div>
 <div class="section-head home-feature-head"><div><div class="eyebrow">PUZZLE COLLECTION</div></div><span class="home-swipe">SWIPE TO EXPLORE ↔</span></div>
 <div class="game-gallery-shell"><div class="game-gallery" id="gameGallery" aria-label="Choose a puzzle game">
-<button class="game-card" data-game="picture"><span class="game-card-kicker">01 · PLAY NOW</span><span class="game-card-art photo-art"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Taj_Mahal_in_March_2004.jpg?width=900" alt=""><span class="art-stamp">MEMORY</span></span><strong>Picture Reconstruction</strong><small>Study the photograph. Rebuild it from memory.</small><span class="card-play">PLAY&nbsp; →</span></button>
-<button class="game-card" data-game="sliding"><span class="game-card-kicker">02 · PLAY NOW</span><span class="game-card-art photo-art"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/New_York_City_at_night_HDR.jpg?width=900" alt=""><span class="art-stamp">SLIDE</span></span><strong>Sliding Worlds</strong><small>Slide the picture tiles into the right order.</small><span class="card-play">PLAY&nbsp; →</span></button>
-<button class="game-card" data-game="rotation"><span class="game-card-kicker">03 · PLAY NOW</span><span class="game-card-art photo-art rotation-art"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rubiks_cube.jpg?width=900" alt=""><span class="art-stamp">ROTATE</span></span><strong>Rotation Lab</strong><small>Turn each image fragment upright.</small><span class="card-play">PLAY&nbsp; →</span></button>
-<button class="game-card" data-game="shape"><span class="game-card-kicker">04 · PLAY NOW</span><span class="game-card-art logic-art" aria-hidden="true"><span class="logic-shapes"><i>●</i><i>◆</i><i>▲</i><i>◆</i><i>▲</i><i>●</i><i>▲</i><i>●</i><i>?</i></span></span><strong>Shape Logic</strong><small>Find the missing shape and solve the pattern.</small><span class="card-play">PLAY&nbsp; →</span></button>
+<button class="game-card" data-game="picture"><span class="game-card-art photo-art"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Taj_Mahal_in_March_2004.jpg?width=900" alt=""></span><strong>Picture Reconstruction</strong><small>Study the photograph. Rebuild it from memory.</small><span class="card-play">PLAY&nbsp; →</span></button>
+<button class="game-card" data-game="sliding"><span class="game-card-art photo-art"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/New_York_City_at_night_HDR.jpg?width=900" alt=""></span><strong>Sliding Worlds</strong><small>Slide the picture tiles into the right order.</small><span class="card-play">PLAY&nbsp; →</span></button>
+<button class="game-card" data-game="rotation"><span class="game-card-art photo-art rotation-art"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rubiks_cube.jpg?width=900" alt=""></span><strong>Rotation Lab</strong><small>Turn each image fragment upright.</small><span class="card-play">PLAY&nbsp; →</span></button>
+<button class="game-card" data-game="shape"><span class="game-card-art logic-art" aria-hidden="true"><span class="logic-shapes"><i>●</i><i>◆</i><i>▲</i><i>◆</i><i>▲</i><i>●</i><i>▲</i><i>●</i><i>?</i></span></span><strong>Shape Logic</strong><small>Find the missing shape and solve the pattern.</small><span class="card-play">PLAY&nbsp; →</span></button>
 </div></div>
 <section class="feature-section" aria-label="Featured game">
 <div class="eyebrow">FEATURED GAME</div>
 <button class="feature-showcase" id="featuredGame" data-game="picture">
-<div class="feature-visual"><img id="featuredImage" src="https://commons.wikimedia.org/wiki/Special:FilePath/Lion_front_view_portrait.jpg?width=1400" alt="Featured wildlife picture puzzle"><span class="feature-tag">SYSTEM PICK · GAME PREVIEW</span><div class="feature-preview-grid" id="featurePreviewGrid" aria-hidden="true"></div></div>
+<div class="feature-visual"><img id="featuredImage" src="https://commons.wikimedia.org/wiki/Special:FilePath/Lion_front_view_portrait.jpg?width=1400" alt="Featured wildlife picture puzzle"><div class="feature-preview-grid" id="featurePreviewGrid" aria-hidden="true"></div></div>
 <div class="feature-copy"><div class="eyebrow" id="featuredKicker">MEMORY · 5 STAGES</div><h1 id="featuredTitle">Picture Reconstruction</h1><p id="featuredDescription">Study a photograph, watch it break into fragments, then rebuild the image from memory.</p><span class="feature-cta">PLAY FEATURED GAME <b>→</b></span></div>
 </button>
 </section>
