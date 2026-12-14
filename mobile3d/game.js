@@ -17,7 +17,7 @@ if(idx===4){
  const shaft=box(valve,.07,.07,.48,mat.edge,0,.08,0);
  const pointer=new THREE.Mesh(new THREE.ConeGeometry(.13,.22,8),mat.gold);pointer.position.set(0,.08,.29);pointer.rotation.x=Math.PI/2;valve.add(pointer);
  valve.userData.valveControl=true;cell.userData.valve={group:valve,rotation:1};
- valve.rotation.y=Math.PI/2;
+ valve.rotation.y=(1-scramble)*Math.PI/2;
 }
 }}const source=new THREE.Group();source.position.set(sx-.84,.26,sz+2*.82);board.add(source);cylinder(source,.34,.4,.32,mat.gold,0,.08,0,12);cylinder(source,.26,.26,.08,mat.water,0,.27,0,20);const ring=new THREE.Mesh(new THREE.TorusGeometry(.32,.065,8,24),mat.flower);ring.rotation.x=Math.PI/2;ring.position.set(sx+goal[1]*.82,.63,sz+goal[0]*.82);board.add(ring);board.position.y=.05}
 function refreshFlow(){
@@ -55,11 +55,11 @@ function onTap(ev){
  while(obj){if(obj.userData.valveControl){control=true;obj=obj.parent;break}if(obj.userData.type)break;obj=obj.parent}
  while(obj&&!obj.userData.type)obj=obj.parent;if(!obj)return;
  const u=obj.userData;
- if(control&&u.valve){u.valve.rotation=(u.valve.rotation+1)%4;u.valve.group.rotation.y=u.valve.rotation*Math.PI/2}
- else{u.rotation=(u.rotation+1)%4;u.correctMask=rotateMask(u.baseMask,u.rotation);obj.rotation.y=u.rotation*Math.PI/2}
+ if(control&&u.valve){u.valve.rotation=(u.valve.rotation+1)%4;u.valve.group.rotation.y=(u.valve.rotation-u.rotation)*Math.PI/2}
+ else{u.rotation=(u.rotation+1)%4;u.correctMask=rotateMask(u.baseMask,u.rotation);obj.rotation.y=u.rotation*Math.PI/2;if(u.valve)u.valve.group.rotation.y=(u.valve.rotation-u.rotation)*Math.PI/2}
  moveCount++;$('moves').textContent=moveCount;refreshFlow()
 }
-function resetBoard(){$('complete').classList.add('hidden');$('game').classList.remove('hidden');tiles.forEach(t=>{const u=t.userData;u.rotation=u.initialRotation;u.correctMask=rotateMask(u.baseMask,u.rotation);t.rotation.y=u.rotation*Math.PI/2;u.waterPieces.forEach(w=>w.visible=false);if(u.valve){u.valve.rotation=1;u.valve.group.rotation.y=Math.PI/2}});moveCount=0;complete=false;restoring=false;gardenParts.forEach(part=>{const dry=part.kind==='lawn'?0x786d49:part.kind==='leaf'?0x716d4c:0x8b7960;part.mesh.material.color.setHex(dry);if(part.kind==='flower')part.mesh.scale.setScalar(1)});$('release').textContent='RELEASE WATER ↗';$('moves').textContent='0';$('status').textContent='Turn a channel to begin.';refreshFlow()}
+function resetBoard(){$('complete').classList.add('hidden');$('game').classList.remove('hidden');tiles.forEach(t=>{const u=t.userData;u.rotation=u.initialRotation;u.correctMask=rotateMask(u.baseMask,u.rotation);t.rotation.y=u.rotation*Math.PI/2;u.waterPieces.forEach(w=>w.visible=false);if(u.valve){u.valve.rotation=1;u.valve.group.rotation.y=(u.valve.rotation-u.rotation)*Math.PI/2}});moveCount=0;complete=false;restoring=false;gardenParts.forEach(part=>{const dry=part.kind==='lawn'?0x786d49:part.kind==='leaf'?0x716d4c:0x8b7960;part.mesh.material.color.setHex(dry);if(part.kind==='flower')part.mesh.scale.setScalar(1)});$('release').textContent='RELEASE WATER ↗';$('moves').textContent='0';$('status').textContent='Turn a channel to begin.';refreshFlow()}
 function resize(){if(!renderer)return;const w=$('scene').clientWidth,h=$('scene').clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
 function animate(){
  const elapsed=clock.getElapsedTime(),pulse=1.05+Math.sin(elapsed*3.2)*.18;
