@@ -443,6 +443,13 @@ body.reviewing .game-controls .secondary{background:linear-gradient(145deg,#f7f9
 #slidingView .slide-picker-head strong{font-size:9px;letter-spacing:1.7px;font-weight:950}
 #slidingView .slide-picker-head span{font-size:8px;letter-spacing:1px;font-weight:850;color:#aab7ca}
 
+
+/* Locked picture worlds remain visible but cannot be selected yet. */
+.slide-picture-card.locked{cursor:not-allowed;opacity:.68;filter:saturate(.48);border-color:#64718766;background:linear-gradient(155deg,#1b2738,#0e1725);box-shadow:inset 0 1px #ffffff0c}
+.slide-picture-card.locked img{filter:grayscale(.78) brightness(.58)}
+.slide-picture-card.locked .slide-card-status{color:#c0cad8;font-size:7px;letter-spacing:.25px}
+.slide-picture-card.locked:active{transform:none}
+
 </style></head><body><main>
 <header class="top"><div class="brand"><i>✦</i>PUZZLE WORLD</div><div class="top-note">PUZZLE COLLECTION</div></header>
 <section id="homeView" class="view active">
