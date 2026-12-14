@@ -8,9 +8,21 @@ Open this folder through the repository's GitHub Pages deployment after the mobi
 - Three.js 3D garden scene with procedural trees, flowers, spring pool, stone board, and visible raised channels.
 - Touch rotation of channel pieces in quarter turns.
 - A deterministic route graph that only wets source-connected channels with matching openings.
-- A simple end-of-route completion action and reset.
+- Small animated water droplets travel along the visible route.
+- Releasing water starts a gradual garden-restoration animation: the lawn greens, tree crowns recover, and flowers bloom.
+- Reset returns the board and garden to their starting state.
 
-## Important status
-This is the first implementation pass, not a finished game. It has not yet been run on an iPhone or profiled on mobile hardware. The current level is a basic pipe-routing prototype; directional valves, pressure/sequence mechanics, richer moving water, progressive garden restoration, audio/haptics, additional stages, and automated puzzle tests remain to be built.
+## Current limitations
+This remains an early playable prototype, not a finished game. The route puzzle currently uses a basic channel-matching rule. Directional valves, pressure and capacity constraints, multi-stage mechanisms, deliberate decoy branches, additional levels, sound, haptics, and a polished water simulation remain future work.
 
 Three.js is loaded from jsDelivr, so the page requires an internet connection.
+
+## Validation status
+The source has been updated, but it has **not** yet been run in a browser or tested on an iPhone. Before publishing or merging, validate:
+1. The scene loads without JavaScript or WebGL errors on iPhone Safari.
+2. Tapping a channel rotates it once and increments the move counter.
+3. Water appears only on source-connected channels with matching openings.
+4. Reset restores the original scrambled board and dry garden.
+5. Releasing an incomplete route does not trigger restoration.
+6. Releasing a complete route keeps the water visible and gradually restores the garden.
+7. The board and controls remain usable in portrait orientation.
