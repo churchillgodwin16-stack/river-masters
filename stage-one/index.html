@@ -293,6 +293,29 @@ body.playing .board.full-board .slot{border:0!important;background:transparent!i
 body.playing .board.full-board .slot .slot-guide{display:none!important}
 body.playing .message{font-size:12px;color:#e0e8f3}
 @media(max-width:600px){body.playing #gameView{padding-top:calc(142px + env(safe-area-inset-top,0px))}body.playing .play-fixed{width:calc(100vw - 30px);padding-top:5px}body.playing .play-title{font-size:17px}body.playing .hud .stat{padding:6px 3px}body.playing .hud .stat span{font-size:7px;letter-spacing:0}body.playing .hud .stat strong{font-size:15px}}
+
+/* Beginner-friendly picture selection and compact reference layout */
+body.playing .rebuild-picker{margin:8px 0 7px;padding:0}
+body.playing .rebuild-picker-head{display:flex;justify-content:space-between;align-items:center;margin:0 0 6px;font-size:10px;color:#f4f7fc}
+body.playing .rebuild-picker-head span{color:#c7d5e8;font-size:9px}
+body.playing .rebuild-collection{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 7px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+body.playing .rebuild-choice{flex:0 0 104px;width:104px;min-width:104px;padding:4px;border:1px solid #647a96;border-radius:9px;background:#172941;color:#f5f8ff;scroll-snap-align:start}
+body.playing .rebuild-choice img{display:block;width:100%;height:62px;object-fit:cover;border-radius:6px}
+body.playing .rebuild-choice span{display:block;padding:5px 2px 3px;font-size:10px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.playing .rebuild-choice.active{border:2px solid #f2c36b;background:#243b59;box-shadow:0 0 0 2px #f2c36b30}
+body.playing .study-row{display:flex;justify-content:center;margin:5px 0 8px!important}
+body.playing .game-photo-wrap{width:min(100%,340px);max-width:340px;margin:0 auto}
+body.playing .photo-frame.game-photo{aspect-ratio:2.05!important}
+body.playing .game-controls{gap:8px}
+body.playing #start{font-weight:900}
+body.playing .arena-head{color:#f5f8ff}
+body.playing .phase,body.playing #message,body.playing .tray-title,body.playing .photo-caption{color:#dce8f8!important;font-weight:750}
+body.playing .slot.selected{outline:3px solid #f2c36b;outline-offset:-3px}
+body.playing .piece.selected{outline:3px solid #f2c36b;outline-offset:2px;filter:brightness(1.18)}
+body.playing .slot.wrong{border:2px solid #ef8d78!important}
+body.playing .slot.correct{border:0!important}
+body.playing .piece{touch-action:manipulation}
+@media(max-width:600px){body.playing .rebuild-choice{flex-basis:94px;width:94px;min-width:94px}body.playing .rebuild-choice img{height:56px}body.playing .game-photo-wrap{width:min(100%,310px)}}
 </style></head><body><main>
 <header class="top"><div class="brand"><i>✦</i>PUZZLE WORLD</div><div class="top-note">PUZZLE COLLECTION</div></header>
 <section id="homeView" class="view active">
@@ -329,15 +352,15 @@ body.playing .message{font-size:12px;color:#e0e8f3}
 <button class="back" id="backGallery">← &nbsp; ALL GAME EXPERIENCES</button>
 <div class="intro-layout"><figure class="intro-photo"><div class="photo-frame"><img id="introImage" alt="Lion wildlife photograph"></div><figcaption class="photo-label" id="introPhotoLabel">STAGE 01 · THE KING</figcaption></figure>
 <div class="intro-copy"><div class="eyebrow" id="introEyebrow">PICTURE · STAGE 01</div><h1 id="introTitle">The King</h1><p id="introDescription">Study this remarkable wildlife photograph. When the image breaks apart, trust your memory and rebuild the complete picture piece by piece.</p>
-<div class="rules"><div class="rule"><b>✦</b> Study the full photograph before it breaks.</div><div class="rule"><b>✦</b> Select each fragment, then choose its position.</div><div class="rule"><b>✦</b> Finish before either your time or moves run out.</div><div class="rule"><b>✦</b> Complete a stage to unlock the next one.</div></div>
+<div class="rules"><div class="rule"><b>✦</b> Study the full photograph before it breaks.</div><div class="rule"><b>✦</b> Choose a picture, study it, then tap fragments to fill the next space.</div><div class="rule"><b>✦</b> Finish before either your time or moves run out.</div><div class="rule"><b>✦</b> Complete a stage to unlock the next one.</div></div>
 <button class="primary" id="startGame">Start this stage&nbsp; →</button></div></div>
 </section>
 <section id="gameView" class="view">
 <div class="play-fixed"><div class="play-top"><div><div class="eyebrow">PUZZLE WORLD</div><div class="play-title" id="gameStageTitle">THE KING</div></div><div style="display:flex;align-items:center;gap:12px"><div class="play-stage" id="gameStageNo">BEGINNER</div><button class="back" id="exitGame">Exit&nbsp; ×</button></div></div>
 <div class="hud"><div class="stat"><span>TIME LEFT</span><strong id="time">02:30</strong></div><div class="stat"><span>MOVES LEFT</span><strong id="movesLeft">26</strong></div><div class="stat"><span>MISPLACED</span><strong id="errors">0</strong></div><div class="stat"><span>DIFFICULTY</span><strong id="stage">—</strong></div></div>
 <div class="game-controls"><button class="primary" id="start">Begin the shatter</button><button class="secondary" id="restart">Restart</button></div></div>
-<div class="study-row"><div class="study-copy"><h2>Study. Remember. Rebuild.</h2><p>Look closely at the photograph. You can revisit it above the puzzle whenever you need to.</p></div><figure class="intro-photo game-photo-wrap"><div class="photo-frame game-photo"><img id="gameImage" alt="Selected picture to rebuild"></div><figcaption class="photo-caption" id="photoCaption">THE KING · STUDY THE IMAGE</figcaption></figure></div>
-<div class="rebuild-picker"><div class="rebuild-picker-head"><strong>CHOOSE YOUR PICTURE</strong><span>Swipe to explore</span></div><div class="rebuild-collection" id="rebuildCollection" aria-label="Choose a picture to rebuild"></div></div>
+<div class="rebuild-picker"><div class="rebuild-picker-head"><strong>1 · CHOOSE YOUR PICTURE</strong><span>Swipe pictures ↔</span></div><div class="rebuild-collection" id="rebuildCollection" aria-label="Choose a picture to rebuild"></div></div><div class="study-row"><div class="study-copy"><h2>Study. Remember. Rebuild.</h2><p>Look closely at the photograph. You can revisit it above the puzzle whenever you need to.</p></div><figure class="intro-photo game-photo-wrap"><div class="photo-frame game-photo"><img id="gameImage" alt="Selected picture to rebuild"></div><figcaption class="photo-caption" id="photoCaption">THE KING · STUDY THE IMAGE</figcaption></figure></div>
+
 <section class="arena"><div class="arena-head"><strong>REBUILD WHAT WAS BROKEN</strong><span class="phase" id="phase">READY</span></div>
 <div class="board hidden" id="board" aria-label="Reconstruction board"></div>
 <div class="tray-title hidden" id="trayTitle"><span>SCATTERED PIECES</span><small>Tap a fragment to fill the next open position</small></div><div class="tray hidden" id="tray"></div>
