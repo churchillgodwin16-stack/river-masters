@@ -50,3 +50,16 @@ button{touch-action:none}
  .minimap-wrap{width:100px}
 }
 .drive.is-held,.boost.is-held{filter:brightness(.78);transform:scale(.97);outline:2px solid rgba(255,255,255,.9);outline-offset:1px}
+
+/* Racing title treatment and clear forward-view layout */
+.brand{gap:12px}.brand-title{display:flex;flex-direction:column;gap:3px;font-size:15px;letter-spacing:2.4px;font-weight:950;text-shadow:0 2px 8px #000}.brand-title b{color:#fff}.brand-title small{font-size:7px;letter-spacing:2.2px;color:rgba(255,255,255,.72);font-weight:700}
+.mark{width:38px;height:38px;border-radius:5px;border:1px solid rgba(255,255,255,.8);color:#fff;box-shadow:none;font-weight:950}
+.start-screen{background:linear-gradient(90deg,rgba(3,13,21,.82),rgba(3,13,21,.22));backdrop-filter:none}
+.start-card{max-width:460px;border-left:3px solid #fff;background:linear-gradient(110deg,rgba(4,15,24,.94),rgba(4,15,24,.68));box-shadow:0 18px 60px rgba(0,0,0,.34)}
+.start-card h1{font-style:italic;font-weight:1000;letter-spacing:-3.5px;text-shadow:0 5px 24px rgba(0,0,0,.55)}
+.start-card h1 em{color:#fff;-webkit-text-stroke:1px rgba(255,255,255,.7)}
+.mode-grid button{border-radius:4px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.45);font-size:11px}
+.mode-grid button span{color:rgba(255,255,255,.7)}
+.stick{touch-action:none}.stick-knob{transition:transform .055s linear}
+.drive-controls .brake{color:#fff;border-color:#fff;background:rgba(0,0,0,.68)}
+@media(max-width:520px){.brand-title{font-size:12px}.brand-title small{font-size:6px}}
