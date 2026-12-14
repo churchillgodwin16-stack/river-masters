@@ -1,4 +1,4 @@
-name: Deploy River Masters to GitHub Pages
+name: Deploy Echo Water to GitHub Pages
 
 on:
   push:
