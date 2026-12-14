@@ -28,7 +28,7 @@ function draw(){
     grid.append(b);
   }
   document.querySelector("#fill").textContent=state.cisternFill+" / 4";
-  document.querySelector("#pressure").textContent=sim.pressureReady?"READY":sim.cisternReached?"BUILDING":"LOW";
+  document.querySelector("#pressure").textContent=state.cisternFill>=STAGE_ONE.cistern.pressureRequired?"READY":state.cisternFill>0?"BUILDING":"LOW";
   document.querySelector("#beds").textContent=Object.values(state.beds).filter(Boolean).length+" / 2";
   const selector=document.querySelector("#selector");
   selector.textContent="Selector: "+state.selector.toUpperCase();
