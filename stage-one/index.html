@@ -1,14 +1,49 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#102522"><title>Echo Water — Orchard Waterworks</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#102522"><title>Echo Water — The Orchard Waterworks</title>
 <style>
-:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#294b3b 0%,#102522 65%);color:#edf4e9;font:15px system-ui;padding:18px}main{max-width:760px;margin:auto}h1{font:clamp(27px,6vw,38px) Georgia;margin:18px 0 7px;line-height:1.08}.eyebrow{letter-spacing:3px;color:#b4cbb7;font-size:11px}.sub,.help{color:#a9beb0}.stats{display:flex;justify-content:space-between;gap:12px;margin:18px 0}.stats div{font-size:11px;letter-spacing:1px;color:#b5c9ba}.stats strong{display:block;font-size:clamp(18px,5vw,22px);letter-spacing:0;color:#f2f5e9;margin-top:3px}.scene{background:linear-gradient(145deg,#294a37,#1d382d);border:1px solid #54715b;border-radius:17px;padding:12px;box-shadow:0 18px 45px #06161080}.stream{padding:12px;background:linear-gradient(90deg,#15566b,#2285a0,#15566b);border-radius:9px;margin-bottom:11px;letter-spacing:2px;text-align:center;color:#e3faff;font-size:12px;animation:current 5s linear infinite;background-size:200% 100%}.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.tile{aspect-ratio:1;min-width:0;border-radius:8px;border:1px solid #69805d;background:#34563d;color:#f1e5c5;font-size:clamp(16px,4.5vw,27px);position:relative;padding:0;touch-action:manipulation}.tile:disabled{opacity:1}.pipe{background:linear-gradient(145deg,#c4b18a,#8e7954);color:#2d3026;border-color:#d1c09a}.wet{background:linear-gradient(145deg,#45a7bd,#236c83)!important;color:white!important;box-shadow:inset 0 0 16px #a5f3ff70,0 0 9px #43b7d755}.fixed{background:#4a4b3c}.bed{background:#48643a}.done{background:#75984d}.source{background:#1b7087}.cistern{background:#866d3c}.tile small{position:absolute;bottom:2px;left:0;right:0;font-size:7px}.tile:focus-visible,.actions button:focus-visible{outline:2px solid #c8edff;outline-offset:2px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.actions button{padding:11px 13px;border-radius:24px;border:1px solid #648576;background:#203d34;color:white;font:inherit;font-size:13px;touch-action:manipulation}.actions button:disabled{opacity:.4}.garden{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.garden-bed{border:1px solid #53694f;border-radius:12px;padding:12px;background:linear-gradient(#334c36,#293d2d);color:#c5d4b9;transition:background .6s,border-color .6s}.garden-bed strong{display:block;font-size:12px;letter-spacing:1px}.garden-bed span{display:block;font-size:12px;margin-top:5px;color:#a8b99d}.garden-bed.restored{background:linear-gradient(#65884a,#355c37);border-color:#a6d27d;color:#f1ffdb}.garden-bed.restored span{color:#e0f4c8}.message{padding:13px;background:#19352e;border-left:3px solid #e8c77b;min-height:48px;font-size:13px;line-height:1.5}.help{font-size:12px;line-height:1.6;margin-top:13px}@keyframes current{to{background-position:200% 0}}@media(max-width:480px){body{padding:12px}.scene{padding:8px}.grid{gap:3px}.tile{border-radius:5px}.tile small{font-size:6px}.stats{gap:7px}.garden-bed{padding:10px}}
+:root{color-scheme:dark;--ink:#f1f4e8;--muted:#b7c8b7;--aqua:#76e4df;--gold:#e9d19a}
+*{box-sizing:border-box}body{margin:0;background:#102b27;color:var(--ink);font:15px system-ui;padding:clamp(8px,2vw,22px);background-image:radial-gradient(ellipse at 50% -10%,#426b4b,#102b27 65%)}main{max-width:940px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:4px 2px 13px;border-bottom:1px solid #d8ead022}
+.brand{font-size:11px;letter-spacing:3px;color:#d8e8d7}.brand span{color:#8de2d1}
+h1{font:clamp(27px,5vw,43px) Georgia;margin:17px 0 4px;line-height:1.08}.sub{color:#bdcdbb;margin:0 0 14px;font-size:13px}
+.hud{display:flex;gap:10px;justify-content:space-between;margin:12px 0}.metric{flex:1;border-bottom:1px solid #a7c7a933;padding:7px 3px;color:#a9c4ad;font-size:9px;letter-spacing:1.5px}.metric strong{display:block;font-size:19px;letter-spacing:0;color:#f5f0dc;margin-top:3px}
+.world{position:relative;overflow:hidden;border:1px solid #94bb7c66;border-radius:18px;background:linear-gradient(#82b98a 0%,#427e56 45%,#174c3c 100%);box-shadow:0 20px 50px #061b1780;padding:12px}
+.world:before{content:"";position:absolute;inset:0;background:url('../garden-landscape.svg') center/cover;opacity:.28;pointer-events:none}
+.world-head{position:relative;display:flex;justify-content:space-between;align-items:center;font-size:9px;letter-spacing:1.5px;color:#f0f5d9;margin:0 2px 10px}
+.stream{position:relative;border-radius:8px;background:linear-gradient(90deg,#0a6675,#36c8c1,#0b7180);padding:10px;text-align:center;color:#eafff9;font-size:10px;letter-spacing:2px;box-shadow:inset 0 0 15px #b5fff455;margin-bottom:8px;overflow:hidden}
+.stream:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 22px,#eaffff66 23px 25px,transparent 26px 45px);animation:current 1.2s linear infinite}
+.board{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;max-width:690px;margin:auto;z-index:1}
+.tile{position:relative;aspect-ratio:1;min-width:0;border:1px solid #d7d2a4;border-radius:9px;background:linear-gradient(145deg,#c7b88e,#716146);color:#25372d;padding:0;display:grid;place-items:center;box-shadow:inset 0 2px 5px #fff8d477,inset 0 -5px 8px #1b211c55,0 3px 5px #09251b99;font-size:clamp(19px,4.2vw,34px);touch-action:manipulation}
+.tile:focus-visible{outline:3px solid #fff4bd;outline-offset:2px}.tile .glyph{pointer-events:none}.tile small{position:absolute;bottom:2px;left:0;right:0;font-size:7px;letter-spacing:.5px;font-weight:900}
+.tile.empty{background:linear-gradient(145deg,#56874f,#23583b);border-color:#9bc67b66;opacity:.85}
+.tile.pipe{cursor:pointer}.tile.wet{background:linear-gradient(145deg,#5dc9b2,#187c76);color:#f1ffed;box-shadow:inset 0 0 15px #c8fff477,0 0 11px #56f3df99;border-color:#c2fff0}
+.tile.source{background:linear-gradient(145deg,#71e9df,#0b7480);color:#073b45;border-color:#d2fff6;box-shadow:0 0 0 2px #d5fff4,0 0 22px #6af9ed}
+.tile.tank{background:linear-gradient(145deg,#d9c68c,#94713d);color:#362b17;border-color:#fff0b4}
+.tile.tank.ready{background:linear-gradient(145deg,#f5e4a6,#b88b44);box-shadow:0 0 18px #ffdf82aa}
+.tile.gate{background:linear-gradient(145deg,#747e70,#3d5145);color:#f2e3b8}
+.tile.gate.open{background:linear-gradient(145deg,#6ee2c5,#167b69);color:#f4fff2}
+.tile.bed{background:linear-gradient(145deg,#8c6947,#4c422d);color:#c2a66c}
+.tile.bed.restored{background:linear-gradient(145deg,#d5e58e,#4c9a57);color:#fff8c7;box-shadow:0 0 17px #b8ee8a99}
+.tile.block{background:radial-gradient(circle at 30% 25%,#c2c4a8,#596657 70%,#35483d);color:#354237}
+.tile.leak{background:linear-gradient(145deg,#9b6651,#553b32);color:#ffe1c7}
+.tile.selected{outline:3px solid var(--gold);outline-offset:-3px}
+.bottom{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:13px 0 0}
+button.action{border:1px solid #c6e6c65c;border-radius:24px;background:#123b34;color:#f0f6df;padding:11px 15px;font:600 11px system-ui;letter-spacing:.6px;touch-action:manipulation}
+button.action.primary{background:linear-gradient(110deg,#d8eaa9,#76d8b5);color:#13372f;border:0;font-weight:900}
+button.action:disabled{opacity:.4}
+.beds{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:11px}
+.bed-card{border:1px solid #b5d4a844;border-radius:12px;padding:10px 12px;background:linear-gradient(110deg,#264e36dd,#163d30dd);color:#d8e8c8;min-height:70px}
+.bed-card strong{font-size:10px;letter-spacing:1.3px}.bed-card p{font-size:11px;color:#afc6a6;margin:5px 0 0}.bed-card.restored{background:linear-gradient(110deg,#8bb85a,#326b3d);border-color:#d6f2a4;color:#fff8db}
+.message{margin-top:11px;padding:12px 14px;border-left:3px solid var(--gold);background:#102f2b;color:#e6f0df;font-size:12px;line-height:1.55;min-height:45px}
+.legend{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;color:#c4d5c0;font-size:9px;margin-top:10px}.legend span{white-space:nowrap}
+@keyframes current{to{transform:translateX(45px)}}@media(max-width:480px){.world{padding:8px}.board{gap:3px}.tile{border-radius:6px}.tile small{font-size:6px}.hud{gap:6px}.metric strong{font-size:17px}.beds{gap:7px}.bed-card{padding:9px}.bottom button{padding:10px 12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head>
-<body><main><div class="eyebrow">ECHO WATER · FIELD TEST</div><h1>The Orchard’s Broken Waterworks</h1><p class="sub">Repair the spring-fed network, build pressure, then bring both garden beds back to life.</p>
-<div class="stats"><div>CISTERN<strong id="fill">0 / 4</strong></div><div>PRESSURE<strong id="pressure">LOW</strong></div><div>BEDS<strong id="beds">0 / 2</strong></div></div>
-<section class="scene" aria-label="Waterworks puzzle board"><div class="stream">≈ SPRING CHANNEL · INTAKE ≈</div><div class="grid" id="grid"></div></section>
-<div class="garden" aria-label="Orchard restoration"><div class="garden-bed" id="northBed"><strong>NORTH ORCHARD</strong><span>Dry soil · awaiting water</span></div><div class="garden-bed" id="southBed"><strong>SOUTH ORCHARD</strong><span>Dry soil · awaiting water</span></div></div>
-<div class="actions"><button id="seal">Seal damaged branch</button><button id="cycle">Run water cycle</button><button id="sluice" disabled>Open sluice</button><button id="selector">Selector: North</button><button id="reset">Reset</button></div>
-<div class="message" id="message" aria-live="polite">The spring is running. Tap a movable pipe to rotate it.</div>
-<p class="help">Tap movable pipes to rotate them. Seal the damaged branch, fill the cistern, open the sluice, then use the selector to water each orchard bed separately. Blue pipe sections show the active connected route.</p>
+</style></head><body><main>
+<header><div class="brand"><span>✦</span> ECHO WATER</div><div class="brand">THE ORCHARD · STAGE 01</div></header>
+<h1>The Orchard’s Broken Waterworks</h1><p class="sub">Bring the spring back through the old stone channels. Restore both orchard beds.</p>
+<div class="hud"><div class="metric">CISTERN<strong id="fill">0 / 4</strong></div><div class="metric">PRESSURE<strong id="pressure">LOW</strong></div><div class="metric">ORCHARD<strong id="bedsCount">0 / 2</strong></div><div class="metric">MOVES<strong id="moves">0</strong></div></div>
+<section class="world" aria-label="Orchard waterworks"><div class="world-head"><span>THE SPRING RUNS BELOW THE WALL</span><span>✦ OLD ORCHARD</span></div><div class="stream">≈ ≈ ≈ &nbsp; SPRING WATER &nbsp; ≈ ≈ ≈</div><div class="board" id="grid" aria-label="Interactive waterworks"></div><div class="legend"><span>◉ source</span><span>╱ pipe</span><span>▤ cistern</span><span>▥ sluice</span><span>♧ dry bed</span></div></section>
+<div class="beds"><div class="bed-card" id="northBed"><strong>NORTH ORCHARD</strong><p>Dry soil · waiting for water</p></div><div class="bed-card" id="southBed"><strong>SOUTH ORCHARD</strong><p>Dry soil · waiting for water</p></div></div>
+<div class="bottom"><button class="action primary" id="cycle">Run water through the system</button><button class="action" id="reset">Restart stage</button></div>
+<div class="message" id="message" aria-live="polite">Tap a channel to turn it. Tap the damaged pipe to seal it, the cistern to open its sluice when pressure is ready, and the junction to switch orchard branches.</div>
 </main><script type="module" src="./play.js"></script></body></html>
