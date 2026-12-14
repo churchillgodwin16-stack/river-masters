@@ -56,9 +56,38 @@ function openGame(){
 }
 function fmt(n){return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");}
 function renderHud(){$("time").textContent=fmt(seconds);$("movesLeft").textContent=movesLeft;$("errors").textContent=errors;}
+let pieceSvgId=0;
+function seededEdge(row,col,axis){
+ const n=(row*73856093+col*19349663+(axis==="v"?83492791:297121507))>>>0;
+ return (n&1)?1:-1;
+}
+function edgeSegment(x,y,dx,dy,nx,ny,tab,depth,span){
+ const p=(t,o=0)=>[+(x+dx*100*t+nx*o).toFixed(2),+(y+dy*100*t+ny*o).toFixed(2)];
+ if(!tab)return "L "+p(1).join(" ");
+ const a=.5-span/2,b=.5+span/2,h=depth*tab;
+ const p0=p(a),p1=p(a+.12,h),p2=p(b-.12,h),p3=p(b);
+ const c1=p(a+.055,0),c2=p(a+.075,h*.72);
+ const c3=p(a+.12,h*1.3),c4=p(.5-.035,h*1.3);
+ const c5=p(.5+.035,h*1.3),c6=p(b-.12,h*1.3);
+ const c7=p(b-.075,h*.72),c8=p(b-.055,0);
+ return "L "+p0.join(" ")+" C "+c1.join(" ")+","+c2.join(" ")+","+p1.join(" ")+" C "+c3.join(" ")+","+c4.join(" ")+","+p(.5,h*1.3).join(" ")+" C "+c5.join(" ")+","+c6.join(" ")+","+p2.join(" ")+" C "+c7.join(" ")+","+c8.join(" ")+","+p3.join(" ")+" L "+p(1).join(" ");
+}
+function tilePath(id){
+ const cols=state.stage.cols,rows=state.stage.rows,c=id%cols,r=Math.floor(id/cols);
+ const depth=[13,15,17,19,21][Math.min(4,state.stage.id-1)];
+ const span=[.27,.31,.34,.29,.36][Math.min(4,state.stage.id-1)];
+ const top=r===0?0:-seededEdge(r,c,"h"),right=c===cols-1?0:seededEdge(r,c+1,"v");
+ const bottom=r===rows-1?0:seededEdge(r+1,c,"h"),left=c===0?0:-seededEdge(r,c,"v");
+ return "M 0 0 "+edgeSegment(0,0,1,0,0,-1,top,depth,span)+" "+edgeSegment(100,0,0,1,1,0,right,depth,span)+" "+edgeSegment(100,100,-1,0,0,1,bottom,depth,span)+" "+edgeSegment(0,100,0,-1,-1,0,left,depth,span)+" Z";
+}
 function art(id){
- const cols=state.stage.cols,rows=state.stage.rows,w=600/cols,h=500/rows,c=id%cols,r=Math.floor(id/cols),x=c*w,y=r*h;
- return '<svg class="piece-art" viewBox="'+x+" "+y+" "+w+" "+h+'" preserveAspectRatio="none"><image href="'+artworkUrl+'" x="0" y="0" width="600" height="500" preserveAspectRatio="xMidYMid slice"/></svg>';
+ const cols=state.stage.cols,rows=state.stage.rows,c=id%cols,r=Math.floor(id/cols);
+ const clip="echoPiece"+(++pieceSvgId),d=tilePath(id);
+ return '<svg class="piece-art" viewBox="0 0 100 100" preserveAspectRatio="none" overflow="visible"><defs><clipPath id="'+clip+'"><path d="'+d+'"/></clipPath></defs><image href="'+artworkUrl+'" x="'+(-c*100)+'" y="'+(-r*100)+'" width="'+(cols*100)+'" height="'+(rows*100)+'" preserveAspectRatio="none" clip-path="url(#'+clip+')"/><path d="'+d+'" fill="none" stroke="#ffffffa8" stroke-width=".8" vector-effect="non-scaling-stroke"/></svg>';
+}
+function emptySlotArt(slot){
+ const d=tilePath(slot);
+ return '<svg class="slot-guide" viewBox="0 0 100 100" preserveAspectRatio="none" overflow="visible" aria-hidden="true"><path d="'+d+'" fill="#f1eee8" fill-opacity=".62" stroke="#c8c1b5" stroke-width="1.15" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/></svg>';
 }
 function render(){
  board.innerHTML="";tray.innerHTML="";
@@ -68,7 +97,7 @@ function render(){
   const b=document.createElement("button");
   b.className="slot"+(id!==null?" filled":"")+(id!==null&&id!==slot?" wrong":"")+(state.selected!==null&&id===null?" selected":"");
   b.setAttribute("aria-label",id===null?"Empty picture position "+(slot+1):"Placed fragment. Tap to return it");
-  if(id!==null)b.innerHTML=art(id);
+  if(id!==null)b.innerHTML=art(id);else b.innerHTML=emptySlotArt(slot);
   b.disabled=!activeGame;
   b.addEventListener("click",()=>{
    if(!activeGame)return;
