@@ -496,26 +496,20 @@ body.sliding-immersive #slidingView .gallery-hint{display:none}
 }
 
 
-/* Final immersive layout: instruction left, restart right, puzzle gets the freed space. */
-body.sliding-immersive #slidingView{position:relative;min-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom))}
-body.sliding-immersive #slidingView .play-top{display:none!important}
-body.sliding-immersive #slidingView .slide-controls{position:static;order:-1;display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;padding:0 2px}
-body.sliding-immersive #slidingView .slide-controls strong{display:block!important;font-size:11px;letter-spacing:1.5px;color:#e9edf5}
-body.sliding-immersive #slidingView .slide-controls button{position:static;min-width:100px;margin:0;padding:10px 15px}
-body.sliding-immersive #slidingView .hud{order:0;margin:0 0 12px;flex-shrink:0}
-body.sliding-immersive #slidingView{width:100%;box-sizing:border-box;align-items:stretch}
-body.sliding-immersive #slidingView .slide-board{order:1;display:grid;width:min(calc(100vw - 32px),calc(100dvh - 190px),480px);height:auto;max-width:480px;max-height:none;flex:0 0 auto;min-width:0;min-height:0;aspect-ratio:1;align-self:center;justify-self:center;position:relative;left:auto;right:auto;transform:none;margin:0 auto}
+/* Immersive play: keep the full-size board centered in the available screen width. */
+body.sliding-immersive #slidingView{position:relative;width:100%;max-width:none;box-sizing:border-box;min-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));padding: max(8px,env(safe-area-inset-top)) 0 max(8px,env(safe-area-inset-bottom));align-items:stretch;overflow-x:hidden}
+body.sliding-immersive #slidingView .slide-board{order:1;display:grid;width:min(calc(100vw - 20px),calc(100dvh - 145px));height:auto;max-width:none;max-height:none;flex:0 0 auto;min-width:0;min-height:0;aspect-ratio:1;align-self:center;justify-self:center;position:relative;left:0;right:0;transform:none;margin-left:auto!important;margin-right:auto!important}
 body.sliding-immersive #slidingView .gallery-hint{display:none}
 @media(max-width:600px){
+ body.sliding-immersive #slidingView{padding-left:0;padding-right:0}
  body.sliding-immersive #slidingView .slide-controls{margin-bottom:10px}
  body.sliding-immersive #slidingView .slide-controls strong{font-size:10px}
  body.sliding-immersive #slidingView .hud{gap:5px;margin-bottom:9px}
  body.sliding-immersive #slidingView .stat{padding:7px 5px}
  body.sliding-immersive #slidingView .stat span{font-size:7px;letter-spacing:1px}
  body.sliding-immersive #slidingView .stat strong{font-size:16px}
- body.sliding-immersive #slidingView .slide-board{width:min(calc(100vw - 32px),calc(100dvh - 190px),480px);margin-left:auto!important;margin-right:auto!important}
+ body.sliding-immersive #slidingView .slide-board{width:min(calc(100vw - 20px),calc(100dvh - 145px));margin-left:auto!important;margin-right:auto!important}
 }
-
 </style></head><body><main>
 <header class="top"><div class="brand"><i>✦</i>PUZZLE WORLD</div><div class="top-note">PUZZLE COLLECTION</div></header>
 <section id="homeView" class="view active">
