@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#fbfaf7"><title>Echo Water — Rebuild What Was Broken</title>
+<meta name="theme-color" content="#fbfaf7"><title>Puzo World — A World of Puzzles</title>
 <style>
 :root{color-scheme:light;--ink:#202536;--muted:#758095;--gold:#d89a36;--red:#c65b42;--line:#e9e6df;--paper:#fbfaf7}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 78% 0%,#fff0d9 0,transparent 34%),radial-gradient(ellipse at 8% 26%,#e9f2ff 0,transparent 38%),linear-gradient(145deg,#fff 0%,#fbfaf7 55%,#f5f2ed 100%);overflow-x:hidden}
@@ -90,35 +90,85 @@ main{width:min(1120px,100%);margin:auto;padding:env(safe-area-inset-top) clamp(1
 .art-rotation:before{content:"";position:absolute;width:115px;height:85px;border:1px dashed #c58e3e;border-radius:50%;transform:rotate(-18deg)}
 .art-shape:before{content:"";position:absolute;width:105px;height:95px;border:1px solid #c58e3e;clip-path:polygon(50% 0,100% 25%,82% 100%,18% 100%,0 25%);background:#d7a6531a}
 @media(max-width:600px){.game-card{flex-basis:78vw;height:235px}.game-card-art{height:108px}}
+
+/* Puzo World: dark discovery space; bright, uncluttered play surfaces. */
+:root{color-scheme:dark;--ink:#f2f3f7;--muted:#a5adbd;--gold:#e5b35c;--red:#df7555;--line:#ffffff20;--paper:#0b101a}
+body{background:radial-gradient(ellipse at 50% -15%,#293a56 0,transparent 45%),radial-gradient(ellipse at 85% 48%,#532d292b,transparent 35%),linear-gradient(150deg,#080c14,#101827 58%,#080c14);color:#f2f3f7}
+body:before{background-image:radial-gradient(#f4c97944 1px,transparent 1px),radial-gradient(#e07b5540 1px,transparent 1px);background-size:107px 107px,173px 173px}
+.top{border-color:#ffffff20}.brand{color:#fff}.top-note,.hero p,.feature-copy p,.section-head p{color:#aab4c5}
+.eyebrow{color:#e8bd72}.hero{padding:25px 0 15px}.hero h1{font-size:clamp(32px,5vw,48px);letter-spacing:-2px;margin:8px 0 0}.hero-art{min-height:115px}.hero-word{color:#f1c875;text-shadow:0 0 35px #d79d4e66}.orbit{border-color:#dba64b66;box-shadow:0 0 0 18px #d89a3611,0 0 0 42px #c65b4210}
+.feature-game{border:0;padding:8px 0 20px;gap:22px}.feature-image{border-radius:20px;background:#182338;box-shadow:0 18px 55px #0008,0 0 0 1px #ffffff24}.feature-copy h2{color:#fff}.feature-meta{color:#e5bb72}
+.section-head{margin:17px 0 9px}.section-head h2{color:#f6f5f2;font-size:19px}
+.game-gallery{padding:5px 2px 15px;gap:12px}
+.game-card{flex-basis:min(72vw,260px);height:222px;border:1px solid #ffffff20;border-radius:19px;background:linear-gradient(145deg,#1c293d,#111a2a 75%);color:#f5f5f6;box-shadow:0 15px 35px #0007,inset 0 1px #ffffff10;padding:13px 14px}
+.game-card-live{border:1px solid #d8aa5c;background:linear-gradient(145deg,#29364a,#171f2d 80%);box-shadow:0 0 0 1px #d6a14e33,0 18px 40px #0008}
+.game-card:after{background:radial-gradient(circle at 50% 45%,#e2ac5530,transparent 62%)}
+.game-card strong{color:#fff;font-size:17px}.game-card small{color:#aab4c5}.game-card-kicker{color:#edc477}.game-card-foot{color:#e7bd77}
+.game-card-art{height:112px;margin:5px 0 7px;color:#f0c777}
+.art-picture:before,.art-sliding:before,.art-rotation:before,.art-shape:before{display:none}
+.mini-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:3px;width:125px;height:96px;padding:5px;border:1px solid #e4b76c88;border-radius:13px;background:#09111e;box-shadow:0 10px 25px #0008;transform:rotate(-5deg)}
+.mini-grid span{border-radius:4px;background:linear-gradient(135deg,#e5c17e,#7d4c37 55%,#24384b)}
+.mini-grid span:nth-child(2),.mini-grid span:nth-child(6){background:linear-gradient(135deg,#d9a76a,#314d57)}
+.mini-grid span:nth-child(4),.mini-grid span:nth-child(8){background:linear-gradient(135deg,#8a9b8a,#d9bd87)}
+.mini-slide{transform:rotate(4deg)}.mini-slide i{display:block;grid-column:3;grid-row:3;background:#101b2b;border:1px dashed #8796ad;border-radius:4px}
+.mini-jigsaw{clip-path:none}
+.mini-rotate{transform:rotate(10deg)}.mini-rotate i{position:absolute;inset:0;display:grid;place-items:center;font-size:55px;color:#f0c777;text-shadow:0 4px 15px #000}
+.shape-stack{font-size:38px;color:#f0c777;display:flex;align-items:center;gap:12px;text-shadow:0 5px 15px #000}
+.gallery-hint{color:#98a6ba}
+.stage-card{background:linear-gradient(145deg,#1c293d,#111a2a);border-color:#ffffff22;color:#f4f4f5;box-shadow:0 12px 28px #0006}
+.stage-card.active{border-color:#d8aa5c}.card-sub{color:#aab4c5}.card-no{color:#e4b86d}
+.intro-copy h1,.play-title{color:#fff}.intro-copy p,.rules,.study-copy p,.message{color:#b2bdcd}
+.photo-frame{background:#172235;box-shadow:0 18px 50px #0008}.photo-label,.photo-caption{color:#edc477}
+.hud .stat{background:#172337;border-bottom:2px solid #d4a653;color:#fff}.stat span{color:#aab7ca}
+.arena{border-color:#ffffff22}.slot-guide path{fill:#19283d!important;fill-opacity:.78!important;stroke:#8fa0b7!important}
+.message{border-color:#e5b35c}
+.secondary{background:#1d2b40;color:#f2f3f7;border-color:#ffffff2b}
+.back{color:#b9c5d6}
+.modal{background:#172337;color:#f5f5f7;border:1px solid #ffffff24}.modal p{color:#b4bfd0}
+.sliding-intro{display:grid;grid-template-columns:minmax(130px,.8fr) minmax(0,1fr);gap:16px;align-items:center;margin:12px 0 17px}
+.sliding-intro img{width:100%;aspect-ratio:1.4;object-fit:cover;border-radius:14px;box-shadow:0 10px 28px #0008}
+.sliding-intro strong{font-size:18px}.sliding-intro p{font-size:11px;color:#aeb9ca;margin:5px 0 12px}
+.sliding-intro button{margin:3px 4px 3px 0;padding:9px 13px}
+.slide-board{width:min(100%,480px);aspect-ratio:1;margin:12px auto;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:6px;border-radius:17px;background:#121d2d;border:1px solid #ffffff28;box-shadow:0 18px 45px #0008}
+.slide-tile{border:1px solid #ffffff30;border-radius:8px;overflow:hidden;min-width:0;background-repeat:no-repeat;background-size:300% 300%;box-shadow:0 5px 12px #0005;touch-action:manipulation}
+.slide-tile:disabled{opacity:1}.slide-empty{border:1px dashed #91a1b7;background:#09111d;box-shadow:inset 0 0 22px #0009}
+@media(max-width:600px){.hero{grid-template-columns:1fr;padding:22px 0 10px}.hero-art{display:none}.hero p{display:none}.hero h1{font-size:34px}.feature-game{grid-template-columns:1fr;gap:12px}.feature-image{aspect-ratio:1.65}.feature-copy h2{font-size:27px}.feature-copy p{display:none}.feature-meta{margin:10px 0}.game-card{height:210px;flex-basis:72vw}.sliding-intro{grid-template-columns:1fr 1fr;gap:10px}.sliding-intro strong{font-size:15px}.sliding-intro p{font-size:10px}}
 </style></head><body><main>
-<header class="top"><div class="brand"><i>✦</i>ECHO WATER</div><div class="top-note">A WORLD OF PUZZLE EXPERIENCES</div></header>
+<header class="top"><div class="brand"><i>✦</i>PUZO WORLD</div><div class="top-note">PUZZLE COLLECTION</div></header>
 <section id="homeView" class="view active">
-<div class="hero"><div><div class="eyebrow">WELCOME TO ECHO WATER</div><h1>Enter a world of challenges.</h1><p>Choose a game experience, discover its stages and take on each challenge at your own pace.</p></div><div class="hero-art" aria-hidden="true"><div class="orbit"></div><div class="hero-word">EW</div></div></div>
-<div class="section-head"><div><div class="eyebrow">FEATURED GAME</div><h2>Discover your next challenge</h2></div></div>
-<article class="feature-game"><div class="feature-image"><img id="homeLion" alt="Realistic lion wildlife photograph"></div><div class="feature-copy"><div class="eyebrow">NOW PLAYABLE · GAME 01</div><h2>Rebuild What Was Broken</h2><p>Study a remarkable photograph. Watch it shatter. Then trust your eyes and memory to bring every fragment back together.</p><div class="feature-meta"><span>PICTURE RECONSTRUCTION</span><span>5 STAGES</span></div><button class="primary" id="explorePicture">Explore this game&nbsp; →</button></div></article>
-<div class="section-head future-head"><div><div class="eyebrow">THE ECHO WATER COLLECTION</div><h2>Choose your kind of puzzle</h2></div><p>One home for many ways to think</p></div>
+<div class="hero"><div><div class="eyebrow">PUZO WORLD</div><h1>Play with your mind.</h1><p></p></div><div class="hero-art" aria-hidden="true"><div class="orbit"></div><div class="hero-word">PZ</div></div></div>
+<div class="section-head"><div><div class="eyebrow">FEATURED GAME</div><h2>Featured puzzle</h2></div></div>
+<article class="feature-game"><div class="feature-image"><img id="homeLion" alt="Realistic lion wildlife photograph"></div><div class="feature-copy"><div class="eyebrow">PICTURE · 5 STAGES</div><h2>Picture Rebuild</h2><div class="feature-meta"><span>STUDY</span><span>SHATTER</span><span>RESTORE</span></div><button class="primary" id="explorePicture">Play now&nbsp; →</button></div></article>
+<div class="section-head future-head"><div><div class="eyebrow">EXPLORE</div><h2>Choose a puzzle</h2></div></div>
 <div class="game-gallery-shell"><div class="game-gallery" id="gameGallery" aria-label="Swipe through puzzle game types">
-<button class="game-card game-card-live" data-game="picture"><span class="game-card-kicker">01 · PLAY NOW</span><span class="game-card-art art-picture" aria-hidden="true"><i>✧</i><b>◈</b><em>✦</em></span><strong>Picture Reconstruction</strong><small>Study it. Watch it break. Bring it back.</small><span class="game-card-foot">5 STAGES · UNLOCK AS YOU PLAY →</span></button>
-<button class="game-card" data-game="sliding"><span class="game-card-kicker">02 · IN DEVELOPMENT</span><span class="game-card-art art-sliding" aria-hidden="true"><i>▧</i><b>▦</b><em>▤</em></span><strong>Sliding Worlds</strong><small>Slide each piece through the open space and restore the image.</small><span class="game-card-foot">IMAGE SLIDING · MULTIPLE STAGES</span></button>
-<button class="game-card" data-game="rotation"><span class="game-card-kicker">03 · IN DEVELOPMENT</span><span class="game-card-art art-rotation" aria-hidden="true"><i>↻</i><b>◩</b><em>⤾</em></span><strong>Rotation Lab</strong><small>Turn scattered image fragments until every part faces the right way.</small><span class="game-card-foot">ROTATION · MULTIPLE STAGES</span></button>
-<button class="game-card" data-game="shape"><span class="game-card-kicker">04 · IN DEVELOPMENT</span><span class="game-card-art art-shape" aria-hidden="true"><i>⬡</i><b>◇</b><em>⬢</em></span><strong>Shape Logic</strong><small>Discover which forms connect, fit and complete the pattern.</small><span class="game-card-foot">SHAPE & LOGIC · MULTIPLE STAGES</span></button>
-</div></div><div class="gallery-hint">Swipe sideways to explore the puzzle collection</div>
+<button class="game-card game-card-live" data-game="picture"><span class="game-card-kicker">01 · PLAY NOW</span><span class="game-card-art art-picture" aria-hidden="true"><i>✧</i><b>◈</b><em>✦</em><span class="mini-grid mini-jigsaw"></span></span><strong>Picture Reconstruction</strong><small>Study it. Watch it break. Bring it back.</small><span class="game-card-foot">5 STAGES · UNLOCK AS YOU PLAY →</span></button>
+<button class="game-card" data-game="sliding"><span class="game-card-kicker">02 · IN DEVELOPMENT</span><span class="game-card-art art-sliding" aria-hidden="true"><span class="mini-grid mini-slide"><i></i></span></span><strong>Sliding Worlds</strong><small>Slide each piece through the open space and restore the image.</small><span class="game-card-foot">IMAGE SLIDING · MULTIPLE STAGES</span></button>
+<button class="game-card" data-game="rotation"><span class="game-card-kicker">03 · IN DEVELOPMENT</span><span class="game-card-art art-rotation" aria-hidden="true"><span class="mini-grid mini-rotate"><i>↻</i></span></span><strong>Rotation Lab</strong><small>Turn scattered image fragments until every part faces the right way.</small><span class="game-card-foot">ROTATION · MULTIPLE STAGES</span></button>
+<button class="game-card" data-game="shape"><span class="game-card-kicker">04 · IN DEVELOPMENT</span><span class="game-card-art art-shape" aria-hidden="true"><span class="shape-stack"><i>⬡</i><b>◇</b><em>⬢</em></span></span><strong>Shape Logic</strong><small>Discover which forms connect, fit and complete the pattern.</small><span class="game-card-foot">SHAPE & LOGIC · MULTIPLE STAGES</span></button>
+</div></div><div class="gallery-hint">Swipe to explore</div>
 </section>
 <section id="galleryView" class="view">
 <div class="hero"><div><div class="eyebrow">LOOK CLOSER. THINK DEEPER.</div><h1>Every picture has a way back.</h1><p>Explore a collection of visual challenges. Study, remember and rebuild what was broken — one discovery at a time.</p></div><div class="hero-art" aria-hidden="true"><div class="orbit"></div><div class="hero-word">EW</div></div></div>
 <button class="back" id="backHome">← &nbsp; ALL GAMES</button><div class="section-head"><div><div class="eyebrow">REBUILD WHAT WAS BROKEN</div><h2>Explore the stages</h2></div><p>Swipe to explore each stage</p></div>
 <div class="gallery-shell"><div class="gallery" id="gallery" aria-label="Swipe through game stages"></div></div>
-<div class="gallery-hint">Swipe the gallery to discover more stages</div>
+<div class="gallery-hint">Swipe to choose a stage</div>
+</section>
+<section id="slidingView" class="view">
+<div class="play-top"><div><div class="eyebrow">PUZO WORLD · SLIDING</div><div class="play-title" id="slideTitle">SLIDING WORLDS</div></div><button class="back" id="slideExit">ALL PUZZLES ×</button></div>
+<div class="hud"><div class="stat"><span>TIME LEFT</span><strong id="slideTime">02:00</strong></div><div class="stat"><span>MOVES LEFT</span><strong id="slideMoves">80</strong></div><div class="stat"><span>STAGE</span><strong id="slideStage">01</strong></div><div class="stat"><span>BEST</span><strong id="slideBest">—</strong></div></div>
+<div class="sliding-intro"><img id="slidePhoto" alt="Wildlife puzzle picture"><div><strong>Slide. Think. Restore.</strong><p>Move a tile beside the empty space. Rebuild the picture.</p><button class="primary" id="slideStart">Start puzzle</button><button class="secondary" id="slideShuffle">New shuffle</button></div></div>
+<div class="slide-board" id="slideBoard" aria-label="Sliding picture puzzle"></div>
+<div class="gallery-hint" id="slideMessage">Tap a tile next to the empty space.</div>
 </section>
 <section id="introView" class="view">
 <button class="back" id="backGallery">← &nbsp; ALL GAME EXPERIENCES</button>
 <div class="intro-layout"><figure class="intro-photo"><div class="photo-frame"><img id="introImage" alt="Lion wildlife photograph"></div><figcaption class="photo-label" id="introPhotoLabel">STAGE 01 · THE KING</figcaption></figure>
-<div class="intro-copy"><div class="eyebrow" id="introEyebrow">PICTURE RECONSTRUCTION · STAGE 01</div><h1 id="introTitle">The King</h1><p id="introDescription">Study this remarkable wildlife photograph. When the image breaks apart, trust your memory and rebuild the complete picture piece by piece.</p>
+<div class="intro-copy"><div class="eyebrow" id="introEyebrow">PICTURE · STAGE 01</div><h1 id="introTitle">The King</h1><p id="introDescription">Study this remarkable wildlife photograph. When the image breaks apart, trust your memory and rebuild the complete picture piece by piece.</p>
 <div class="rules"><div class="rule"><b>✦</b> Study the full photograph before it breaks.</div><div class="rule"><b>✦</b> Select each fragment, then choose its position.</div><div class="rule"><b>✦</b> Finish before either your time or moves run out.</div><div class="rule"><b>✦</b> Complete a stage to unlock the next one.</div></div>
 <button class="primary" id="startGame">Start this stage&nbsp; →</button></div></div>
 </section>
 <section id="gameView" class="view">
-<div class="play-top"><div><div class="eyebrow">PICTURE RECONSTRUCTION</div><div class="play-title" id="gameStageTitle">THE KING</div></div><div style="display:flex;align-items:center;gap:12px"><div class="play-stage" id="gameStageNo">STAGE 01</div><button class="back" id="exitGame">Exit&nbsp; ×</button></div></div>
+<div class="play-top"><div><div class="eyebrow">PUZO WORLD</div><div class="play-title" id="gameStageTitle">THE KING</div></div><div style="display:flex;align-items:center;gap:12px"><div class="play-stage" id="gameStageNo">STAGE 01</div><button class="back" id="exitGame">Exit&nbsp; ×</button></div></div>
 <div class="hud"><div class="stat"><span>TIME LEFT</span><strong id="time">02:30</strong></div><div class="stat"><span>MOVES LEFT</span><strong id="movesLeft">26</strong></div><div class="stat"><span>MISPLACED</span><strong id="errors">0</strong></div><div class="stat"><span>STAGE</span><strong id="stage">01</strong></div></div>
 <div class="study-row"><div class="study-copy"><h2>Study. Remember. Rebuild.</h2><p>Look closely at the photograph. You can revisit it above the puzzle whenever you need to.</p><div class="game-controls"><button class="primary" id="start">Begin the shatter</button><button class="secondary" id="restart">Restart</button></div></div><figure class="intro-photo game-photo-wrap"><div class="photo-frame game-photo"><img id="gameImage" alt="Wildlife reference photograph"></div><figcaption class="photo-caption" id="photoCaption">THE KING · STUDY THE IMAGE</figcaption></figure></div>
 <section class="arena"><div class="arena-head"><strong>REBUILD WHAT WAS BROKEN</strong><span class="phase" id="phase">READY</span></div>
