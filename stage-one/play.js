@@ -213,7 +213,7 @@ function renderFeaturedDemo(){
  if(game.key==="sliding"){
   root.innerHTML='<div class="feature-demo-caption">STAGE 01 · THE KING</div><div class="lion-demo-scene" id="lionDemoScene"><img class="lion-demo-whole" src="'+image+'" alt="The complete Stage 1 lion picture"><div class="lion-demo-grid" id="lionDemoGrid" aria-label="The lion picture divided into nine sliding tiles"></div></div><div class="feature-demo-progress"><span id="lionDemoProgress"></span></div>';
   const scene=$("lionDemoScene"),grid=$("lionDemoGrid"),progress=$("lionDemoProgress");
-  const order=[0,1,2,3,4,5,6,7,8];
+  const order=[0,1,2,3,4,5,6,7,null];
   const blankState=[0,1,2,3,4,5,6,null,7];
   const moves=[
    [0,1,2,3,4,5,6,null,7],
