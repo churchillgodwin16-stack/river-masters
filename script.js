@@ -8,8 +8,54 @@ const levels=[
 ,{name:'The Sunken Courtyard',world:'WORLD 03 · THE SUNKEN COURTYARD',stage:'WORLD 03 · STAGE 01',difficulty:'TACTICAL',time:180,rows:5,cols:5,title:'Open the old floodgate',story:'The courtyard lies dry behind an ancient floodgate. A pressure stone still rests nearby. Activate it, open the gate, and guide the spring into the thirsty courtyard.',prompt:'The floodgate is closed. Find the pressure switch before releasing the water.',path:[[4,0],[3,0],[3,1],[3,2],[3,3]],goal:[3,4],sourceDir:'W',solution:{'4,0':3,'3,0':1,'3,1':0,'3,2':0,'3,3':0},tiles:[{r:4,c:0,t:'elbow',rot:1},{r:3,c:0,t:'elbow',rot:0},{r:3,c:1,t:'straight',rot:1},{r:3,c:2,t:'gate',rot:1},{r:3,c:3,t:'straight',rot:0}],obstacles:[{r:1,c:1,t:'switch'},{r:2,c:1,t:'rock'},{r:2,c:3,t:'thorn'},{r:4,c:3,t:'rock'}]}
 ];
 let levelIndex=0,board=[],remaining=0,timerId=null,turns=0,flowing=false,soundOn=true,audioCtx=null,gateOpen=false;
-function tone(freq=520,duration=.08,type='sine',volume=.035){if(!soundOn)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(volume,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration)}catch(e){}}\nfunction buzz(ms=12){try{if(navigator.vibrate)navigator.vibrate(ms)}catch(e){}}
+function tone(freq=520,duration=.08,type='sine',volume=.035){if(!soundOn)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(volume,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration)}catch(e){}}
+function buzz(ms=12){try{if(navigator.vibrate)navigator.vibrate(ms)}catch(e){}}
 function L(){return levels[levelIndex%levels.length]}
+function validateLevel(level,index){
+ const errors=[],grid=Array.from({length:level.rows},()=>Array.from({length:level.cols},()=>({t:'empty',rot:0})));
+ level.obstacles.forEach(o=>grid[o.r][o.c]={t:o.t,rot:0});
+ level.tiles.forEach(p=>grid[p.r][p.c]={t:p.t,rot:level.solution[p.r+','+p.c]??p.rot});
+ const [gr,gc]=level.goal;grid[gr][gc]={t:'goal',rot:0};
+ const gate=level.tiles.some(t=>t.t==='gate');
+ const getPorts=cell=>cell.t==='gate'?(gate?rotate(['E','W'],cell.rot):[]):base[cell.t]?rotate(base[cell.t],cell.rot):cell.t==='goal'?['W']:[];
+ const path=level.path;
+ if(!path?.length)errors.push('missing source path');
+ if(!level.solution||Object.keys(level.solution).length!==path.length)errors.push('solution must define every path tile exactly once');
+ for(let i=0;i<path.length;i++){
+  const [r,c]=path[i],key=r+','+c,cell=grid[r]?.[c];
+  if(!cell||(!base[cell.t]&&cell.t!=='gate')){errors.push('path tile '+key+' is missing or not a channel');continue}
+  if(!Number.isInteger(level.solution[key])||level.solution[key]<0||level.solution[key]>3)errors.push('invalid solution rotation at '+key);
+  if(i===0&&!getPorts(cell).includes(level.sourceDir))errors.push('source outlet does not connect at '+key);
+  if(i>0){
+   const [pr,pc]=path[i-1],dr=r-pr,dc=c-pc;
+   const direction=dr===-1?'N':dr===1?'S':dc===1?'E':dc===-1?'W':null;
+   if(!direction){errors.push('non-adjacent path cells '+path[i-1]+' and '+path[i]);continue}
+   const opposite=dirs[(dirs.indexOf(direction)+2)%4];
+   if(!getPorts(grid[pr][pc]).includes(direction)||!getPorts(cell).includes(opposite))errors.push('channel openings do not join between '+path[i-1]+' and '+path[i]);
+  }
+ }
+ const [sr,sc]=path[0]||[-1,-1],queue=[[sr,sc]],seen=new Set([sr+','+sc]);
+ while(queue.length){
+  const [r,c]=queue.shift();
+  if(r===gr&&c===gc)break;
+  const cell=grid[r]?.[c];if(!cell)continue;
+  for(const d of getPorts(cell)){
+   const [dr,dc]=delta[d],nr=r+dr,nc=c+dc,next=grid[nr]?.[nc],op=dirs[(dirs.indexOf(d)+2)%4];
+   if(!next||!getPorts(next).includes(op))continue;
+   const k=nr+','+nc;if(!seen.has(k)){seen.add(k);queue.push([nr,nc])}
+  }
+ }
+ if(!seen.has(gr+','+gc))errors.push('solution cannot reach the garden inlet');
+ return {name:level.name,valid:errors.length===0,errors};
+}
+function validateAllLevels(){
+ const results=levels.map(validateLevel);
+ results.forEach((result,index)=>{if(!result.valid)console.error('[Echo Water] Level '+(index+1)+' failed validation:',result.name,result.errors)});
+ const failures=results.filter(result=>!result.valid);
+ if(failures.length)console.warn('[Echo Water] '+failures.length+' level(s) need repair before release.');
+ else console.info('[Echo Water] All '+results.length+' authored level solutions passed route validation.');
+ return failures.length===0;
+}
 function rotate(list,n){let a=list.slice();for(let i=0;i<n;i++)a=a.map(d=>dirs[(dirs.indexOf(d)+1)%4]);return a}
 function makeBoard(){const l=L();gateOpen=false;board=Array.from({length:l.rows},()=>Array.from({length:l.cols},()=>({t:'empty',rot:0})));l.obstacles.forEach(o=>board[o.r][o.c]={t:o.t,rot:0});l.tiles.forEach(p=>board[p.r][p.c]={t:p.t,rot:p.rot});const [r,c]=l.goal;board[r][c]={t:'goal',rot:0}}
 function ports(cell){if(cell.t==='gate')return gateOpen?rotate(['E','W'],cell.rot):[];return base[cell.t]?rotate(base[cell.t],cell.rot):cell.t==='goal'?['W']:[]}
@@ -24,5 +70,5 @@ function intro(){const l=L();$('introScreen').classList.remove('hidden');$('game
 function begin(){const l=L();$('introScreen').classList.add('hidden');$('restoreScreen').classList.add('hidden');$('gameScreen').classList.remove('hidden');$('worldLabel').textContent=l.world;$('levelTitle').textContent=l.title;$('timeoutModal').classList.add('hidden');$('testBtn').disabled=false;$('testBtn').innerHTML='RELEASE THE WATER <span>↗</span>';turns=0;flowing=false;gateOpen=false;$('moveCount').textContent='0 CHANNEL TURNS';makeBoard();render();startClock()}
 async function test(){if(flowing)return;const path=route();if(!path){toast('Not connected yet. Check the glowing spring outlet and each neighbouring opening.');return}flowing=true;tone(280,.22,'triangle',.04);buzz(25);clearInterval(timerId);$('testBtn').disabled=true;$('testBtn').textContent='WATER IS FLOWING…';toast('The spring is open. Follow the water!');for(const [r,c] of path){$('board').children[r*L().cols+c].classList.add('water-active');tone(360+Math.random()*160,.13,'sine',.018);await new Promise(resolve=>setTimeout(resolve,430))}win()}
 function win(){clearInterval(timerId);[523,659,784,1046].forEach((n,i)=>setTimeout(()=>tone(n,.34,'sine',.04),i*145));buzz([25,35,55]);try{const best=Number(localStorage.getItem('echo-water-unlocked')||1);localStorage.setItem('echo-water-unlocked',String(Math.max(best,levelIndex+2)));localStorage.setItem('echo-water-clears',String(Number(localStorage.getItem('echo-water-clears')||0)+1))}catch(e){}$('gameScreen').classList.add('hidden');$('restoreScreen').classList.remove('hidden');$('restoreTitle').innerHTML=L().name.toUpperCase()+'<br><em>IS ALIVE.</em>';$('restoreText').textContent='The water has returned. The trees are waking, the flowers are opening, and life is flowing again.';$('restoreGarden').classList.remove('restored');void $('restoreGarden').offsetWidth;$('restoreGarden').classList.add('restored')}
-$('beginBtn').addEventListener('click',begin);$('testBtn').addEventListener('click',test);$('restartBtn').addEventListener('click',()=>{toast('Stage restarted. Find the route again.');begin()});$('retryBtn').addEventListener('click',begin);$('nextBtn').addEventListener('click',()=>{levelIndex=Math.min(levelIndex+1,levels.length-1);intro()});$('hintBtn').addEventListener('click',hint);$('soundBtn').addEventListener('click',()=>{soundOn=!soundOn;$('soundBtn').textContent=soundOn?'♫':'♪';$('soundBtn').setAttribute('aria-label',soundOn?'Mute sound':'Enable sound');if(soundOn)tone(660,.1);toast(soundOn?'Garden sounds enabled.':'Garden sounds muted.')});intro();
+$('beginBtn').addEventListener('click',begin);$('testBtn').addEventListener('click',test);$('restartBtn').addEventListener('click',()=>{toast('Stage restarted. Find the route again.');begin()});$('retryBtn').addEventListener('click',begin);$('nextBtn').addEventListener('click',()=>{levelIndex=Math.min(levelIndex+1,levels.length-1);intro()});$('hintBtn').addEventListener('click',hint);$('soundBtn').addEventListener('click',()=>{soundOn=!soundOn;$('soundBtn').textContent=soundOn?'♫':'♪';$('soundBtn').setAttribute('aria-label',soundOn?'Mute sound':'Enable sound');if(soundOn)tone(660,.1);toast(soundOn?'Garden sounds enabled.':'Garden sounds muted.')});validateAllLevels();intro();
 })();
