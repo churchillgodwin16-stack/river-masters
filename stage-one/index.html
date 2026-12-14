@@ -1,83 +1,41 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#102522"><title>Echo Water — The Orchard Waterworks</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090e18"><title>Echo Water — Puzzle Worlds</title>
 <style>
-:root{color-scheme:dark;--ink:#f1f4e8;--muted:#b7c8b7;--aqua:#76e4df;--gold:#e9d19a}
-*{box-sizing:border-box}body{margin:0;background:#102b27;color:var(--ink);font:15px system-ui;padding:clamp(8px,2vw,22px);background-image:radial-gradient(ellipse at 50% -10%,#426b4b,#102b27 65%)}main{max-width:940px;margin:auto}
-header{display:flex;justify-content:space-between;align-items:center;padding:4px 2px 13px;border-bottom:1px solid #d8ead022}
-.brand{font-size:11px;letter-spacing:3px;color:#d8e8d7}.brand span{color:#8de2d1}
-h1{font:clamp(27px,5vw,43px) Georgia;margin:17px 0 4px;line-height:1.08}.sub{color:#bdcdbb;margin:0 0 14px;font-size:13px}
-.hud{display:flex;gap:10px;justify-content:space-between;margin:12px 0}.metric{flex:1;border-bottom:1px solid #a7c7a933;padding:7px 3px;color:#a9c4ad;font-size:9px;letter-spacing:1.5px}.metric strong{display:block;font-size:19px;letter-spacing:0;color:#f5f0dc;margin-top:3px}
-.world{position:relative;overflow:hidden;border:1px solid #94bb7c66;border-radius:18px;background:linear-gradient(#82b98a 0%,#427e56 45%,#174c3c 100%);box-shadow:0 20px 50px #061b1780;padding:12px}
-.world:before{content:"";position:absolute;inset:0;background:url('../garden-landscape.svg') center/cover;opacity:.28;pointer-events:none}
-.world-head{position:relative;display:flex;justify-content:space-between;align-items:center;font-size:9px;letter-spacing:1.5px;color:#f0f5d9;margin:0 2px 10px}
-.stream{position:relative;border-radius:8px;background:linear-gradient(90deg,#0a6675,#36c8c1,#0b7180);padding:10px;text-align:center;color:#eafff9;font-size:10px;letter-spacing:2px;box-shadow:inset 0 0 15px #b5fff455;margin-bottom:8px;overflow:hidden}
-.stream:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 22px,#eaffff66 23px 25px,transparent 26px 45px);animation:current 1.2s linear infinite}
-.board{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;max-width:690px;margin:auto;z-index:1}
-.tile{position:relative;aspect-ratio:1;min-width:0;border:1px solid #d7d2a4;border-radius:9px;background:linear-gradient(145deg,#c7b88e,#716146);color:#25372d;padding:0;display:grid;place-items:center;box-shadow:inset 0 2px 5px #fff8d477,inset 0 -5px 8px #1b211c55,0 3px 5px #09251b99;font-size:clamp(19px,4.2vw,34px);touch-action:manipulation}
-.tile:focus-visible{outline:3px solid #fff4bd;outline-offset:2px}.tile .glyph{pointer-events:none}.tile small{position:absolute;bottom:2px;left:0;right:0;font-size:7px;letter-spacing:.5px;font-weight:900}
-.tile.empty{background:linear-gradient(145deg,#56874f,#23583b);border-color:#9bc67b66;opacity:.85}
-.tile.pipe{cursor:pointer}.tile.wet{background:linear-gradient(145deg,#5dc9b2,#187c76);color:#f1ffed;box-shadow:inset 0 0 15px #c8fff477,0 0 11px #56f3df99;border-color:#c2fff0}
-.tile.source{background:linear-gradient(145deg,#71e9df,#0b7480);color:#073b45;border-color:#d2fff6;box-shadow:0 0 0 2px #d5fff4,0 0 22px #6af9ed}
-.tile.tank{background:linear-gradient(145deg,#d9c68c,#94713d);color:#362b17;border-color:#fff0b4}
-.tile.tank.ready{background:linear-gradient(145deg,#f5e4a6,#b88b44);box-shadow:0 0 18px #ffdf82aa}
-.tile.gate{background:linear-gradient(145deg,#747e70,#3d5145);color:#f2e3b8}
-.tile.gate.open{background:linear-gradient(145deg,#6ee2c5,#167b69);color:#f4fff2}
-.tile.bed{background:linear-gradient(145deg,#8c6947,#4c422d);color:#c2a66c}
-.tile.bed.restored{background:linear-gradient(145deg,#d5e58e,#4c9a57);color:#fff8c7;box-shadow:0 0 17px #b8ee8a99}
-.tile.block{background:radial-gradient(circle at 30% 25%,#c2c4a8,#596657 70%,#35483d);color:#354237}
-.tile.leak{background:linear-gradient(145deg,#9b6651,#553b32);color:#ffe1c7}
-.tile.selected{outline:3px solid var(--gold);outline-offset:-3px}
-.bottom{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:13px 0 0}
-button.action{border:1px solid #c6e6c65c;border-radius:24px;background:#123b34;color:#f0f6df;padding:11px 15px;font:600 11px system-ui;letter-spacing:.6px;touch-action:manipulation}
-button.action.primary{background:linear-gradient(110deg,#d8eaa9,#76d8b5);color:#13372f;border:0;font-weight:900}
-button.action:disabled{opacity:.4}
-.beds{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:11px}
-.bed-card{border:1px solid #b5d4a844;border-radius:12px;padding:10px 12px;background:linear-gradient(110deg,#264e36dd,#163d30dd);color:#d8e8c8;min-height:70px}
-.bed-card strong{font-size:10px;letter-spacing:1.3px}.bed-card p{font-size:11px;color:#afc6a6;margin:5px 0 0}.bed-card.restored{background:linear-gradient(110deg,#8bb85a,#326b3d);border-color:#d6f2a4;color:#fff8db}
-.message{margin-top:11px;padding:12px 14px;border-left:3px solid var(--gold);background:#102f2b;color:#e6f0df;font-size:12px;line-height:1.55;min-height:45px}
-.legend{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;color:#c4d5c0;font-size:9px;margin-top:10px}.legend span{white-space:nowrap}
-@keyframes current{to{transform:translateX(45px)}}@media(max-width:480px){.world{padding:8px}.board{gap:3px}.tile{border-radius:6px}.tile small{font-size:6px}.hud{gap:6px}.metric strong{font-size:17px}.beds{gap:7px}.bed-card{padding:9px}.bottom button{padding:10px 12px}}
+:root{color-scheme:dark;--bg:#090e18;--panel:#121b2a;--line:#29374a;--gold:#f3c879;--muted:#9aabc0;--white:#f4f6fb}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#253b59 0,#101a2a 42%,var(--bg) 78%);color:var(--white);font:15px system-ui,-apple-system,sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom)}
+main{max-width:760px;margin:auto;padding:12px 0 28px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff18;padding:7px 2px 14px}.brand{font-size:12px;letter-spacing:3px;font-weight:850}.brand b{color:var(--gold)}.stage-tag{font-size:10px;color:var(--muted);letter-spacing:1.5px}
+h1{font-size:clamp(25px,6vw,38px);letter-spacing:-1.3px;margin:20px 0 3px}.intro{color:var(--muted);font-size:13px;margin:0 0 16px}
+.worlds{display:flex;gap:8px;overflow:auto;padding:2px 0 13px;scrollbar-width:none}.world{flex:1;min-width:112px;border:1px solid var(--line);border-radius:13px;background:#111a29;color:#aebbd0;padding:11px 9px;text-align:left}.world strong{display:block;font-size:11px}.world small{display:block;color:#74859b;font-size:9px;margin-top:4px}.world.active{border-color:#eac47a;background:linear-gradient(140deg,#43351f,#1b2432);color:#fff1d0}.world.locked{opacity:.48}
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:5px 0 13px}.stat{padding:9px 11px;border:1px solid #ffffff12;border-radius:11px;background:#101a29}.stat span{display:block;font-size:8px;letter-spacing:1.4px;color:#91a3b9}.stat strong{display:block;font-size:17px;margin-top:2px;font-variant-numeric:tabular-nums}
+.arena{border:1px solid #50627a66;border-radius:19px;background:linear-gradient(145deg,#17263a,#0d1625);padding:12px;box-shadow:0 20px 50px #0006}
+.arena-head{display:flex;justify-content:space-between;align-items:center;font-size:9px;letter-spacing:1.6px;color:#b8c7da;margin:1px 2px 10px}.phase{color:var(--gold)}
+.preview-wrap{position:relative;max-width:430px;margin:auto;aspect-ratio:1.2;border-radius:13px;overflow:hidden;background:#172337;border:1px solid #8fa4be33}
+#previewArt{width:100%;height:100%;display:block}.preview-caption{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 9px;text-align:center;font-size:9px;letter-spacing:2px;background:linear-gradient(transparent,#07101ddd);color:#fff}
+.preview-wrap.shattering{animation:breakAway .8s ease-in forwards;transform-origin:center}@keyframes breakAway{0%{filter:brightness(1)}35%{filter:brightness(1.7)}100%{opacity:0;transform:scale(.92) rotate(-2deg);filter:blur(5px)}}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;width:min(100%,430px);aspect-ratio:1;margin:auto;background:#080f1b;padding:5px;border-radius:12px;border:1px solid #ffffff20}
+.slot{position:relative;min-width:0;aspect-ratio:1;border:1px dashed #63758d66;border-radius:4px;background:linear-gradient(145deg,#121f30,#0b1422);padding:0;overflow:hidden}
+.slot.filled{border:1px solid #d6c18c66;box-shadow:inset 0 0 0 1px #fff1}.slot.selected{outline:2px solid var(--gold);outline-offset:-2px}.slot .piece-art{width:100%;height:100%;display:block}
+.slot-num{position:absolute;top:3px;left:4px;font-size:8px;color:#91a4bd}
+.tray-title{display:flex;justify-content:space-between;align-items:center;margin:14px 2px 8px;color:#b8c7da;font-size:9px;letter-spacing:1.5px}.tray-title small{color:#7e91a9;letter-spacing:.4px}
+.tray{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:min(100%,430px);margin:auto}
+.piece{aspect-ratio:1;min-width:0;border:1px solid #71839b66;border-radius:7px;background:#26364b;padding:0;overflow:hidden;box-shadow:0 3px 8px #0005;touch-action:manipulation}
+.piece.selected{outline:2px solid var(--gold);outline-offset:1px;transform:translateY(-2px);box-shadow:0 0 18px #e9bd6a55}.piece.used{visibility:hidden;pointer-events:none}.piece svg{width:100%;height:100%;display:block}
+.controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 0}.action{border:1px solid #60748e77;border-radius:30px;background:#17253a;color:#e7edf7;padding:11px 17px;font:700 11px system-ui;letter-spacing:.5px}.action.primary{background:linear-gradient(110deg,#f6d99d,#dba94f);border:0;color:#241b0d}.action:disabled{opacity:.4}
+.message{margin-top:12px;padding:12px 13px;border-left:2px solid var(--gold);background:#0c1726;color:#c4d0df;font-size:12px;line-height:1.5;min-height:45px}
+.overlay{position:fixed;inset:0;z-index:5;background:#050912ed;display:grid;place-items:center;padding:22px}.modal{width:min(100%,430px);border:1px solid #9b8050;border-radius:20px;background:linear-gradient(145deg,#1d2b3e,#101827);padding:22px;text-align:center;box-shadow:0 25px 80px #000b}.modal h2{font-size:27px;margin:8px 0}.modal p{color:#b6c3d4;font-size:13px;line-height:1.6}.modal .action{margin-top:9px}.hidden{display:none!important}
+@media(max-width:390px){main{padding-top:7px}.arena{padding:8px}.board{gap:2px;padding:4px}.tray{gap:4px}.piece{border-radius:5px}.stat{padding:8px}.world{min-width:104px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-<style>
-/* Puzzle-first presentation */
-body{background:#111b20;background-image:radial-gradient(ellipse at 50% 0%,#344e4b,#111b20 68%)}
-h1{font-family:system-ui,sans-serif;font-weight:750;letter-spacing:-1.5px}
-.sub{max-width:650px}
-.world{background:linear-gradient(145deg,#263b3c,#1b2c31 62%,#15272c);border:1px solid #8cb5ad55}
-.world:before{background:radial-gradient(ellipse at 50% 50%,#53705a55,transparent 70%);opacity:1}
-.world-head{font-size:10px}
-.stream{background:linear-gradient(90deg,#07566a,#25b7c0,#07566a);font-weight:800}
-.board{gap:4px;max-width:620px;padding:7px;border-radius:15px;background:#17282b99;border:1px solid #b5d2c622}
-.tile{border-radius:8px;background:linear-gradient(145deg,#a9a18a,#66634f);border:1px solid #d4c9a077;box-shadow:inset 0 2px 5px #fff4, inset 0 -5px 8px #101b1c88,0 3px 5px #0008;overflow:hidden}
-.tile.empty{background:linear-gradient(145deg,#354c43,#263a36);border-color:#9ab7a022;opacity:1}
-.tile.pipe{background:linear-gradient(145deg,#a9a28b,#706c59)}
-.tile svg{width:82%;height:82%;overflow:visible;pointer-events:none}
-.pipe-line{fill:none;stroke:#303b39;stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
-.pipe-core{fill:none;stroke:#d4c9a2;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
-.tile.wet .pipe-line{stroke:#075b69;filter:drop-shadow(0 0 4px #45e5e2)}
-.tile.wet .pipe-core{stroke:#50e1e0;stroke-dasharray:8 8;animation:waterflow .65s linear infinite}
-.tile.source svg,.tile.tank svg,.tile.gate svg,.tile.leak svg{width:88%;height:88%}
-.tile.source{background:linear-gradient(145deg,#49d5d4,#08717c)}
-.tile.tank{background:linear-gradient(145deg,#d7bd7c,#8b713e)}
-.tile.tank.ready{box-shadow:0 0 20px #ffdc7caa}
-.tile.gate.open{background:linear-gradient(145deg,#63d9c3,#147568)}
-.tile.leak{background:linear-gradient(145deg,#a75c48,#60382e)}
-.tile.selected{outline:3px solid #f2d58d;outline-offset:-3px}
-.tile small{font-size:clamp(5px,1.1vw,8px);bottom:3px;color:#f8f5df;text-shadow:0 1px 3px #000}
-.tile.empty small{display:none}
-.beds{margin-top:12px}
-.bed-card{background:#203438;border-color:#91b9b52b}
-.message{background:#1b3035;border-left-color:#65d7d2;min-height:48px}
-.legend{font-size:10px}
-@keyframes waterflow{to{stroke-dashoffset:-16}}
-@media(max-width:480px){.board{gap:3px;padding:4px}.tile{border-radius:6px}.tile small{font-size:5px}}
 </style></head><body><main>
-<header><div class="brand"><span>✦</span> ECHO WATER</div><div class="brand">THE ORCHARD · STAGE 01</div></header>
-<h1>The Orchard’s Broken Waterworks</h1><p class="sub">Bring the spring back through the old stone channels. Restore both orchard beds.</p>
-<div class="hud"><div class="metric">CISTERN<strong id="fill">0 / 4</strong></div><div class="metric">PRESSURE<strong id="pressure">LOW</strong></div><div class="metric">ORCHARD<strong id="bedsCount">0 / 2</strong></div><div class="metric">MOVES<strong id="moves">0</strong></div></div>
-<section class="world" aria-label="Orchard waterworks"><div class="world-head"><span>THE SPRING RUNS BELOW THE WALL</span><span>✦ OLD ORCHARD</span></div><div class="stream">≈ ≈ ≈ &nbsp; SPRING WATER &nbsp; ≈ ≈ ≈</div><div class="board" id="grid" aria-label="Interactive waterworks"></div><div class="legend"><span>◉ source</span><span>╱ pipe</span><span>▤ cistern</span><span>▥ sluice</span><span>♧ dry bed</span></div></section>
-<div class="beds"><div class="bed-card" id="northBed"><strong>NORTH ORCHARD</strong><p>Dry soil · waiting for water</p></div><div class="bed-card" id="southBed"><strong>SOUTH ORCHARD</strong><p>Dry soil · waiting for water</p></div></div>
-<div class="bottom"><button class="action primary" id="cycle">Run water through the system</button><button class="action" id="reset">Restart stage</button></div>
-<div class="message" id="message" aria-live="polite">Tap a channel to turn it. Tap the damaged pipe to seal it, the cistern to open its sluice when pressure is ready, and the junction to switch orchard branches.</div>
-</main><script type="module" src="./play.js"></script></body></html>
+<header class="top"><div class="brand"><b>✦</b> ECHO WATER</div><div class="stage-tag">THE PUZZLE WORLDS</div></header>
+<h1>Rebuild what was broken.</h1><p class="intro">Study the image. Watch it disappear. Trust your eyes and bring it back.</p>
+<nav class="worlds" aria-label="Puzzle worlds"><button class="world active"><strong>01 · PICTURE</strong><small>Reconstruction</small></button><button class="world locked" disabled><strong>02 · SLIDING</strong><small>Coming next</small></button><button class="world locked" disabled><strong>03 · ROTATION</strong><small>Coming next</small></button></nav>
+<div class="hud"><div class="stat"><span>STAGE</span><strong id="stage">01</strong></div><div class="stat"><span>MOVES</span><strong id="moves">0</strong></div><div class="stat"><span>TIME</span><strong id="time">00:00</strong></div></div>
+<section class="arena"><div class="arena-head"><span>PICTURE RECONSTRUCTION</span><span class="phase" id="phase">MEMORISE</span></div>
+<div class="preview-wrap" id="previewWrap"><svg id="previewArt" viewBox="0 0 600 500" role="img" aria-label="A golden lion portrait"></svg><div class="preview-caption" id="previewCaption">STUDY THE IMAGE · 8 SECONDS</div></div>
+<div class="board hidden" id="board" aria-label="Reconstruction board"></div>
+<div class="tray-title hidden" id="trayTitle"><span>SCATTERED PIECES</span><small>Choose a piece, then choose its place</small></div><div class="tray hidden" id="tray"></div>
+<div class="controls"><button class="action primary" id="start">Begin the shatter</button><button class="action" id="restart">Restart stage</button></div>
+<div class="message" id="message" aria-live="polite">Stage One: study the lion. In a moment the picture will break into sixteen pieces. Rebuild it without a reference image.</div></section>
+</main>
+<div class="overlay hidden" id="complete"><div class="modal"><div style="font-size:35px">✦</div><div class="stage-tag">STAGE COMPLETE</div><h2>The image lives again.</h2><p id="resultText">You restored the portrait.</p><button class="action primary" id="next">Play again</button></div></div>
+<script type="module" src="./play.js"></script></body></html>
