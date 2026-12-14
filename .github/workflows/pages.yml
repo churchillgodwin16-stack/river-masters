@@ -25,6 +25,7 @@ jobs:
           node --check script.js
           node --check stage-one/play.js
           node --check stage-one/engine.js
+          node --check stage-one/engine-check.js
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
