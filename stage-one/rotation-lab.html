@@ -1,46 +1,168 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b101a"><title>Puzzle World · Rotation Lab</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08111f">
+<title>Puzzle World · Rotation Lab</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:env(safe-area-inset-top) 17px 35px;background:radial-gradient(ellipse at 50% -10%,#344664,transparent 48%),linear-gradient(150deg,#080c14,#101827 60%,#080c14);color:#f4f5f7;font:15px system-ui,-apple-system,sans-serif}main{max-width:760px;margin:auto}.top{height:60px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff24}.brand{font-weight:950;letter-spacing:3px}.brand b,.gold{color:#edc477}.back{color:#b9c5d6;text-decoration:none;font-size:10px;font-weight:850}.head{display:flex;justify-content:space-between;align-items:end;gap:12px;padding:20px 0 12px}.eyebrow{font-size:9px;font-weight:950;letter-spacing:2px;color:#e8bd72}.head h1{font-size:clamp(27px,6vw,42px);line-height:1;margin:6px 0}.head p{font-size:11px;color:#aab5c7;margin:0}.stagebar{display:flex;gap:8px;overflow:auto;padding:7px 0 12px}.stage{flex:0 0 auto;border:1px solid #ffffff27;background:#18263b;color:#e9edf4;border-radius:10px;padding:9px 12px;font-size:9px;font-weight:850}.stage.active{border-color:#e5b45d}.stage:disabled{opacity:.35}.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:7px 0 14px}.stat{background:#19263a;padding:9px 11px;border-radius:10px;border-bottom:2px solid #d8a64f}.stat small{display:block;color:#aab6c8;font-size:8px;letter-spacing:1.2px}.stat strong{font-size:19px;font-variant-numeric:tabular-nums}.board{width:min(100%,490px);aspect-ratio:1;margin:0 auto 13px;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:7px;border-radius:18px;background:#111c2c;border:1px solid #ffffff30;box-shadow:0 18px 45px #0009}.cell{position:relative;overflow:hidden;border:1px solid #ffffff35;border-radius:8px;padding:0;background:#19283d;touch-action:manipulation}.cell .fragment{position:absolute;inset:0;background-repeat:no-repeat;background-size:300% 300%;transition:transform .22s}.cell:after{content:none}.cell.done{border-color:#7ed6b0;box-shadow:0 0 0 1px #7ed6b077}.actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.btn{border:0;border-radius:25px;padding:12px 18px;background:linear-gradient(110deg,#f3d18c,#d99a3e);color:#241a0b;font-size:10px;font-weight:950}.btn.alt{background:#1b2a40;color:#f4f5f7;border:1px solid #ffffff35}.message{text-align:center;color:#b7c3d4;font-size:11px;min-height:32px;margin:13px auto}.overlay{position:fixed;inset:0;background:#050914c9;display:grid;place-items:center;padding:20px}.modal{max-width:370px;width:100%;padding:26px;border-radius:20px;background:#19263a;border:1px solid #ffffff2c;text-align:center}.modal h2{margin:7px 0}.modal p{color:#b8c4d5;font-size:12px;line-height:1.6}.hidden{display:none!important}@media(max-width:480px){.head{align-items:start;flex-direction:column}.board{gap:4px;padding:5px}.cell{border-radius:6px}}
-
-/* Shared Puzzle World game-world atmosphere for every standalone category page. */
-body{position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% -15%,#293f60 0,transparent 46%),linear-gradient(145deg,#070c16,#101d30 55%,#080d18)}
-body:before{content:"";position:fixed;inset:-8%;z-index:0;pointer-events:none;background:
-radial-gradient(ellipse at 0% 0%,#1dc8c044,transparent 24%),
-radial-gradient(ellipse at 100% 0%,#e9a94b3d,transparent 22%),
-radial-gradient(ellipse at 0% 100%,#397aff42,transparent 25%),
-radial-gradient(ellipse at 100% 100%,#e56e4c38,transparent 23%),
-radial-gradient(ellipse at 50% 50%,#162b46aa,transparent 68%);
-filter:blur(8px);animation:worldCorners 12s ease-in-out infinite alternate}
-body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.32;background-image:radial-gradient(circle,#ffe0a8 0 1px,transparent 2px),radial-gradient(circle,#6ce8df 0 1px,transparent 2px),radial-gradient(circle,#f4a65f 0 1px,transparent 2px);background-size:113px 127px,157px 149px,197px 181px;background-position:13px 17px,61px 83px,107px 39px;animation:worldSparks 26s linear infinite}
-body>main{position:relative;z-index:1}
-@keyframes worldCorners{to{transform:translate3d(.7%,.8%,0) scale(1.045)}}
-@keyframes worldSparks{to{background-position:13px -210px,61px -165px,107px -245px}}
-.board{border-color:#8de5e088!important;box-shadow:0 0 0 1px #6ce5d522,0 0 20px #24c8c055,0 0 46px #3978dc35,0 22px 50px #000b!important;animation:worldBoardPulse 4.5s ease-in-out infinite}
-@keyframes worldBoardPulse{50%{box-shadow:0 0 0 1px #ffe0a044,0 0 28px #24c8c088,0 0 58px #3978dc55,0 22px 50px #000b}}
-.stat{box-shadow:inset 0 1px #ffffff16,0 8px 22px #0005}
-.stage,.btn.alt{box-shadow:0 5px 16px #0005}
-.intro img{box-shadow:0 0 0 1px #80ddd655,0 15px 40px #0009,0 0 24px #35cfc522}
-@media(prefers-reduced-motion:reduce){body:before,body:after,.board{animation:none!important}}
-
-</style></head><body><main><header class="top"><div class="brand"><b>✦</b> PUZZLE WORLD</div><a class="back" href="./index.html">← ALL GAMES</a></header>
-<section class="head"><div><div class="eyebrow">GAME 03 · ROTATION LAB</div><h1>Turn it. Restore it.</h1><p>Tap any fragment to turn it 90° until the photograph is upright.</p></div><div class="eyebrow" id="stageName">STAGE 01</div></section>
-<nav class="stagebar" id="stages"></nav><section class="hud"><div class="stat"><small>TIME LEFT</small><strong id="time">01:30</strong></div><div class="stat"><small>ROTATIONS LEFT</small><strong id="moves">30</strong></div><div class="stat"><small>STAGE</small><strong id="stageNo">01</strong></div></section>
-<div class="board" id="board"></div><p class="message" id="message">Tap a fragment to turn it 90°. Restore the complete photograph.</p><div class="actions"><button class="btn" id="start">Start stage</button><button class="btn alt" id="reset">Reset stage</button></div></main>
-<div class="overlay hidden" id="result"><div class="modal"><div class="eyebrow" id="resultTag">STAGE COMPLETE</div><h2 id="resultTitle">Perfect alignment.</h2><p id="resultText"></p><button class="btn" id="next">Continue</button></div></div>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#f0c675;--cyan:#69e4df;--muted:#aebbd0}
+body{margin:0;min-height:100vh;padding:env(safe-area-inset-top) 16px 34px;color:#f4f7fc;font:15px/1.45 system-ui,-apple-system,sans-serif;background:radial-gradient(ellipse at 50% -15%,#293f60 0,transparent 46%),linear-gradient(145deg,#070c16,#101d30 55%,#080d18);position:relative;isolation:isolate}
+body:before{content:"";position:fixed;inset:-8%;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 0 0,#1dc8c044,transparent 24%),radial-gradient(ellipse at 100% 0,#e9a94b3d,transparent 22%),radial-gradient(ellipse at 0 100%,#397aff42,transparent 25%),radial-gradient(ellipse at 100% 100%,#e56e4c38,transparent 23%);filter:blur(8px);animation:corners 12s ease-in-out infinite alternate}
+body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.3;background-image:radial-gradient(circle,#ffe0a8 0 1px,transparent 2px),radial-gradient(circle,#6ce8df 0 1px,transparent 2px),radial-gradient(circle,#f4a65f 0 1px,transparent 2px);background-size:113px 127px,157px 149px,197px 181px;animation:sparks 26s linear infinite}
+@keyframes corners{to{transform:translate3d(.7%,.8%,0) scale(1.045)}}
+@keyframes sparks{to{background-position:13px -210px,61px -165px,107px -245px}}
+main{position:relative;z-index:1;max-width:820px;margin:auto}
+.top{height:58px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff20}
+.brand{font-size:12px;font-weight:950;letter-spacing:3px}.brand b{color:var(--gold)}
+.back{color:#c2cde0;text-decoration:none;font-size:10px;font-weight:900;letter-spacing:1px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:12px;padding:22px 0 14px}
+.eyebrow{font-size:9px;font-weight:950;letter-spacing:2px;color:var(--gold)}
+h1{font-size:clamp(30px,6vw,45px);line-height:1;margin:7px 0 9px;letter-spacing:-1.5px}
+.head p{max-width:510px;margin:0;color:var(--muted);font-size:12px}
+.stage-name{flex:0 0 auto;text-align:right;color:#c5d3e8;font-size:9px;font-weight:950;letter-spacing:1.3px}
+.stagebar{display:flex;gap:8px;overflow-x:auto;padding:9px 2px 14px;scrollbar-width:none}
+.stagebar::-webkit-scrollbar{display:none}
+.stage{flex:0 0 auto;min-width:118px;text-align:left;border:1px solid #9bb8d52b;border-radius:12px;padding:10px 12px;background:linear-gradient(145deg,#1b3049ed,#0b1728f2);color:#dce7f5;box-shadow:0 6px 18px #0005}
+.stage strong{display:block;font-size:9px;letter-spacing:1px;color:#9eacc1}
+.stage span{display:block;margin-top:3px;font-size:11px;font-weight:850}
+.stage.active{border-color:var(--gold);box-shadow:0 0 0 1px #f0c67555,0 0 17px #dca64b44}
+.stage:disabled{opacity:.48}
+.brief{display:grid;grid-template-columns:minmax(0,1fr) minmax(112px,150px);gap:14px;align-items:center;padding:13px;border:1px solid #80d9dc40;border-radius:17px;background:linear-gradient(135deg,#172b43eF,#0b1727ed);box-shadow:0 12px 30px #0006,inset 0 1px #ffffff12}
+.brief h2{font-size:15px;margin:3px 0 5px}.brief p{font-size:11px;line-height:1.5;color:#b6c4d8;margin:0}
+.reference{width:100%;aspect-ratio:1.35;object-fit:cover;border-radius:10px;border:1px solid #f0c67577;box-shadow:0 0 17px #39cfc933}
+.hud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:13px 0}
+.stat{padding:9px 11px;border-radius:11px;background:#192b42dc;border:1px solid #8db7d12b;box-shadow:inset 0 1px #ffffff12,0 7px 20px #0004}
+.stat small{display:block;color:#aebbd0;font-size:8px;letter-spacing:1.2px;font-weight:900}
+.stat strong{display:block;font-size:21px;font-variant-numeric:tabular-nums}
+.arena-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:17px 1px 10px}
+.arena-head strong{font-size:10px;letter-spacing:1.6px}.arena-head span{font-size:9px;color:#9eb0c8;letter-spacing:1px;font-weight:850}
+.board-wrap{position:relative;width:min(100%,510px);margin:0 auto 15px;padding:7px;border-radius:19px;background:linear-gradient(145deg,#14283b,#091522);border:1px solid #8de5e088;box-shadow:0 0 0 1px #6ce5d522,0 0 20px #24c8c055,0 0 46px #3978dc35,0 22px 50px #000b}
+.board-wrap:before{content:"";position:absolute;inset:-5px;z-index:-1;border-radius:22px;background:conic-gradient(from 0deg,#35d6ca55,#e7a44b88,#5b83ff55,#35d6ca55);filter:blur(13px);opacity:.48;animation:ring 12s linear infinite}
+@keyframes ring{to{transform:rotate(360deg)}}
+.board{display:grid;gap:4px;width:100%;aspect-ratio:1}
+.cell{position:relative;min-width:0;min-height:0;overflow:hidden;border:1px solid #d5f7f055;border-radius:6px;padding:0;background:#14243a;touch-action:manipulation}
+.fragment{position:absolute;inset:0;background-repeat:no-repeat;transition:transform .2s ease;will-change:transform}
+.cell:active{border-color:var(--gold);box-shadow:inset 0 0 0 2px #ffe0a0,0 0 13px #f2b95b88}
+.cell.correct{border-color:#72e1c8;box-shadow:inset 0 0 0 1px #72e1c855}
+.message{min-height:36px;margin:8px auto 13px;text-align:center;color:#bdcadd;font-size:11px;max-width:560px}
+.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.btn{border:0;border-radius:26px;padding:12px 21px;font-size:10px;font-weight:950;letter-spacing:.8px}
+.btn.primary{background:linear-gradient(110deg,#f3d18c,#d99a3e);color:#241a0b;box-shadow:0 8px 22px #d99a3e44}
+.btn.secondary{background:#1b2d45;color:#f2f5fa;border:1px solid #a8c2dd55}
+.btn:disabled{opacity:.45}
+.how{margin:22px 0 0;padding:13px 15px;border-top:1px solid #ffffff20;color:#9eacc1;font-size:10px;line-height:1.6}
+.how strong{color:#e9c77e;letter-spacing:1px}
+.overlay{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;background:#030812d9;backdrop-filter:blur(8px)}
+.hidden{display:none!important}
+.modal{width:min(100%,380px);padding:25px;border:1px solid #8bdedb66;border-radius:20px;text-align:center;background:linear-gradient(145deg,#1b3049,#0b1728);box-shadow:0 0 35px #35cfc533,0 20px 60px #000b}
+.modal h2{font-size:25px;margin:8px 0}.modal p{font-size:12px;color:#c0ccdc;line-height:1.6}
+@media(max-width:520px){body{padding-left:12px;padding-right:12px}.head{align-items:start}.stage{min-width:108px}.brief{grid-template-columns:minmax(0,1fr) 112px;padding:11px}.board-wrap{padding:5px}.board{gap:3px}.cell{border-radius:4px}.stat{padding:8px 7px}.stat strong{font-size:19px}}
+@media(prefers-reduced-motion:reduce){body:before,body:after,.board-wrap:before{animation:none!important}.fragment{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><div class="brand"><b>✦</b> PUZZLE WORLD</div><a class="back" href="./index.html">← ALL GAMES</a></header>
+<section class="head"><div><div class="eyebrow">CATEGORY 02 · ROTATION LAB</div><h1>Turn it. Restore it.</h1><p>Every picture is divided into fragments. Turn each fragment until the whole image is facing the right way.</p></div><div class="stage-name" id="stageName">STAGE 01</div></section>
+<nav class="stagebar" id="stages" aria-label="Rotation Lab stages"></nav>
+<section class="brief">
+<div><div class="eyebrow" id="stageType">THE FIRST ALIGNMENT</div><h2 id="stageTitle">A picture in pieces</h2><p id="stageDescription">Study the complete picture. When you start, the fragments will turn in different directions. Bring every piece back upright.</p></div>
+<img class="reference" id="reference" alt="Completed picture reference">
+</section>
+<section class="hud">
+<div class="stat"><small>TIME LEFT</small><strong id="time">02:30</strong></div>
+<div class="stat"><small>ROTATIONS LEFT</small><strong id="moves">—</strong></div>
+<div class="stat"><small>STAGE</small><strong id="stageNo">01 / 05</strong></div>
+</section>
+<div class="arena-head"><strong>ROTATION BOARD</strong><span id="boardInfo">3 × 3 FRAGMENTS</span></div>
+<div class="board-wrap"><div class="board" id="board" aria-label="Picture rotation puzzle"></div></div>
+<p class="message" id="message" aria-live="polite">Study the picture, then press START CHALLENGE.</p>
+<div class="actions"><button class="btn primary" id="start">START CHALLENGE</button><button class="btn secondary" id="reset">RESET STAGE</button></div>
+<div class="how"><strong>HOW TO PLAY</strong><br>Tap any picture fragment to turn it 90° clockwise. Keep turning fragments until every part is upright and the full picture is restored. Every tap uses one rotation.</div>
+</main>
+<div class="overlay hidden" id="result"><div class="modal"><div class="eyebrow" id="resultTag">ROTATION LAB · COMPLETE</div><h2 id="resultTitle">Picture restored!</h2><p id="resultText"></p><button class="btn primary" id="next">CONTINUE</button></div></div>
 <script>
-const photos=["https://commons.wikimedia.org/wiki/Special:FilePath/Rubiks_cube.jpg?width=1200","https://commons.wikimedia.org/wiki/Special:FilePath/Taj_Mahal_in_March_2004.jpg?width=1200","https://commons.wikimedia.org/wiki/Special:FilePath/New_York_City_at_night_HDR.jpg?width=1200","https://commons.wikimedia.org/wiki/Special:FilePath/ChessSet.jpg?width=1200","https://commons.wikimedia.org/wiki/Special:FilePath/Great_Wave_off_Kanagawa2.jpg?width=1200"];
-const names=["Colour Cube","Marble Palace","City Lights","The Chessboard","Great Wave"],$=id=>document.getElementById(id),KEY="puzo-rotation-unlocked-v1";
-let unlocked=1,index=0,turns=[],moves=0,seconds=0,timer=null,active=false,audio=null;
-function matchSound(){try{const A=window.AudioContext||window.webkitAudioContext;if(!audio)audio=new A();audio.resume();const t=audio.currentTime;[620,820,1040].forEach((hz,i)=>{const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=hz;g.gain.setValueAtTime(.0001,t+i*.05);g.gain.exponentialRampToValueAtTime(.065,t+i*.05+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.05+.2);o.connect(g);g.connect(audio.destination);o.start(t+i*.05);o.stop(t+i*.05+.22);});}catch(e){}}
-function load(){try{unlocked=Math.max(1,Math.min(5,+localStorage.getItem(KEY)||1))}catch{}}
-function save(){try{localStorage.setItem(KEY,String(unlocked))}catch{}}
+const stages=[
+ {name:"Colour Cube",type:"LEARN THE TURN",title:"A picture in pieces",description:"Start with a 3 × 3 picture. Each fragment turns independently. Find the right orientation for every piece.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Rubiks_cube.jpg?width=1200",size:3,time:150},
+ {name:"Marble Palace",type:"MORE FRAGMENTS",title:"Keep the whole image in mind",description:"The same simple turn now has more pieces to solve. Watch the edges and details to work out each fragment's correct direction.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Taj_Mahal_in_March_2004.jpg?width=1200",size:3,time:180},
+ {name:"City Lights",type:"A LARGER ROTATION FIELD",title:"More pieces. More decisions.",description:"A 4 × 4 board increases the number of fragments. Work across the picture carefully and avoid wasting rotations.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/New_York_City_at_night_HDR.jpg?width=1200",size:4,time:210},
+ {name:"The Chessboard",type:"PRECISION ROUND",title:"Read the details",description:"Another 4 × 4 challenge with a detailed image. Use lines, shapes and neighbouring edges to recognise each fragment's correct orientation.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/ChessSet.jpg?width=1200",size:4,time:240},
+ {name:"Great Wave",type:"MASTER ALIGNMENT",title:"The full rotation test",description:"The largest board in this first Rotation Lab set. Align all 25 fragments before your time or rotation allowance runs out.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Great_Wave_off_Kanagawa2.jpg?width=1200",size:5,time:270}
+];
+const $=id=>document.getElementById(id),KEY="puzo-rotation-unlocked-v2";
+let unlocked=1,index=0,turns=[],moves=0,seconds=0,timer=null,active=false;
 function fmt(n){return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")}
-function renderStages(){ $("stages").innerHTML="";names.forEach((n,i)=>{let b=document.createElement("button");b.className="stage"+(i===index?" active":"");b.disabled=i>=unlocked;b.textContent="STAGE 0"+(i+1)+" · "+(i<unlocked?n:"LOCKED");b.onclick=()=>setup(i);$("stages").append(b)})}
-function setup(i){clearInterval(timer);active=false;index=i;turns=Array.from({length:9},()=>Math.floor(Math.random()*4));if(turns.every(x=>x===0))turns[0]=1;moves=[27,30,33,36,39][i];seconds=[90,105,120,135,150][i];$("stageName").textContent=names[i];$("stageNo").textContent="0"+(i+1);$("time").textContent=fmt(seconds);$("moves").textContent=moves;$("message").textContent="Tap Start, then tap each fragment to turn it 90°."; $("result").classList.add("hidden");renderStages();render()}
-function render(){let root=$("board");root.innerHTML="";turns.forEach((turn,i)=>{let b=document.createElement("button");b.className="cell"+(turn===0?" done":"");let part=document.createElement("span");part.className="fragment";part.style.backgroundImage="url("+JSON.stringify(photos[index])+")";part.style.backgroundPosition=(i%3*50)+"% "+(Math.floor(i/3)*50)+"%";part.style.transform="rotate("+(turn*90)+"deg)";b.append(part);b.disabled=!active;b.onclick=()=>rotate(i);root.append(b)})}
-function rotate(i){if(!active||moves<=0)return;turns[i]=(turns[i]+1)%4;moves--;$("moves").textContent=moves;if(turns[i]===0)matchSound();render();if(turns.every(x=>x===0)){finish(true);return}if(moves<=0)finish(false,"moves")}
-function start(){clearInterval(timer);turns=turns.map(x=>x===0?1+Math.floor(Math.random()*3):x);if(turns.every(x=>x===0))turns[0]=1;moves=[27,30,33,36,39][index];seconds=[90,105,120,135,150][index];active=true;$("moves").textContent=moves;$("time").textContent=fmt(seconds);$("message").textContent="Tap a fragment to turn it 90°. Each tap uses one move.";render();timer=setInterval(()=>{seconds=Math.max(0,seconds-1);$("time").textContent=fmt(seconds);if(!seconds)finish(false,"time")},1000)}
-function finish(won,reason){active=false;clearInterval(timer);$("result").classList.remove("hidden");$("resultTag").textContent=won?"ROTATION LAB · STAGE COMPLETE":"CHALLENGE ENDED";$("resultTitle").textContent=won?"Perfect alignment.":reason==="moves"?"No rotations left.":"Time is up.";if(won){if(index+2<=5&&unlocked<index+2){unlocked=index+2;save()}$("resultText").textContent=names[index]+" restored. You aligned all nine fragments."; $("next").textContent=index<4?"Next stage":"Back to games";$("next").onclick=()=>{if(index<4)setup(index+1);else location.href="./index.html"}}else{$("resultText").textContent="The image still has turned fragments. Try the stage again.";$("next").textContent="Retry stage";$("next").onclick=()=>{setup(index);start()}}}
-$("start").onclick=start;$("reset").onclick=()=>setup(index);load();setup(0);
-</script></body></html>
+function load(){try{unlocked=Math.max(1,Math.min(stages.length,+localStorage.getItem(KEY)||1))}catch{unlocked=1}}
+function save(){try{localStorage.setItem(KEY,String(unlocked))}catch{}}
+function renderStages(){
+ $("stages").innerHTML="";
+ stages.forEach((s,i)=>{
+  const b=document.createElement("button");b.className="stage"+(i===index?" active":"");b.disabled=i>=unlocked;
+  const top=document.createElement("strong");top.textContent="STAGE 0"+(i+1);
+  const name=document.createElement("span");name.textContent=i<unlocked?s.name:"LOCKED";
+  b.append(top,name);b.onclick=()=>setup(i);$("stages").append(b);
+ });
+}
+function setup(i){
+ clearInterval(timer);timer=null;active=false;index=i;const s=stages[index];
+ turns=Array(s.size*s.size).fill(0);moves=0;seconds=s.time;
+ $("stageName").textContent="STAGE 0"+(i+1);$("stageNo").textContent="0"+(i+1)+" / 05";
+ $("stageType").textContent=s.type;$("stageTitle").textContent=s.title;$("stageDescription").textContent=s.description;
+ $("reference").src=s.image;$("time").textContent=fmt(seconds);$("moves").textContent="—";
+ $("boardInfo").textContent=s.size+" × "+s.size+" FRAGMENTS";
+ $("message").textContent="Study the complete picture, then press START CHALLENGE.";
+ $("start").textContent="START CHALLENGE";$("start").disabled=false;
+ $("result").classList.add("hidden");renderStages();render();
+}
+function render(){
+ const s=stages[index],root=$("board");root.innerHTML="";root.style.gridTemplateColumns="repeat("+s.size+",minmax(0,1fr))";
+ turns.forEach((turn,i)=>{
+  const row=Math.floor(i/s.size),col=i%s.size;
+  const b=document.createElement("button");b.className="cell"+(turn===0?" correct":"");b.type="button";
+  b.disabled=!active;b.setAttribute("aria-label","Fragment "+(i+1)+(turn===0?", upright":", turned"));
+  const part=document.createElement("span");part.className="fragment";
+  part.style.backgroundImage='url("'+s.image+'")';
+  part.style.backgroundSize=(s.size*100)+"% "+(s.size*100)+"%";
+  const x=s.size===1?0:col/(s.size-1)*100,y=s.size===1?0:row/(s.size-1)*100;
+  part.style.backgroundPosition=x+"% "+y+"%";part.style.transform="rotate("+(turn*90)+"deg)";
+  b.append(part);b.onclick=()=>rotate(i);root.append(b);
+ });
+}
+function start(){
+ if(active)return;clearInterval(timer);const s=stages[index];
+ turns=turns.map(()=>1+Math.floor(Math.random()*3));
+ const minimum=turns.reduce((sum,t)=>sum+Math.min(t,4-t),0);
+ moves=minimum+Math.max(6,Math.ceil(minimum*.35));seconds=s.time;active=true;
+ $("moves").textContent=moves;$("time").textContent=fmt(seconds);
+ $("message").textContent="Restore the image. Each tap turns one fragment clockwise.";
+ $("start").textContent="CHALLENGE IN PROGRESS";$("start").disabled=true;render();
+ timer=setInterval(()=>{seconds=Math.max(0,seconds-1);$("time").textContent=fmt(seconds);if(seconds===0)finish(false,"time")},1000);
+}
+function rotate(i){
+ if(!active||moves<=0)return;
+ turns[i]=(turns[i]+1)%4;moves--;$("moves").textContent=moves;render();
+ if(turns.every(t=>t===0)){finish(true);return}
+ if(moves<=0)finish(false,"moves");
+}
+function finish(won,reason){
+ active=false;clearInterval(timer);timer=null;
+ $("result").classList.remove("hidden");
+ $("resultTag").textContent=won?"ROTATION LAB · STAGE COMPLETE":"CHALLENGE ENDED";
+ $("resultTitle").textContent=won?"Picture restored!":reason==="moves"?"Rotations used up.":"Time is up.";
+ if(won){
+  if(index+2<=stages.length&&unlocked<index+2){unlocked=index+2;save();renderStages()}
+  $("resultText").textContent=stages[index].name+" is complete. You used "+(stages[index].size*stages[index].size*0+0)+" bonus-free challenge rules. The next stage is now available.";
+  $("next").textContent=index<stages.length-1?"NEXT STAGE":"BACK TO GAMES";
+  $("next").onclick=()=>{if(index<stages.length-1)setup(index+1);else location.href="./index.html"};
+ }else{
+  $("resultText").textContent="The picture is not fully aligned yet. Try again and use the reference image to guide each turn.";
+  $("next").textContent="TRY AGAIN";$("next").onclick=()=>setup(index);
+ }
+}
+$("start").onclick=start;$("reset").onclick=()=>setup(index);
+load();setup(0);
+</script>
+</body>
+</html>
