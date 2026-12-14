@@ -59,6 +59,99 @@ function openGame(){
  $("gameImage").parentElement.querySelectorAll(".shatter-layer").forEach(n=>n.remove());
  $("complete").classList.add("hidden");showView("gameView");renderHud();
 }
+
+const SLIDE_STAGES=[
+ {id:1,animal:"Lion",name:"The King",size:3,time:120,moves:80},
+ {id:2,animal:"Tiger",name:"Striped Shadow",size:3,time:115,moves:65},
+ {id:3,animal:"Elephant",name:"Gentle Giant",size:4,time:180,moves:110}
+];
+const SLIDE_KEY="puzo-sliding-unlocked-v1";
+let slideUnlocked=1,slideIndex=0,slideTiles=[],slideMoves=0,slideSeconds=0,slideClock=null,slideActive=false,slideImage="";
+function loadSlideProgress(){try{slideUnlocked=Math.max(1,Math.min(SLIDE_STAGES.length,Number(localStorage.getItem(SLIDE_KEY))||1));}catch{slideUnlocked=1;}}
+function saveSlideProgress(){try{localStorage.setItem(SLIDE_KEY,String(slideUnlocked));}catch{}}
+function openSliding(index){
+ slideIndex=Math.min(index,slideUnlocked-1);const st=SLIDE_STAGES[slideIndex];
+ clearInterval(slideClock);slideActive=false;slideTiles=[];slideMoves=st.moves;slideSeconds=st.time;
+ slideImage=photoUrl({animal:st.animal});
+ $("slideTitle").textContent=st.name.toUpperCase();$("slideStage").textContent=String(st.id).padStart(2,"0");
+ $("slidePhoto").src=slideImage;$("slideTime").textContent=fmt(slideSeconds);$("slideMoves").textContent=slideMoves;
+ $("slideBest").textContent="—";$("slideMessage").textContent="Press Start, then slide a tile beside the empty space.";
+ $("slideBoard").style.gridTemplateColumns="repeat("+st.size+",minmax(0,1fr))";
+ $("slideBoard").style.aspectRatio="1";
+ $("slideStart").textContent="Start puzzle";$("slideStart").disabled=false;
+ showView("slidingView");renderSlideStages();renderSlideBoard();
+}
+function renderSlideStages(){
+ const old=$("slideStages");if(!old)return;
+ old.innerHTML="";
+ SLIDE_STAGES.forEach((st,i)=>{
+  const b=document.createElement("button");b.className="stage-card"+(i<slideUnlocked?" active":"");b.disabled=i>=slideUnlocked;
+  b.style.flex="0 0 112px";b.style.height="64px";b.style.padding="9px";b.innerHTML='<span class="card-no">STAGE '+String(st.id).padStart(2,"0")+'</span><span class="card-sub">'+(i<slideUnlocked?"PLAY":"LOCKED")+'</span>';
+  b.addEventListener("click",()=>openSliding(i));old.append(b);
+ });
+}
+function slideShuffle(){
+ const size=SLIDE_STAGES[slideIndex].size,n=size*size;
+ slideTiles=Array.from({length:n-1},(_,i)=>i);slideTiles.push(null);
+ let blank=n-1,previous=-1;
+ for(let k=0;k<Math.max(80,n*18);k++){
+  const r=Math.floor(blank/size),c=blank%size,opts=[];
+  if(r>0)opts.push(blank-size);if(r<size-1)opts.push(blank+size);if(c>0)opts.push(blank-1);if(c<size-1)opts.push(blank+1);
+  const legal=opts.filter(x=>x!==previous);const pick=legal[Math.floor(Math.random()*legal.length)];
+  [slideTiles[blank],slideTiles[pick]]=[slideTiles[pick],slideTiles[blank]];previous=blank;blank=pick;
+ }
+ if(slideTiles.every((v,i)=>v===i))slideShuffle();
+}
+function renderSlideBoard(){
+ const st=SLIDE_STAGES[slideIndex],size=st.size,board=$("slideBoard");board.innerHTML="";
+ slideTiles.forEach((tile,pos)=>{
+  const b=document.createElement("button");b.className="slide-tile"+(tile===null?" slide-empty":"");
+  b.disabled=!slideActive||tile===null;
+  if(tile!==null){
+   const row=Math.floor(tile/size),col=tile%size;
+   b.style.backgroundImage='url("'+slideImage+'")';
+   b.style.backgroundSize=(size*100)+"% "+(size*100)+"%";
+   b.style.backgroundPosition=(size===1?0:col/(size-1)*100)+"% "+(size===1?0:row/(size-1)*100)+"%";
+   b.setAttribute("aria-label","Move picture tile "+(tile+1));
+   b.addEventListener("click",()=>moveSlideTile(pos));
+  }else b.setAttribute("aria-label","Empty space");
+  board.append(b);
+ });
+}
+function moveSlideTile(pos){
+ if(!slideActive)return;const size=SLIDE_STAGES[slideIndex].size,blank=slideTiles.indexOf(null);
+ const adjacent=Math.abs(Math.floor(pos/size)-Math.floor(blank/size))+Math.abs(pos%size-blank%size)===1;
+ if(!adjacent)return;
+ [slideTiles[pos],slideTiles[blank]]=[slideTiles[blank],slideTiles[pos]];
+ slideMoves--;renderSlideBoard();$("slideMoves").textContent=slideMoves;
+ if(slideTiles.every((v,i)=>v===i)){finishSliding(true,"complete");return;}
+ if(slideMoves<=0){finishSliding(false,"moves");return;}
+}
+function startSliding(){
+ if(slideActive)return;slideShuffle();slideMoves=SLIDE_STAGES[slideIndex].moves;slideSeconds=SLIDE_STAGES[slideIndex].time;
+ slideActive=true;$("slideStart").textContent="Restart puzzle";$("slideMessage").textContent="Find the order. Every slide uses one move.";
+ renderSlideBoard();$("slideMoves").textContent=slideMoves;$("slideTime").textContent=fmt(slideSeconds);
+ clearInterval(slideClock);slideClock=setInterval(()=>{slideSeconds=Math.max(0,slideSeconds-1);$("slideTime").textContent=fmt(slideSeconds);if(slideSeconds<=0)finishSliding(false,"time");},1000);
+}
+function finishSliding(won,reason){
+ slideActive=false;clearInterval(slideClock);renderSlideBoard();
+ $("complete").classList.remove("hidden");
+ if(won){
+  const next=slideIndex+2;if(next<=SLIDE_STAGES.length&&slideUnlocked<next){slideUnlocked=next;saveSlideProgress();}
+  $("modalEyebrow").textContent="SLIDING WORLDS · STAGE COMPLETE";
+  $("modalTitle").textContent="Picture restored!";
+  $("resultText").textContent="You solved "+SLIDE_STAGES[slideIndex].name+" in "+(SLIDE_STAGES[slideIndex].moves-slideMoves)+" moves.";
+  $("modalAction").textContent=slideIndex+1<SLIDE_STAGES.length?"Next sliding stage":"Puzzle collection";
+  $("modalAction").onclick=()=>{$("complete").classList.add("hidden");if(slideIndex+1<SLIDE_STAGES.length)openSliding(slideIndex+1);else showView("homeView");};
+ }else{
+  $("modalEyebrow").textContent="SLIDING WORLDS";
+  $("modalTitle").textContent=reason==="moves"?"No moves left":"Time is up";
+  $("resultText").textContent="The picture is not restored yet. Try the stage again.";
+  $("modalAction").textContent="Try again";
+  $("modalAction").onclick=()=>{$("complete").classList.add("hidden");openSliding(slideIndex);startSliding();};
+ }
+}
+
 function fmt(n){return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");}
 function renderHud(){$("time").textContent=fmt(seconds);$("movesLeft").textContent=movesLeft;$("errors").textContent=errors;}
 let pieceSvgId=0;
@@ -196,15 +289,15 @@ if(gameRail){
  gameRail.querySelectorAll("[data-game]").forEach(card=>card.addEventListener("click",()=>{
   const game=card.dataset.game;
   if(game==="picture"){renderGallery();showView("galleryView");return;}
+  if(game==="sliding"){openSliding(0);return;}
   const concepts={
-   sliding:{name:"Sliding Worlds",description:"A photograph is divided into a grid with one open space. Slide neighbouring fragments into that space, plan each move and restore the complete picture. This puzzle family will have its own stages, move limits and difficulty progression."},
-   rotation:{name:"Rotation Lab",description:"Scattered fragments begin facing different directions. Rotate each piece until the image aligns and the full photograph is restored. Later stages can introduce mixed rotations and more complex layouts."},
-   shape:{name:"Shape Logic",description:"Study the outlines, discover which shapes connect and complete increasingly intricate visual patterns. Each stage will introduce new rules and connection challenges."}
+   rotation:{name:"Rotation Lab",description:"Rotate image fragments into the right direction. Its own playable stages are planned next."},
+   shape:{name:"Shape Logic",description:"Connect matching shapes and complete increasingly intricate patterns. Its own playable stages are planned next."}
   };
   const item=concepts[game];if(!item)return;
-  $("modalEyebrow").textContent="ECHO WATER · GAME CONCEPT";
+  $("modalEyebrow").textContent="PUZO WORLD";
   $("modalTitle").textContent=item.name;
-  $("resultText").textContent=item.description+" This game type is planned as a separate playable experience with its own stage progression.";
+  $("resultText").textContent=item.description;
   $("modalAction").textContent="Back to puzzle collection";
   $("modalAction").onclick=()=>{$("complete").classList.add("hidden");showView("homeView");};
   $("complete").classList.remove("hidden");
@@ -212,8 +305,11 @@ if(gameRail){
 }
 
 $("exitGame").addEventListener("click",()=>{renderGallery();showView("galleryView");});
+$("slideExit").addEventListener("click",()=>showView("homeView"));
+$("slideStart").addEventListener("click",startSliding);
+$("slideShuffle").addEventListener("click",()=>{slideActive=false;clearInterval(slideClock);startSliding();});
 $("startGame").addEventListener("click",openGame);
 $("start").addEventListener("click",begin);
 $("restart").addEventListener("click",restartGame);
 $("modalAction").addEventListener("click",()=>{});
-loadProgress();renderGallery();$("homeLion").src=stagePhoto(STAGES[0]);showView("homeView");
+loadProgress();loadSlideProgress();renderGallery();$("homeLion").src=stagePhoto(STAGES[0]);showView("homeView");
