@@ -190,3 +190,6 @@ background-size:173px 157px,211px 191px,239px 207px,197px 183px,263px 223px;anim
 .compact-help span{display:block}
 @keyframes pathGrow{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
 @media(max-width:760px){.intro-screen{grid-template-columns:1fr;gap:18px;padding:20px 0 25px}.intro-art{height:42vh;min-height:260px}.intro-copy{max-width:none;padding:0 4%}.intro-copy h1{font-size:48px;margin:12px 0}.intro-copy>p{font-size:12px;margin:8px 0}.stage-meta{margin:12px 0}.stage-rail{margin:0 0 20px;padding:12px}.rail-stage{grid-template-columns:27px 1fr;padding:7px;gap:6px}.rail-stage b{width:26px;height:26px}.rail-stage span{font-size:7px}.rail-stage small{font-size:8px}}
+
+/* Keep the river visible in the channels between stone pieces. */
+.board-wrap:before{z-index:0;opacity:.82}.board{position:relative;z-index:1}.board-wrap:after{z-index:0;pointer-events:none}.tile{position:relative;z-index:1}
