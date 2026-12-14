@@ -95,7 +95,18 @@ for(let z=-1100;z<=1100;z+=48){
 }
 
 const sunDisk=BABYLON.MeshBuilder.CreateSphere('sun',{diameter:13,segments:24},scene);sunDisk.position=new BABYLON.Vector3(-170,110,330);const sm=new BABYLON.StandardMaterial('sunmat',scene);sm.emissiveColor=new BABYLON.Color3(1,.72,.39);sunDisk.material=sm;
-const hull=BABYLON.MeshBuilder.CreateBox('hull',{width:2.35,height:.75,depth:5.2},scene);hull.position.y=.65;const hullMat=new BABYLON.StandardMaterial('hullmat',scene);hullMat.diffuseColor=new BABYLON.Color3(.025,.12,.19);hullMat.specularColor=new BABYLON.Color3(.7,.9,1);hull.material=hullMat;
+const hull=new BABYLON.Mesh('hull',scene);
+{
+ const bottom=[[-.62,-2.65],[.62,-2.65],[1.08,1.15],[0,2.95],[-1.08,1.15]];
+ const top=[[-1.08,-2.45],[1.08,-2.45],[1.22,1.12],[0,2.95],[-1.22,1.12]];
+ const p=[],idx=[];
+ for(const [x,z] of bottom)p.push(x,-.28,z);
+ for(const [x,z] of top)p.push(x,.42,z);
+ for(let i=0;i<5;i++){const n=(i+1)%5;idx.push(i,n,5+n,i,5+n,5+i);}
+ idx.push(0,4,3,0,3,2,0,2,1,5,6,7,5,7,8,5,8,9);
+ const vd=new BABYLON.VertexData();vd.positions=p;vd.indices=idx;const normals=[];BABYLON.VertexData.ComputeNormals(p,idx,normals);vd.normals=normals;vd.applyToMesh(hull);
+}
+hull.position.y=.65;const hullMat=new BABYLON.StandardMaterial('hullmat',scene);hullMat.diffuseColor=new BABYLON.Color3(.025,.12,.19);hullMat.specularColor=new BABYLON.Color3(.7,.9,1);hull.material=hullMat;
 const bow=BABYLON.MeshBuilder.CreateCylinder('bow',{height:2.35,diameter:2.3,tessellation:3},scene);bow.rotation.z=Math.PI/2;bow.rotation.y=Math.PI/2;bow.scaling.z=1.12;bow.position.set(0,.62,2.65);bow.material=hullMat;
 const deck=BABYLON.MeshBuilder.CreateBox('deck',{width:1.9,height:.22,depth:2.7},scene);deck.position.set(0,1.08,-.35);const deckMat=new BABYLON.StandardMaterial('deckmat',scene);deckMat.diffuseColor=new BABYLON.Color3(.04,.46,.62);deck.material=deckMat;
 const cabin=BABYLON.MeshBuilder.CreateBox('cabin',{width:1.35,height:.9,depth:1.25},scene);cabin.position.set(0,1.58,-.65);const glass=new BABYLON.StandardMaterial('glass',scene);glass.diffuseColor=new BABYLON.Color3(.03,.12,.17);glass.alpha=.82;cabin.material=glass;
