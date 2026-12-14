@@ -24,7 +24,7 @@ function renderGallery(){
   gallery.append(card);
  });
 }
-function stopGameGalleryAuto(){clearInterval(autoGameGallery);autoGameGallery=null;clearInterval(featureTimer);featureTimer=null;}
+function stopGameGalleryAuto(){clearInterval(autoGameGallery);autoGameGallery=null;}
 const FEATURE_GAMES=[
  {id:"picture",title:"Picture Reconstruction",kicker:"MEMORY · 5 STAGES",description:"Study a photograph, watch it break into fragments, then rebuild the image from memory.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Lion_front_view_portrait.jpg?width=1400"},
  {id:"sliding",title:"Sliding Worlds",kicker:"SLIDING · 3 STAGES",description:"Slide each picture tile through the empty space until the full image returns.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Tiger_(15931475963).jpg?width=1400"},
@@ -307,7 +307,7 @@ function restartGame(){openGame();}
 $("backGallery").addEventListener("click",()=>{renderGallery();showView("galleryView");});
 $("backHome").addEventListener("click",()=>showView("homeView"));
 
-$("explorePicture").addEventListener("click",()=>{renderGallery();showView("galleryView");});
+
 const gameRail=$("gameGallery");
 function launchGame(game){
  if(game==="picture"){stageIndex=0;openGame();showView("gameView");return;}
