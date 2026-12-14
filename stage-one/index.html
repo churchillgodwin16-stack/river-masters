@@ -641,6 +641,24 @@ body.sliding-immersive #slidingView{background:transparent}
 }
 @media(prefers-reduced-motion:reduce){#slidingView .slide-tile:not(.slide-empty){animation:none!important}}
 
+
+/* Featured gameplay carousel: each category completes its own demonstration before advancing. */
+#homeView .feature-visual{min-height:210px;background:radial-gradient(ellipse at 50% 45%,#263d5b,#091321 76%)}
+.feature-demo{position:absolute;inset:0;display:grid;place-items:center;padding:18px;overflow:hidden}
+.feature-demo-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;width:min(72%,270px);aspect-ratio:1;transform:perspective(700px) rotateX(8deg) rotateZ(-4deg);filter:drop-shadow(0 14px 18px #0009)}
+.feature-demo-tile{display:grid;place-items:center;min-width:0;border:1px solid #d9c18b88;border-radius:8px;background:linear-gradient(145deg,#e4bd79,#76533e 58%,#233a52);color:#fff6df;font-size:clamp(16px,4vw,28px);font-weight:950;text-shadow:0 2px 7px #0009;box-shadow:inset 0 1px #fff7,0 4px 8px #0007;transition:transform .32s,filter .32s,background .32s}
+.feature-demo-tile:nth-child(3n+2){background:linear-gradient(145deg,#9ac3b3,#385b61 65%,#182a3d)}
+.feature-demo-tile:nth-child(3n){background:linear-gradient(145deg,#e7a47b,#864b43 65%,#2a293c)}
+.feature-demo-tile.empty{background:#081421;border:1px dashed #85d9d4;box-shadow:inset 0 0 20px #36cfc955}
+.feature-demo-tile.turn{transform:rotate(90deg) scale(.88);filter:brightness(1.35)}
+.feature-demo-tile.correct{background:linear-gradient(145deg,#7bd7ba,#17665d);box-shadow:0 0 20px #43e4c7aa}
+.feature-demo-status{position:absolute;left:12px;right:12px;bottom:10px;text-align:center;color:#f5d28f;font-size:8px;font-weight:950;letter-spacing:1.4px;text-shadow:0 2px 7px #000}
+.feature-demo-caption{position:absolute;top:12px;left:12px;right:12px;text-align:center;color:#eaf4ff;font-size:9px;font-weight:900;letter-spacing:1.4px;text-shadow:0 2px 7px #000}
+.feature-demo-progress{position:absolute;left:0;bottom:0;height:3px;background:linear-gradient(90deg,#46d9d0,#f0bd68);width:0;transition:width .3s linear}
+#homeView .feature-copy{transition:opacity .25s}
+@media(max-width:600px){#homeView .feature-visual{min-height:190px}.feature-demo{padding:14px}.feature-demo-board{width:min(67%,230px);gap:4px}.feature-demo-status{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.feature-demo-tile{transition:none}}
+
 </style></head><body><main>
 <header class="top"><div class="brand"><i>✦</i>PUZZLE WORLD</div><div class="top-note">PUZZLE COLLECTION</div></header>
 <section id="homeView" class="view active">
@@ -654,7 +672,7 @@ body.sliding-immersive #slidingView{background:transparent}
 <section class="feature-section" aria-label="Featured game">
 <div class="eyebrow">FEATURED GAME</div>
 <button class="feature-showcase" id="featuredGame" data-game="sliding">
-<div class="feature-visual"><img id="featuredImage" src="https://images.unsplash.com/photo-1711976219702-83c9fe83b07f?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=1800" alt="Featured Sliding Worlds picture"><div class="feature-preview-grid" id="featurePreviewGrid" aria-hidden="true"></div></div>
+<div class="feature-visual" id="featureVisual"><div class="feature-demo" id="featureDemo" aria-label="Animated gameplay demonstration"></div><div class="feature-demo-status" id="featureDemoStatus">GAMEPLAY PREVIEW · 1 OF 3</div></div>
 <div class="feature-copy"><div class="eyebrow" id="featuredKicker">SLIDING · 17 PICTURE WORLDS</div><h1 id="featuredTitle">Sliding Worlds</h1><p id="featuredDescription">Choose one of 17 picture worlds. Slide eight picture tiles around the empty space to restore the image.</p><span class="feature-cta">PLAY FEATURED GAME <b>→</b></span></div>
 </button>
 </section>
