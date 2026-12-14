@@ -1,5 +1,5 @@
 export const STAGES=[
- {id:1,name:"THE KING",animal:"Lion",rows:4,cols:4,previewSeconds:8,timeLimitSeconds:150,moveLimit:26},
+ {id:1,name:"THE KING",animal:"Lion",rows:2,cols:2,previewSeconds:0,timeLimitSeconds:240,moveLimit:12},
  {id:2,name:"MARBLE PALACE",animal:"Palace",rows:4,cols:5,previewSeconds:7,timeLimitSeconds:180,moveLimit:32},
  {id:3,name:"PORTRAIT STUDY",animal:"Portrait",rows:5,cols:5,previewSeconds:6,timeLimitSeconds:210,moveLimit:40},
  {id:4,name:"THE CHESS ROOM",animal:"Chess",rows:5,cols:6,previewSeconds:5,timeLimitSeconds:240,moveLimit:48},
