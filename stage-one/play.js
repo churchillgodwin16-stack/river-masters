@@ -285,18 +285,12 @@ function render(){
   b.addEventListener("click",()=>{
    if(!activeGame)return;
    if(id!==null){
-    if(state.selected!==null){const selectedId=state.selected;const oldId=state.board[slot];state.board[slot]=selectedId;state.tray=state.tray.filter(x=>x!==selectedId);state.tray.push(oldId);state.selected=null;state.moves++;movesLeft--;message.textContent="Board position changed. Keep rearranging until the picture is right.";afterMove();return;}
-    state=returnPiece(state,slot);movesLeft--;message.textContent="Fragment returned. That used a move. Choose carefully.";
-    afterMove();
+    if(state.selected===id){state=returnPiece(state,slot);state.selected=null;movesLeft--;message.textContent="That fragment is back in the tray. Choose another position when ready.";afterMove();return;}
+    if(state.selected!==null){const selectedId=state.selected;const selectedSlot=state.board.indexOf(selectedId);if(selectedSlot>=0){state.board[selectedSlot]=id;state.board[slot]=selectedId;state.selected=null;state.moves++;movesLeft--;message.textContent="The two board fragments have swapped positions.";afterMove();return;}}
+    state.selected=id;message.textContent="Fragment highlighted. Tap another placed fragment to swap, an empty space to move it, or this same fragment again to return it.";render();
    }else if(state.selected!==null){
-    const result=placePiece(state,slot);
-    if(result.ok){
-     movesLeft--;
-     if(result.correct)playMatchSound();
-     if(!result.correct){errors++;seconds=Math.max(0,seconds-5);message.textContent="Not quite. Five seconds deducted. You can return that fragment, but returning it also costs a move.";}
-     else message.textContent=result.complete?"Every fragment is home. The photograph is restored.":"Correct. One more part of the photograph is back in place.";
-     afterMove();
-    }
+    const selectedId=state.selected;const selectedSlot=state.board.indexOf(selectedId);
+    if(selectedSlot>=0){state.board[slot]=selectedId;state.board[selectedSlot]=null;state.selected=null;state.moves++;movesLeft--;message.textContent="Fragment moved to the empty position.";afterMove();}
    }
   });
   board.append(b);
@@ -304,7 +298,7 @@ function render(){
  state.tray.forEach(id=>{
   const b=document.createElement("button");b.className="piece"+(state.selected===id?" selected":"");
   b.setAttribute("aria-label","Select picture fragment");b.innerHTML=art(id);b.disabled=!activeGame;
-  b.addEventListener("click",()=>{if(!activeGame)return;if(state.selected===id){const placedAt=state.board.indexOf(id);if(placedAt>=0){state=returnPiece(state,placedAt);movesLeft--;message.textContent="Last selected fragment returned to the tray. Choose another piece.";afterMove();return;}state.selected=null;render();return;}const emptySlot=state.board.findIndex(value=>value===null);if(emptySlot<0)return;state.selected=id;const result=placePiece(state,emptySlot);if(result.ok){movesLeft--;if(result.correct){playMatchSound();message.textContent=result.complete?"Every fragment is home. The photograph is restored.":"Fragment placed in position "+(emptySlot+1)+". Choose the next fragment.";}else{errors++;seconds=Math.max(0,seconds-5);message.textContent="That fragment is misplaced. The board is filling; you can still return it before the final position.";}afterMove();}else render();});
+  b.addEventListener("click",()=>{if(!activeGame)return;const emptySlot=state.board.findIndex(value=>value===null);if(emptySlot<0)return;state.selected=id;const result=placePiece(state,emptySlot);if(result.ok){movesLeft--;if(result.correct){playMatchSound();message.textContent=result.complete?"Every fragment is home. The photograph is restored.":"Fragment placed in position "+(emptySlot+1)+". Choose the next fragment.";}else{errors++;seconds=Math.max(0,seconds-5);message.textContent="That fragment is misplaced. The board is filling; you can still return it before the final position.";}afterMove();}else render();});
   tray.append(b);
  });
  renderHud();
