@@ -166,6 +166,18 @@ body:before{background-image:radial-gradient(#f4c97944 1px,transparent 1px),radi
 .feature-cta{font-size:9px;font-weight:950;letter-spacing:1.4px;color:#f1c777}.feature-cta b{font-size:16px;margin-left:8px}
 @media(max-width:600px){.game-card{flex-basis:62vw;height:202px}.feature-showcase{grid-template-columns:1fr;gap:11px}.feature-visual{aspect-ratio:1.62}.feature-copy h1{font-size:28px}.feature-copy p{font-size:11px;max-width:440px}.feature-section{margin-top:12px}}
 
+
+/* Illustrated game cards and a quiet animated gameplay preview. */
+.card-play{position:absolute;right:14px;bottom:13px;z-index:2;border:1px solid #e8c47e;border-radius:20px;padding:7px 12px;color:#f5d38f;background:#101a2bcc;font-size:9px;font-weight:950;letter-spacing:1px}
+.game-card{cursor:pointer}.game-card-art.photo-art{overflow:hidden;border-radius:13px;background:#111b2a}
+.game-card-art.photo-art img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.94)}
+.game-card-art .art-stamp{position:absolute;left:8px;bottom:7px;padding:4px 7px;border-radius:5px;background:#08111dcc;color:#f4d08a;font-size:8px;font-weight:950;letter-spacing:1.2px}
+.logic-art{border-radius:13px;background:radial-gradient(circle at 50% 50%,#2a3e59,#101a2a 78%);border:1px solid #e5bd7655}
+.logic-shapes{transform:none}
+.feature-preview-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:2px;padding:2px;pointer-events:none;opacity:.5;mix-blend-mode:screen}
+.feature-preview-grid span{background-size:400% 300%;border:1px solid #ffffff22;animation:previewDrift 5.4s ease-in-out infinite alternate;opacity:.55}
+.feature-preview-grid span:nth-child(3n){animation-delay:-1.4s}.feature-preview-grid span:nth-child(4n){animation-delay:-2.6s}
+@keyframes previewDrift{0%{transform:translateY(0) rotate(0);opacity:.25}100%{transform:translateY(-3px) rotate(1deg);opacity:.78}}
 /* Bright, uncluttered reconstruction play surface; no enclosing mega-panel. */
 body.playing{background:linear-gradient(145deg,#f8fafc,#edf3f8 58%,#f7f8fa);color:#202b3a}
 body.playing:before{opacity:.22}
@@ -188,20 +200,20 @@ body.playing .message{border-color:#d6a14e}
 body.playing .secondary{background:#fff;color:#34445a;border-color:#d6dfe8}
 @media(max-width:600px){body.playing .study-row{gap:9px}body.playing .study-copy h2{font-size:15px}}
 </style></head><body><main>
-<header class="top"><div class="brand"><i>✦</i>PUZO WORLD</div><div class="top-note">PUZZLE COLLECTION</div></header>
+<header class="top"><div class="brand"><i>✦</i>PUZZLE WORLD</div><div class="top-note">PUZZLE COLLECTION</div></header>
 <section id="homeView" class="view active">
 <div class="home-brandline"><strong>PUZO WORLD</strong><span>PLAY WITH YOUR MIND</span></div>
 <div class="section-head home-feature-head"><div><div class="eyebrow">PUZZLE COLLECTION</div></div><span class="home-swipe">SWIPE TO EXPLORE ↔</span></div>
 <div class="game-gallery-shell"><div class="game-gallery" id="gameGallery" aria-label="Choose a puzzle game">
-<button class="game-card" data-game="picture"><span class="game-card-kicker">01 · PLAY NOW</span><span class="game-card-art photo-art"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lion_front_view_portrait.jpg?width=900" alt=""><span class="art-stamp">MEMORY</span></span><strong>Picture Reconstruction</strong><small>Study the photograph. Rebuild it from memory.</small></button>
-<button class="game-card" data-game="sliding"><span class="game-card-kicker">02 · PLAY NOW</span><span class="game-card-art photo-art"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tiger_(15931475963).jpg?width=900" alt=""><span class="art-stamp">SLIDE</span></span><strong>Sliding Worlds</strong><small>Slide the picture tiles into the right order.</small></button>
-<button class="game-card" data-game="rotation"><span class="game-card-kicker">03 · PLAY NOW</span><span class="game-card-art photo-art rotation-art"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/African_elephant_high_resolution.jpg?width=900" alt=""><span class="art-stamp">ROTATE</span></span><strong>Rotation Lab</strong><small>Turn each image fragment upright.</small></button>
-<button class="game-card" data-game="shape"><span class="game-card-kicker">04 · PLAY NOW</span><span class="game-card-art logic-art" aria-hidden="true"><span class="logic-shapes"><i>●</i><i>◆</i><i>▲</i><i>◆</i><i>▲</i><i>●</i><i>▲</i><i>●</i><i>?</i></span></span><strong>Shape Logic</strong><small>Find the missing shape and solve the pattern.</small></button>
+<button class="game-card" data-game="picture"><span class="game-card-kicker">01 · PLAY NOW</span><span class="game-card-art photo-art"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Taj_Mahal_in_March_2004.jpg?width=900" alt=""><span class="art-stamp">MEMORY</span></span><strong>Picture Reconstruction</strong><small>Study the photograph. Rebuild it from memory.</small><span class="card-play">PLAY&nbsp; →</span></button>
+<button class="game-card" data-game="sliding"><span class="game-card-kicker">02 · PLAY NOW</span><span class="game-card-art photo-art"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/New_York_City_at_night_HDR.jpg?width=900" alt=""><span class="art-stamp">SLIDE</span></span><strong>Sliding Worlds</strong><small>Slide the picture tiles into the right order.</small><span class="card-play">PLAY&nbsp; →</span></button>
+<button class="game-card" data-game="rotation"><span class="game-card-kicker">03 · PLAY NOW</span><span class="game-card-art photo-art rotation-art"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rubiks_cube.jpg?width=900" alt=""><span class="art-stamp">ROTATE</span></span><strong>Rotation Lab</strong><small>Turn each image fragment upright.</small><span class="card-play">PLAY&nbsp; →</span></button>
+<button class="game-card" data-game="shape"><span class="game-card-kicker">04 · PLAY NOW</span><span class="game-card-art logic-art" aria-hidden="true"><span class="logic-shapes"><i>●</i><i>◆</i><i>▲</i><i>◆</i><i>▲</i><i>●</i><i>▲</i><i>●</i><i>?</i></span></span><strong>Shape Logic</strong><small>Find the missing shape and solve the pattern.</small><span class="card-play">PLAY&nbsp; →</span></button>
 </div></div>
 <section class="feature-section" aria-label="Featured game">
 <div class="eyebrow">FEATURED GAME</div>
 <button class="feature-showcase" id="featuredGame" data-game="picture">
-<div class="feature-visual"><img id="featuredImage" src="https://commons.wikimedia.org/wiki/Special:FilePath/Lion_front_view_portrait.jpg?width=1400" alt="Featured wildlife picture puzzle"><span class="feature-tag">SYSTEM PICK</span></div>
+<div class="feature-visual"><img id="featuredImage" src="https://commons.wikimedia.org/wiki/Special:FilePath/Lion_front_view_portrait.jpg?width=1400" alt="Featured wildlife picture puzzle"><span class="feature-tag">SYSTEM PICK · GAME PREVIEW</span><div class="feature-preview-grid" id="featurePreviewGrid" aria-hidden="true"></div></div>
 <div class="feature-copy"><div class="eyebrow" id="featuredKicker">MEMORY · 5 STAGES</div><h1 id="featuredTitle">Picture Reconstruction</h1><p id="featuredDescription">Study a photograph, watch it break into fragments, then rebuild the image from memory.</p><span class="feature-cta">PLAY FEATURED GAME <b>→</b></span></div>
 </button>
 </section>
@@ -213,7 +225,7 @@ body.playing .secondary{background:#fff;color:#34445a;border-color:#d6dfe8}
 <div class="gallery-hint">Swipe to choose a stage</div>
 </section>
 <section id="slidingView" class="view">
-<div class="play-top"><div><div class="eyebrow">PUZO WORLD · SLIDING</div><div class="play-title" id="slideTitle">SLIDING WORLDS</div></div><button class="back" id="slideExit">ALL PUZZLES ×</button></div>
+<div class="play-top"><div><div class="eyebrow">PUZZLE WORLD · SLIDING</div><div class="play-title" id="slideTitle">SLIDING WORLDS</div></div><button class="back" id="slideExit">ALL PUZZLES ×</button></div>
 <div class="hud"><div class="stat"><span>TIME LEFT</span><strong id="slideTime">02:00</strong></div><div class="stat"><span>MOVES LEFT</span><strong id="slideMoves">80</strong></div><div class="stat"><span>STAGE</span><strong id="slideStage">01</strong></div><div class="stat"><span>BEST</span><strong id="slideBest">—</strong></div></div>
 <div class="gallery-shell"><div class="gallery" id="slideStages" aria-label="Sliding Worlds stages"></div></div><div class="sliding-intro"><img id="slidePhoto" alt="Wildlife puzzle picture"><div><strong>Slide. Think. Restore.</strong><p>Move a tile beside the empty space. Rebuild the picture.</p><button class="primary" id="slideStart">Start puzzle</button><button class="secondary" id="slideShuffle">New shuffle</button></div></div>
 <div class="slide-board" id="slideBoard" aria-label="Sliding picture puzzle"></div>
@@ -227,7 +239,7 @@ body.playing .secondary{background:#fff;color:#34445a;border-color:#d6dfe8}
 <button class="primary" id="startGame">Start this stage&nbsp; →</button></div></div>
 </section>
 <section id="gameView" class="view">
-<div class="play-top"><div><div class="eyebrow">PUZO WORLD</div><div class="play-title" id="gameStageTitle">THE KING</div></div><div style="display:flex;align-items:center;gap:12px"><div class="play-stage" id="gameStageNo">STAGE 01</div><button class="back" id="exitGame">Exit&nbsp; ×</button></div></div>
+<div class="play-top"><div><div class="eyebrow">PUZZLE WORLD</div><div class="play-title" id="gameStageTitle">THE KING</div></div><div style="display:flex;align-items:center;gap:12px"><div class="play-stage" id="gameStageNo">STAGE 01</div><button class="back" id="exitGame">Exit&nbsp; ×</button></div></div>
 <div class="hud"><div class="stat"><span>TIME LEFT</span><strong id="time">02:30</strong></div><div class="stat"><span>MOVES LEFT</span><strong id="movesLeft">26</strong></div><div class="stat"><span>MISPLACED</span><strong id="errors">0</strong></div><div class="stat"><span>STAGE</span><strong id="stage">01</strong></div></div>
 <div class="study-row"><div class="study-copy"><h2>Study. Remember. Rebuild.</h2><p>Look closely at the photograph. You can revisit it above the puzzle whenever you need to.</p><div class="game-controls"><button class="primary" id="start">Begin the shatter</button><button class="secondary" id="restart">Restart</button></div></div><figure class="intro-photo game-photo-wrap"><div class="photo-frame game-photo"><img id="gameImage" alt="Wildlife reference photograph"></div><figcaption class="photo-caption" id="photoCaption">THE KING · STUDY THE IMAGE</figcaption></figure></div>
 <section class="arena"><div class="arena-head"><strong>REBUILD WHAT WAS BROKEN</strong><span class="phase" id="phase">READY</span></div>
