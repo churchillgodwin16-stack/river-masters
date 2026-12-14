@@ -62,19 +62,16 @@ function ports(cell){if(cell.t==='gate')return gateOpen?rotate(['E','W'],cell.ro
 function svg(cell){const d=ports(cell),p=d.map(x=>({N:'M50 50 L50 5',E:'M50 50 L95 50',S:'M50 50 L50 95',W:'M50 50 L5 50'}[x])).map(x=>'<path class="pipe-base" d="'+x+'"/><path class="pipe-water" d="'+x+'"/><path class="pipe-core" d="'+x+'"/>').join('');return '<svg class="pipe-svg" viewBox="0 0 100 100" aria-hidden="true">'+p+'<circle cx="50" cy="50" r="8" fill="#a6f7ee" stroke="#147c83" stroke-width="4"/></svg>'}
 function refreshLiveWater(){
  const l=L(),start=l.path[0],queue=[start],seen=new Set([start.join(',')]),leaks=new Set();
- const source=board[start[0]][start[1]];
- if(!ports(source).includes(l.sourceDir))leaks.add(start.join(','));
- else{
-  while(queue.length){
-   const [r,c]=queue.shift(),cell=board[r]?.[c];if(!cell)continue;
-   for(const d of ports(cell)){
-    const [dr,dc]=delta[d],nr=r+dr,nc=c+dc;
-    if(nr<0||nc<0||nr>=l.rows||nc>=l.cols){leaks.add(r+','+c);continue}
-    const next=board[nr][nc],op=dirs[(dirs.indexOf(d)+2)%4];
-    if(!ports(next).includes(op)){leaks.add(r+','+c);continue}
-    if(next.t==='switch')continue;
-    const key=nr+','+nc;if(!seen.has(key)){seen.add(key);queue.push([nr,nc])}
-   }
+ while(queue.length){
+  const [r,c]=queue.shift(),cell=board[r]?.[c];if(!cell)continue;
+  for(const d of ports(cell)){
+   if(r===start[0]&&c===start[1]&&d===l.sourceDir)continue;
+   const [dr,dc]=delta[d],nr=r+dr,nc=c+dc;
+   if(nr<0||nc<0||nr>=l.rows||nc>=l.cols){leaks.add(r+','+c);continue}
+   const next=board[nr][nc],op=dirs[(dirs.indexOf(d)+2)%4];
+   if(!ports(next).includes(op)){leaks.add(r+','+c);continue}
+   if(next.t==='switch')continue;
+   const key=nr+','+nc;if(!seen.has(key)){seen.add(key);queue.push([nr,nc])}
   }
  }
  const nodes=$('board').children;
