@@ -86,13 +86,13 @@ h1{font-size:clamp(30px,6vw,45px);line-height:1;margin:7px 0 9px;letter-spacing:
 <script>
 const stages=[
  {name:"Colour Cube",type:"LEARN THE TURN",title:"A picture in pieces",description:"Start with a 3 × 3 picture. Each fragment turns independently. Find the right orientation for every piece.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Rubiks_cube.jpg?width=1200",size:3,time:150},
- {name:"Marble Palace",type:"MORE FRAGMENTS",title:"Keep the whole image in mind",description:"The same simple turn now has more pieces to solve. Watch the edges and details to work out each fragment's correct direction.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Taj_Mahal_in_March_2004.jpg?width=1200",size:3,time:180},
+ {name:"Marble Palace",type:"MORE FRAGMENTS",title:"Keep the whole image in mind",description:"The same simple turn now has more pieces to solve. Watch the edges and details to work out each fragment's correct direction.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Taj_Mahal_in_March_2004.jpg?width=1200",size:4,time:180},
  {name:"City Lights",type:"A LARGER ROTATION FIELD",title:"More pieces. More decisions.",description:"A 4 × 4 board increases the number of fragments. Work across the picture carefully and avoid wasting rotations.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/New_York_City_at_night_HDR.jpg?width=1200",size:4,time:210},
  {name:"The Chessboard",type:"PRECISION ROUND",title:"Read the details",description:"Another 4 × 4 challenge with a detailed image. Use lines, shapes and neighbouring edges to recognise each fragment's correct orientation.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/ChessSet.jpg?width=1200",size:4,time:240},
  {name:"Great Wave",type:"MASTER ALIGNMENT",title:"The full rotation test",description:"The largest board in this first Rotation Lab set. Align all 25 fragments before your time or rotation allowance runs out.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Great_Wave_off_Kanagawa2.jpg?width=1200",size:5,time:270}
 ];
 const $=id=>document.getElementById(id),KEY="puzo-rotation-unlocked-v2";
-let unlocked=1,index=0,turns=[],moves=0,seconds=0,timer=null,active=false;
+let unlocked=1,index=0,turns=[],moves=0,movesAtStart=0,seconds=0,timer=null,active=false;
 function fmt(n){return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")}
 function load(){try{unlocked=Math.max(1,Math.min(stages.length,+localStorage.getItem(KEY)||1))}catch{unlocked=1}}
 function save(){try{localStorage.setItem(KEY,String(unlocked))}catch{}}
@@ -134,7 +134,7 @@ function start(){
  if(active)return;clearInterval(timer);const s=stages[index];
  turns=turns.map(()=>1+Math.floor(Math.random()*3));
  const minimum=turns.reduce((sum,t)=>sum+Math.min(t,4-t),0);
- moves=minimum+Math.max(6,Math.ceil(minimum*.35));seconds=s.time;active=true;
+ moves=minimum+Math.max(6,Math.ceil(minimum*.35));movesAtStart=moves;seconds=s.time;active=true;
  $("moves").textContent=moves;$("time").textContent=fmt(seconds);
  $("message").textContent="Restore the image. Each tap turns one fragment clockwise.";
  $("start").textContent="CHALLENGE IN PROGRESS";$("start").disabled=true;render();
@@ -153,7 +153,7 @@ function finish(won,reason){
  $("resultTitle").textContent=won?"Picture restored!":reason==="moves"?"Rotations used up.":"Time is up.";
  if(won){
   if(index+2<=stages.length&&unlocked<index+2){unlocked=index+2;save();renderStages()}
-  $("resultText").textContent=stages[index].name+" is complete. You used "+(stages[index].size*stages[index].size*0+0)+" bonus-free challenge rules. The next stage is now available.";
+  $("resultText").textContent=stages[index].name+" is complete. You restored all "+(stages[index].size*stages[index].size)+" fragments in "+(movesAtStart-moves)+" rotations. The next stage is now available.";
   $("next").textContent=index<stages.length-1?"NEXT STAGE":"BACK TO GAMES";
   $("next").onclick=()=>{if(index<stages.length-1)setup(index+1);else location.href="./index.html"};
  }else{
