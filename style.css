@@ -193,3 +193,5 @@ background-size:173px 157px,211px 191px,239px 207px,197px 183px,263px 223px;anim
 
 /* Keep the river visible in the channels between stone pieces. */
 .board-wrap:before{z-index:0;opacity:.82}.board{position:relative;z-index:1}.board-wrap:after{z-index:0;pointer-events:none}.tile{position:relative;z-index:1}
+
+.world-frozen:not(.dead-preview) .mountain{filter:hue-rotate(150deg) saturate(.8)}.world-frozen:not(.dead-preview) .pond{background:linear-gradient(180deg,#b9f5ff,#3d9eb8 48%,#174f70)}.world-frozen:not(.dead-preview) .tree i,.world-frozen:not(.dead-preview) .tree b{background:radial-gradient(circle at 35% 30%,#c9edf0,#5b9da0 70%,#285b65)}.world-sunken:not(.dead-preview) .mountain{filter:hue-rotate(18deg) saturate(1.1)}.world-sunken:not(.dead-preview) .pond{background:linear-gradient(180deg,#9ed9a0,#397d69 50%,#164c4b)}
