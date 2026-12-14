@@ -3,6 +3,26 @@ import {createState,STAGES,selectPiece,placePiece,returnPiece,startStage} from "
 const $=id=>document.getElementById(id);
 const gallery=$("gallery"),board=$("board"),tray=$("tray"),message=$("message");
 const PHOTO_FILES={Lion:"Lion_front_view_portrait.jpg",Palace:"Taj_Mahal_in_March_2004.jpg",Portrait:"Girl_with_a_Pearl_Earring.jpg",Chess:"ChessSet.jpg",City:"New_York_City_at_night_HDR.jpg"};
+const REBUILD_IMAGES=[
+{name:"Lion",url:"https://commons.wikimedia.org/wiki/Special:FilePath/Lion_front_view_portrait.jpg?width=1400"},
+{name:"Palace",url:"https://commons.wikimedia.org/wiki/Special:FilePath/Taj_Mahal_in_March_2004.jpg?width=1400"},
+{name:"Portrait",url:"https://commons.wikimedia.org/wiki/Special:FilePath/Girl_with_a_Pearl_Earring.jpg?width=1400"},
+{name:"Chess",url:"https://commons.wikimedia.org/wiki/Special:FilePath/ChessSet.jpg?width=1400"},
+{name:"City at night",url:"https://commons.wikimedia.org/wiki/Special:FilePath/New_York_City_at_night_HDR.jpg?width=1400"},
+{name:"Ocean",url:"https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1400"},
+{name:"Mountain",url:"https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1400"},
+{name:"Green valley",url:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1400"},
+{name:"Modern house",url:"https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=1400"},
+{name:"Woman portrait",url:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=1400"},
+{name:"Waterfall",url:"https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?w=1400"},
+{name:"Forest",url:"https://images.unsplash.com/photo-1448375240586-882707db888b?w=1400"},
+{name:"Flower garden",url:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1400"},
+{name:"Desert",url:"https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=1400"},
+{name:"Bridge",url:"https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1400"},
+{name:"Sailing boat",url:"https://images.unsplash.com/photo-1500534623283-312aade485b7?w=1400"},
+{name:"Snow landscape",url:"https://images.unsplash.com/photo-1454496522488-7a8e488e8606?w=1400"}
+];
+let selectedRebuildImage=REBUILD_IMAGES[0];
 const PROGRESS_KEY="echo-water-unlocked-stage-v1";
 let unlocked=1,stageIndex=0,state=null,seconds=0,movesLeft=0,errors=0,clock=null,previewTimer=null,studyClock=null,activeGame=false,autoGallery=null,autoGameGallery=null,artworkUrl="";
 const photoUrl=stage=>"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(PHOTO_FILES[stage.animal])+"?width=1800";
@@ -10,7 +30,28 @@ function loadProgress(){try{unlocked=Math.max(1,Math.min(STAGES.length,Number(lo
 function saveProgress(){try{localStorage.setItem(PROGRESS_KEY,String(unlocked));}catch{}}
 function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.body.classList.toggle("playing",id==="gameView");window.scrollTo({top:0,behavior:"smooth"});if(id==="galleryView")startGalleryAuto();else stopGalleryAuto();if(id==="homeView")startGameGalleryAuto();else stopGameGalleryAuto();}
 function stopTimers(){clearInterval(clock);clearInterval(studyClock);clearTimeout(previewTimer);clock=studyClock=previewTimer=null;}
-function stagePhoto(stage){return photoUrl(stage);}
+function stagePhoto(stage){return selectedRebuildImage?.url||photoUrl(stage);}
+function renderRebuildCollection(){
+ const rail=$("rebuildCollection");if(!rail)return;rail.innerHTML="";
+ REBUILD_IMAGES.forEach((item,index)=>{
+  const card=document.createElement("button");card.type="button";card.className="rebuild-choice"+(selectedRebuildImage===item?" active":"");
+  card.innerHTML='<img loading="lazy" src="'+item.url+'" alt=""><span>'+item.name+'</span>';
+  card.addEventListener("click",()=>{
+   selectedRebuildImage=item;rail.querySelectorAll(".rebuild-choice").forEach((el,i)=>el.classList.toggle("active",i===index));
+   artworkUrl=item.url;$("gameImage").src=item.url;$("gameImage").alt=item.name+" picture to rebuild";
+   $("gameStageTitle").textContent=item.name.toUpperCase();$("photoCaption").textContent=item.name.toUpperCase()+" · STUDY THE IMAGE";
+   $("message").textContent="Picture selected. Study it, then begin when you are ready.";
+   resetRebuildBoard();
+  });rail.append(card);
+ });
+}
+function resetRebuildBoard(){
+ stopTimers();activeGame=false;state=createState(STAGES[stageIndex]);seconds=state.stage.timeLimitSeconds;movesLeft=state.stage.moveLimit;errors=0;
+ $("time").textContent=fmt(seconds);$("movesLeft").textContent=movesLeft;$("errors").textContent="0";
+ $("start").classList.remove("hidden");$("phase").textContent="READY";
+ $("board").classList.add("hidden");$("tray").classList.add("hidden");$("trayTitle").classList.add("hidden");
+ $("board").innerHTML="";$("tray").innerHTML="";$("gameImage").parentElement.querySelectorAll(".shatter-layer").forEach(n=>n.remove());renderHud();
+}
 function renderGallery(){
  gallery.innerHTML="";
  STAGES.forEach((stage,i)=>{
@@ -86,18 +127,18 @@ gallery.addEventListener("pointerdown",stopGalleryAuto);gallery.addEventListener
 gallery.addEventListener("pointerup",()=>{if(document.getElementById("galleryView").classList.contains("active"))setTimeout(startGalleryAuto,5000);});
 function openIntro(index){
  if(index+1>unlocked)return;
- stopTimers();stageIndex=index;const stage=STAGES[index],url=stagePhoto(stage);
+ stopTimers();stageIndex=index;selectedRebuildImage=REBUILD_IMAGES[0];const stage=STAGES[index],url=stagePhoto(stage);
  $("introImage").src=url;$("introImage").alt=stage.animal+" photograph";
  $("introPhotoLabel").textContent="STAGE "+String(stage.id).padStart(2,"0")+" · "+stage.name;
  $("introEyebrow").textContent="PICTURE RECONSTRUCTION · STAGE "+String(stage.id).padStart(2,"0");
  $("introTitle").textContent=stage.name.replace(/\b\w/g,c=>c.toUpperCase());
- $("introDescription").textContent="Study this remarkable wildlife photograph. When the image breaks apart, trust your memory and rebuild the complete picture, fragment by fragment. Each stage asks more of your observation and memory.";
+ $("introDescription").textContent="Choose any picture. Study it, then rebuild it after it breaks into pieces.";
  $("startGame").textContent="Start Stage "+stage.id+"  →";
  $("complete").classList.add("hidden");showView("introView");
 }
 function openGame(){
  const stage=STAGES[stageIndex];state=createState(stage);seconds=stage.timeLimitSeconds;movesLeft=stage.moveLimit;errors=0;activeGame=false;stopTimers();
- artworkUrl=stagePhoto(stage);$("gameImage").src=artworkUrl;$("gameImage").alt=stage.animal+" wildlife reference photograph";
+ artworkUrl=selectedRebuildImage.url;$("gameImage").src=artworkUrl;$("gameImage").alt=stage.animal+" wildlife reference photograph";
  $("gameStageTitle").textContent=stage.name;$("gameStageNo").textContent="STAGE "+String(stage.id).padStart(2,"0");
  $("stage").textContent=String(stage.id).padStart(2,"0");$("time").textContent=fmt(seconds);$("movesLeft").textContent=movesLeft;$("errors").textContent="0";
  $("photoCaption").textContent=stage.name+" · STUDY THE IMAGE";
@@ -106,7 +147,7 @@ function openGame(){
  $("board").classList.add("hidden");$("tray").classList.add("hidden");$("trayTitle").classList.add("hidden");
  $("board").innerHTML="";$("tray").innerHTML="";
  $("gameImage").parentElement.querySelectorAll(".shatter-layer").forEach(n=>n.remove());
- $("complete").classList.add("hidden");showView("gameView");renderHud();
+ $("complete").classList.add("hidden");renderRebuildCollection();showView("gameView");renderHud();
 }
 
 const SLIDE_STAGES=[
@@ -219,22 +260,15 @@ function edgeSegment(x,y,dx,dy,nx,ny,tab,depth,span){
  const c7=p(b-.075,h*.72),c8=p(b-.055,0);
  return "L "+p0.join(" ")+" C "+c1.join(" ")+","+c2.join(" ")+","+p1.join(" ")+" C "+c3.join(" ")+","+c4.join(" ")+","+p(.5,h*1.3).join(" ")+" C "+c5.join(" ")+","+c6.join(" ")+","+p2.join(" ")+" C "+c7.join(" ")+","+c8.join(" ")+","+p3.join(" ")+" L "+p(1).join(" ");
 }
-function tilePath(id){
- const cols=state.stage.cols,rows=state.stage.rows,c=id%cols,r=Math.floor(id/cols);
- const depth=[13,15,17,19,21][Math.min(4,state.stage.id-1)];
- const span=[.27,.31,.34,.29,.36][Math.min(4,state.stage.id-1)];
- const top=r===0?0:-seededEdge(r,c,"h"),right=c===cols-1?0:seededEdge(r,c+1,"v");
- const bottom=r===rows-1?0:seededEdge(r+1,c,"h"),left=c===0?0:-seededEdge(r,c,"v");
- return "M 0 0 "+edgeSegment(0,0,1,0,0,-1,top,depth,span)+" "+edgeSegment(100,0,0,1,1,0,right,depth,span)+" "+edgeSegment(100,100,-1,0,0,1,bottom,depth,span)+" "+edgeSegment(0,100,0,-1,-1,0,left,depth,span)+" Z";
-}
+function tilePath(id){return "M 0 0 L 100 0 L 100 100 L 0 100 Z";}
 function art(id){
  const cols=state.stage.cols,rows=state.stage.rows,c=id%cols,r=Math.floor(id/cols);
  const clip="echoPiece"+(++pieceSvgId),d=tilePath(id);
- return '<svg class="piece-art" viewBox="0 0 100 100" preserveAspectRatio="none" overflow="visible"><defs><clipPath id="'+clip+'"><path d="'+d+'"/></clipPath></defs><image href="'+artworkUrl+'" x="'+(-c*100)+'" y="'+(-r*100)+'" width="'+(cols*100)+'" height="'+(rows*100)+'" preserveAspectRatio="none" clip-path="url(#'+clip+')"/><path d="'+d+'" fill="none" stroke="#ffffffa8" stroke-width=".8" vector-effect="non-scaling-stroke"/></svg>';
+ return '<svg class="piece-art" viewBox="0 0 100 100" preserveAspectRatio="none"><image href="'+artworkUrl+'" x="'+(-c*100)+'" y="'+(-r*100)+'" width="'+(cols*100)+'" height="'+(rows*100)+'" preserveAspectRatio="none"/></svg>';
 }
 function emptySlotArt(slot){
  const d=tilePath(slot);
- return '<svg class="slot-guide" viewBox="0 0 100 100" preserveAspectRatio="none" overflow="visible" aria-hidden="true"><path d="'+d+'" fill="#f1eee8" fill-opacity=".62" stroke="#c8c1b5" stroke-width="1.15" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/></svg>';
+ return '<svg class="slot-guide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="1" y="1" width="98" height="98" fill="#182a40" stroke="#71839c" stroke-width="1" stroke-dasharray="3 3"/></svg>';
 }
 function render(){
  board.innerHTML="";tray.innerHTML="";
@@ -354,6 +388,6 @@ $("startGame").addEventListener("click",openGame);
 $("start").addEventListener("click",begin);
 $("restart").addEventListener("click",restartGame);
 $("modalAction").addEventListener("click",()=>{});
-loadProgress();loadSlideProgress();renderGallery();startFeatureRotation();
+loadProgress();loadSlideProgress();renderGallery();renderRebuildCollection();startFeatureRotation();
 $("slidePhoto").addEventListener("error",()=>{$("slidePhoto").style.opacity=".25";});
 showView("homeView");
