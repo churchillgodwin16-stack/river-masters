@@ -560,6 +560,65 @@ body.sliding-immersive #slidingView .slide-tile{min-width:0;min-height:0}
  #slidingView .slide-tile,#slidingView .slide-picture-card{transition:none!important}
 }
 
+
+/* PUZZLE WORLD atmosphere — shared by Explore and the active Sliding Worlds arena.
+   The four corner lights and drifting energy stay behind the interface, never over controls. */
+body{position:relative;isolation:isolate;background:
+ radial-gradient(ellipse at 50% -18%,#263e61 0,transparent 46%),
+ radial-gradient(ellipse at 100% 100%,#172d48 0,transparent 38%),
+ linear-gradient(145deg,#070c16 0%,#101d30 48%,#080d18 100%)}
+body:before{content:"";position:fixed;inset:-8%;z-index:0;pointer-events:none;opacity:.9;background:
+ radial-gradient(ellipse at 0% 0%,#1dc8c044 0,transparent 24%),
+ radial-gradient(ellipse at 100% 0%,#e9a94b3d 0,transparent 22%),
+ radial-gradient(ellipse at 0% 100%,#397aff42 0,transparent 25%),
+ radial-gradient(ellipse at 100% 100%,#e56e4c38 0,transparent 23%),
+ radial-gradient(ellipse at 50% 52%,#162b46aa 0,transparent 68%);
+ filter:blur(8px);animation:puzzleCornerGlow 12s ease-in-out infinite alternate}
+body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.34;background-image:
+ radial-gradient(circle,#ffe0a8 0 1px,transparent 2px),
+ radial-gradient(circle,#6ce8df 0 1px,transparent 2px),
+ radial-gradient(circle,#f4a65f 0 1.2px,transparent 2px),
+ linear-gradient(115deg,transparent 0 48%,#68d9df08 49%,transparent 51%);
+ background-size:113px 127px,157px 149px,197px 181px,100% 100%;
+ background-position:13px 17px,61px 83px,107px 39px,center;
+ animation:puzzleWorldDrift 26s linear infinite}
+body>main{position:relative;z-index:1}
+@keyframes puzzleCornerGlow{0%{transform:translate3d(-.5%,0,0) scale(1)}100%{transform:translate3d(.7%,.8%,0) scale(1.045)}}
+@keyframes puzzleWorldDrift{0%{background-position:13px 17px,61px 83px,107px 39px,center}100%{background-position:13px -210px,61px -165px,107px -245px,center}}
+
+/* Explore becomes a game-world launch space rather than a conventional website page. */
+#homeView{position:relative;isolation:isolate}
+#homeView .home-brandline{position:relative;text-shadow:0 0 18px #8bd9e555}
+#homeView .home-brandline:after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:1px;background:linear-gradient(90deg,transparent,#53d8d0aa,#e9b45caa,transparent);box-shadow:0 0 12px #5edbd977}
+#homeView .home-feature-head{margin-top:22px}
+#homeView .game-gallery-shell{padding:7px 0 13px}
+#homeView .game-card{isolation:isolate;border:1px solid #7bd9dc55;border-radius:19px;background:linear-gradient(145deg,#1a3049ed,#0b1728f2 76%);box-shadow:0 15px 34px #0009,0 0 0 1px #42d2d022,inset 0 1px #ffffff20;transition:transform .25s,border-color .25s,box-shadow .25s}
+#homeView .game-card:before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;background:conic-gradient(from 25deg,transparent,#36d8cd88,#e8b15c99,#668cff77,transparent);filter:blur(13px);opacity:.3;animation:exploreCardAura 9s linear infinite}
+#homeView .game-card:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,transparent 25%,#ffffff12 45%,transparent 62%);transform:translateX(-110%);animation:exploreCardShine 7s ease-in-out infinite}
+#homeView .game-card:active{transform:scale(.975);border-color:#ffe0a0;box-shadow:0 0 0 2px #f4c66b55,0 0 27px #37d5ce55,0 16px 35px #000b}
+#homeView .game-card-live{border-color:#f0c36c99;box-shadow:0 0 0 1px #e8b85c33,0 16px 40px #000b,0 0 24px #dca64b24}
+#homeView .game-card strong{color:#fff;text-shadow:0 2px 12px #000}
+#homeView .game-card small{color:#c0ccdc}
+#homeView .game-card .card-play{color:#ffe0a0;text-shadow:0 0 12px #e5ad4d88}
+#homeView .game-card-art{filter:drop-shadow(0 7px 15px #0009)}
+#homeView .feature-showcase{position:relative;overflow:hidden;border:1px solid #83d9d855;border-radius:23px;background:linear-gradient(145deg,#1b3048ed,#0b1728f5);box-shadow:0 18px 45px #0009,0 0 24px #35cfc522,inset 0 1px #ffffff20}
+#homeView .feature-showcase:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;border-radius:inherit;background:linear-gradient(120deg,transparent 28%,#ffffff12 48%,transparent 63%);transform:translateX(-110%);animation:exploreFeatureSweep 8s ease-in-out infinite}
+#homeView .feature-visual{box-shadow:0 0 24px #35d5ce22}
+#homeView .feature-copy h1{color:#fff;text-shadow:0 0 22px #8edfe033}
+#homeView .feature-copy p{color:#c0ccdc}
+#homeView .feature-cta{color:#ffe0a0;text-shadow:0 0 13px #e9b75d55}
+@keyframes exploreCardAura{to{transform:rotate(360deg)}}
+@keyframes exploreCardShine{0%,65%{transform:translateX(-110%)}85%,100%{transform:translateX(110%)}}
+@keyframes exploreFeatureSweep{0%,68%{transform:translateX(-110%)}88%,100%{transform:translateX(110%)}}
+
+/* Keep the same four-corner energy visible after START, including immersive full-screen play. */
+body.sliding-immersive:before{opacity:.82}
+body.sliding-immersive:after{opacity:.27}
+body.sliding-immersive #slidingView{background:transparent}
+@media(prefers-reduced-motion:reduce){
+ body:before,body:after,#homeView .game-card:before,#homeView .game-card:after,#homeView .feature-showcase:before{animation:none!important}
+}
+
 </style></head><body><main>
 <header class="top"><div class="brand"><i>✦</i>PUZZLE WORLD</div><div class="top-note">PUZZLE COLLECTION</div></header>
 <section id="homeView" class="view active">
