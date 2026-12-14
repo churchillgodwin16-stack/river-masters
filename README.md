@@ -7,8 +7,11 @@ Every garden was once alive. Its water supply failed, the garden withered, and t
 
 ## Current prototype
 - Story preview before each stage.
-- Two sample worlds: The Forgotten Garden and The Frozen Garden.
-- Tap-to-rotate straight and elbow channels.
+- Three garden stages: The Forgotten Garden, The Frozen Garden and The Sunken Courtyard.
+- Tap-to-rotate straight, elbow and floodgate channels.
+- Pressure-switch mechanic that opens the ancient floodgate.
+- Automatic startup validation of every authored solution route, including gate traversal.
+- Sound effects and supported-device haptic feedback.
 - Water-route validation before release.
 - Channel-by-channel animated water flow.
 - Glowing hint that identifies a channel needing adjustment.
@@ -32,7 +35,7 @@ Vanilla HTML, CSS and JavaScript. No 3D engine, build step, paid service or back
 - Replace the CSS garden scene with bespoke illustrated garden environments and richer restoration animations.
 - Improve the puzzle authoring format and add automated solvability checks for every level.
 - Add gates, splitters, pressure switches and multi-branch water routing.
-- Add a larger authored level set and automatic solvability checks.
+- Expand the authored level set with increasingly varied garden mechanics.
 - Add carefully balanced timers, sound design, accessibility settings and local progress saving.
 - Add online daily puzzles and leaderboards only after the offline game is proven enjoyable.
 
