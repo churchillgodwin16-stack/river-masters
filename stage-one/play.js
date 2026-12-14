@@ -43,9 +43,11 @@ function renderRebuildCollection(){
    selectedRebuildImage=item;rail.querySelectorAll(".rebuild-choice").forEach((el,i)=>el.classList.toggle("active",i===index));
    artworkUrl=item.url;$("gameImage").src=item.url;$("gameImage").alt=item.name+" picture to rebuild";
    $("gameStageTitle").textContent="STAGE "+String(item.stage).padStart(2,"0");$("gameStageNo").textContent=item.stage>rebuildUnlocked?"LOCKED":"STAGE "+String(item.stage).padStart(2,"0");$("stage").textContent=item.difficulty;
-   const locked=item.stage>rebuildUnlocked;$("start").disabled=locked;$("start").classList.toggle("hidden",locked);$("message").textContent=locked?"STAGE "+item.stage+" IS LOCKED · COMPLETE STAGE "+rebuildUnlocked+" TO UNLOCK IT.":"Picture selected. Study it, then begin when you are ready.";$("photoCaption").textContent=item.name.toUpperCase()+" · STUDY THE IMAGE";
-   $("message").textContent="Picture selected. Study it, then begin when you are ready.";
+   const locked=item.stage>rebuildUnlocked;$("start").disabled=locked;$("start").classList.toggle("hidden",locked);$("photoCaption").textContent="STAGE "+String(item.stage).padStart(2,"0")+" · "+item.name.toUpperCase();
    resetRebuildBoard();
+   $("start").disabled=locked;$("start").classList.toggle("hidden",locked);
+   $("gameStageNo").textContent=locked?"LOCKED":"STAGE "+String(item.stage).padStart(2,"0");
+   $("message").textContent=locked?"STAGE "+item.stage+" IS LOCKED · COMPLETE STAGE "+rebuildUnlocked+" TO UNLOCK IT.":"Picture selected. Study it, then begin when you are ready.";
   });rail.append(card);
  });
 }
@@ -147,7 +149,7 @@ function openGame(){
  $("gameStageTitle").textContent="STAGE "+String(selectedRebuildImage.stage).padStart(2,"0");$("gameStageNo").textContent="STAGE "+String(selectedRebuildImage.stage).padStart(2,"0");
  $("stage").textContent=selectedRebuildImage.difficulty;$("start").disabled=selectedRebuildImage.stage>rebuildUnlocked;$("start").classList.toggle("hidden",selectedRebuildImage.stage>rebuildUnlocked);$("time").textContent=fmt(seconds);$("movesLeft").textContent=movesLeft;$("errors").textContent="0";
  $("photoCaption").textContent=selectedRebuildImage.name.toUpperCase()+" · STUDY THE IMAGE";
- $("start").classList.remove("hidden");$("start").textContent="Begin the shatter";
+ $("start").textContent="Begin Stage "+selectedRebuildImage.stage;$("start").disabled=selectedRebuildImage.stage>rebuildUnlocked;$("start").classList.toggle("hidden",selectedRebuildImage.stage>rebuildUnlocked);
  $("phase").textContent="READY";$("message").textContent="Study your chosen picture. The challenge begins when it scatters.";
  $("board").classList.add("hidden");$("tray").classList.add("hidden");$("trayTitle").classList.add("hidden");
  $("board").innerHTML="";$("tray").innerHTML="";
