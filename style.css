@@ -61,3 +61,14 @@ background-size:173px 157px,211px 191px,239px 207px,197px 183px,263px 223px;anim
 .tile.gate .tile-symbol{color:#d8e8c6;font-size:clamp(18px,3vw,27px)}
 .tile.gate:after{content:"";position:absolute;inset:18%;border:2px solid #d5e8c688;border-radius:5px;pointer-events:none}
 .tile.gate.open{background:linear-gradient(145deg,#3b9c8d,#174d4a)}
+
+
+/* Clear first-time instructions and visible route endpoints */
+.how-to-play{display:grid;gap:5px;margin:0 0 10px;padding:11px 13px;border:1px solid #8bd8c344;border-radius:12px;background:linear-gradient(120deg,#0c3936dd,#102a31dd);color:#d9eee1;font-size:10px;line-height:1.45}
+.how-to-play strong{color:#bde8ad;font-size:9px;letter-spacing:1.5px;margin-bottom:2px}
+.tile.source-tile{position:relative;box-shadow:0 0 0 2px #8df0d6,0 0 19px #51e6c288,inset 0 0 18px #64d9c733}
+.tile.source-tile:before{content:"SPRING";position:absolute;z-index:5;left:50%;top:-7px;transform:translate(-50%,-100%);padding:3px 6px;border-radius:5px;background:#a4f0d7;color:#073a35;font-size:7px;font-weight:900;letter-spacing:.7px;white-space:nowrap}
+.tile.garden-tile{box-shadow:0 0 0 2px #e6db91,0 0 17px #f4df8c77}
+.tile.garden-tile:before{content:"GARDEN";position:absolute;z-index:5;left:50%;top:-7px;transform:translate(-50%,-100%);padding:3px 6px;border-radius:5px;background:#f1df9b;color:#44371a;font-size:7px;font-weight:900;letter-spacing:.7px;white-space:nowrap}
+.tile.empty{opacity:.62}
+@media(max-width:480px){.how-to-play{font-size:9px;gap:4px;padding:9px 10px}.how-to-play strong{font-size:8px}}
