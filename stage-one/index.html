@@ -371,6 +371,44 @@ body.playing .piece{touch-action:manipulation}
   body.playing .photo-frame.game-photo{aspect-ratio:1.5!important}
 }
 
+
+/* True full-width mobile stage review: large game cards, large artwork, no dead lower panel. */
+body.reviewing main{width:100%!important;max-width:none!important;padding-left:15px!important;padding-right:15px!important;padding-bottom:18px!important}
+body.reviewing #gameView{padding-top:calc(142px + env(safe-area-inset-top,0px))!important;min-height:calc(100svh - env(safe-area-inset-top,0px))}
+body.reviewing .play-fixed{width:calc(100vw - 30px)!important;max-width:none!important}
+body.reviewing .rebuild-picker{width:100%;margin:10px 0 8px!important}
+body.reviewing .rebuild-picker-head{font-size:10px!important;letter-spacing:1.3px!important;margin-bottom:8px!important}
+body.reviewing .rebuild-collection{display:grid!important;grid-auto-flow:column!important;grid-auto-columns:calc((100% - 18px)/4)!important;grid-template-rows:1fr!important;gap:6px!important;width:100%!important;padding:3px 2px 10px!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important}
+body.reviewing .rebuild-choice{position:relative!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;min-width:0!important;width:100%!important;min-height:112px!important;padding:5px!important;border:1px solid #536985!important;border-radius:12px!important;background:linear-gradient(155deg,#263a55,#142237 78%)!important;box-shadow:0 7px 16px #0006,inset 0 1px #ffffff18!important;overflow:hidden!important;scroll-snap-align:start!important;transition:transform .18s,border-color .18s,box-shadow .18s!important}
+body.reviewing .rebuild-choice:active{transform:scale(.96)!important}
+body.reviewing .rebuild-choice img{width:100%!important;height:66px!important;flex:0 0 66px!important;object-fit:cover!important;border-radius:7px!important}
+body.reviewing .rebuild-choice span{display:block!important;padding:5px 1px 0!important;font-size:9px!important;line-height:1.1!important;font-weight:950!important;letter-spacing:.4px!important;text-align:center!important}
+body.reviewing .rebuild-choice .review-card-name{display:none!important}
+body.reviewing .rebuild-choice .review-card-status{display:block!important;align-self:center!important;margin-top:3px!important;font-size:7px!important;line-height:1!important;letter-spacing:1px!important;color:#9fb1c8!important}
+body.reviewing .rebuild-choice.active{border:2px solid #f1c46e!important;background:linear-gradient(155deg,#344b69,#1b2d45 80%)!important;box-shadow:0 0 0 2px #f1c46e35,0 10px 24px #0008,0 0 22px #e7b85c33!important;transform:translateY(-2px)!important}
+body.reviewing .rebuild-choice.active .review-card-status{color:#f4cc7b!important}
+body.reviewing .study-row{display:block!important;width:100%!important;margin:5px 0 10px!important;padding:0!important}
+body.reviewing .study-copy{display:none!important}
+body.reviewing .game-photo-wrap{display:block!important;width:100%!important;max-width:none!important;margin:0!important}
+body.reviewing .photo-frame.game-photo{width:100%!important;aspect-ratio:1.24!important;height:auto!important;max-height:46svh!important;min-height:260px!important;border:1px solid #7187a5!important;border-radius:17px!important;background:linear-gradient(145deg,#1b2d45,#0d1727)!important;box-shadow:0 14px 32px #0008,0 0 0 2px #e2b76620!important;overflow:hidden!important}
+body.reviewing .photo-frame.game-photo img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important}
+body.reviewing .photo-caption{margin:8px 0 0!important;text-align:center!important;font-size:10px!important;letter-spacing:1.8px!important;color:#f0c777!important}
+body.reviewing .arena{margin:10px 0 0!important;padding:10px 0 0!important;border-top:1px solid #ffffff24!important}
+body.reviewing .arena-head{margin:0!important;padding:0 2px!important}
+body.reviewing .arena-head strong{font-size:11px!important;letter-spacing:2px!important;color:#f5f7fc!important}
+body.reviewing .phase{padding:5px 10px!important;border:1px solid #d5a95777!important;border-radius:20px!important;background:#d5a95718!important;color:#f2c775!important;font-size:9px!important}
+body.reviewing .message{max-width:none!important;margin:9px 0 0!important;padding:9px 12px!important;border:1px solid #ffffff18!important;border-left:3px solid #e5b65e!important;border-radius:9px!important;background:linear-gradient(100deg,#1b2c43,#111d2e)!important;color:#cbd7e7!important;font-size:10px!important;line-height:1.35!important}
+body.reviewing .game-controls .primary{background:linear-gradient(110deg,#ffe09a,#d99a3e)!important;box-shadow:0 5px 18px #d99a3e44,0 0 0 1px #ffe3a466!important}
+body.reviewing .game-controls .secondary{background:linear-gradient(145deg,#f7f9fc,#cbd5e2)!important;color:#1a2a40!important;box-shadow:0 5px 15px #0005!important}
+@media(max-width:600px){
+ body.reviewing main{padding-left:10px!important;padding-right:10px!important}
+ body.reviewing .play-fixed{width:calc(100vw - 20px)!important}
+ body.reviewing #gameView{padding-top:calc(139px + env(safe-area-inset-top,0px))!important}
+ body.reviewing .rebuild-choice{min-height:104px!important}
+ body.reviewing .rebuild-choice img{height:60px!important;flex-basis:60px!important}
+ body.reviewing .photo-frame.game-photo{aspect-ratio:1.18!important;max-height:45svh!important;min-height:245px!important}
+}
+
 </style></head><body><main>
 <header class="top"><div class="brand"><i>✦</i>PUZZLE WORLD</div><div class="top-note">PUZZLE COLLECTION</div></header>
 <section id="homeView" class="view active">
