@@ -107,6 +107,7 @@ function render(){
    }else if(state.selected!==null){
     const result=placePiece(state,slot);
     if(result.ok){
+     movesLeft--;
      if(!result.correct){errors++;seconds=Math.max(0,seconds-5);message.textContent="Not quite. Five seconds deducted. You can return that fragment, but returning it also costs a move.";}
      else message.textContent=result.complete?"Every fragment is home. The photograph is restored.":"Correct. One more part of the photograph is back in place.";
      afterMove();
