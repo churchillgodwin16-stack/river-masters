@@ -130,7 +130,7 @@ scene.onBeforeRenderObservable.add(()=>{
  distance+=speed*dt/3600;document.getElementById('speed').textContent=Math.round(speed*1.85);document.getElementById('distance').textContent=distance.toFixed(2);
  const rivalSpeed=25+Math.sin(elapsed*.35)*3;rival.position.z+=rivalSpeed*dt*.42;rival.position.x=7+Math.sin(elapsed*.12)*5;rival.rotation.y=Math.sin(elapsed*.12)*.13;
  const gap=Math.round((rival.position.z-player.position.z)*1.8);document.getElementById('rivalLabel').textContent=gap>=0?'RIVAL '+gap+' m AHEAD':'RIVAL '+Math.abs(gap)+' m BEHIND';
- water.position.x=player.position.x;water.position.z=player.position.z;
+
  if(gain&&osc){osc.frequency.setTargetAtTime(48+speed*2.4,audioCtx.currentTime,.08);gain.gain.setTargetAtTime(soundOn?.009:0,audioCtx.currentTime,.1);}
  drawMap();
 });
