@@ -26,7 +26,7 @@ let selectedRebuildImage=REBUILD_IMAGES[0];
 const PROGRESS_KEY="echo-water-unlocked-stage-v1";
 let unlocked=1,rebuildUnlocked=1,stageIndex=0,state=null,seconds=0,movesLeft=0,errors=0,clock=null,previewTimer=null,studyClock=null,activeGame=false,autoGallery=null,autoGameGallery=null,artworkUrl="";
 const photoUrl=stage=>"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(PHOTO_FILES[stage.animal])+"?width=1800";
-function loadProgress(){try{unlocked=Math.max(1,Math.min(STAGES.length,Number(localStorage.getItem(PROGRESS_KEY))||1));rebuildUnlocked=Math.max(1,Math.min(REBUILD_IMAGES.length,Number(localStorage.getItem("rebuild-stage-unlocked-v2"))||1));}catch{unlocked=1;rebuildUnlocked=1;}}
+function loadProgress(){try{unlocked=Math.max(1,Math.min(STAGES.length,Number(localStorage.getItem(PROGRESS_KEY))||1));rebuildUnlocked=REBUILD_IMAGES.length;localStorage.setItem("rebuild-stage-unlocked-v2",String(rebuildUnlocked));}catch{unlocked=1;rebuildUnlocked=REBUILD_IMAGES.length;}}
 function saveRebuildProgress(){try{localStorage.setItem("rebuild-stage-unlocked-v2",String(rebuildUnlocked));}catch{}}
 function saveProgress(){try{localStorage.setItem(PROGRESS_KEY,String(unlocked));}catch{}}
 function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.body.classList.toggle("playing",id==="gameView");window.scrollTo({top:0,behavior:"smooth"});if(id==="galleryView")startGalleryAuto();else stopGalleryAuto();if(id==="homeView")startGameGalleryAuto();else stopGameGalleryAuto();}
