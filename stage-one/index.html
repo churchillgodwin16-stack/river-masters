@@ -237,7 +237,8 @@ body.playing .photo-frame.game-photo img{object-fit:contain}
 body.playing .photo-caption{color:#d7b775}
 body.playing .arena{border-top:1px solid #ffffff18;margin-top:12px}
 body.playing .arena-head strong{color:#f1f4fa}body.playing .phase{color:#e5bb72}
-body.playing .board{width:min(100%,510px);gap:3px;aspect-ratio:1!important}
+body.playing .board{width:min(100%,510px);gap:3px;aspect-ratio:auto!important;grid-template-rows:repeat(var(--rebuild-rows,4),1fr)}
+body.playing .board.restored{gap:0!important}
 body.playing .slot{aspect-ratio:1!important;border:1px dashed #71839c!important;border-radius:2px!important;background:#192a40!important;overflow:hidden!important}
 body.playing .slot.filled{border:0!important;background:transparent!important}
 body.playing .slot .slot-guide{width:100%;height:100%;display:block}
