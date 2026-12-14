@@ -149,9 +149,12 @@ function begin(){
  },state.stage.previewSeconds*1000);
 }
 function restartGame(){openGame();}
-$("backGallery").addEventListener("click",()=>{showView("galleryView");renderGallery();});
+$("backGallery").addEventListener("click",()=>{renderGallery();showView("galleryView");});
+$("backHome").addEventListener("click",()=>showView("homeView"));
+$("explorePicture").addEventListener("click",()=>{renderGallery();showView("galleryView");});
+$("exitGame").addEventListener("click",()=>{renderGallery();showView("galleryView");});
 $("startGame").addEventListener("click",openGame);
 $("start").addEventListener("click",begin);
 $("restart").addEventListener("click",restartGame);
 $("modalAction").addEventListener("click",()=>{});
-loadProgress();renderGallery();showView("galleryView");startGalleryAuto();
+loadProgress();renderGallery();$("homeLion").src=stagePhoto(STAGES[0]);showView("homeView");
