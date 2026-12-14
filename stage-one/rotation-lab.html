@@ -91,7 +91,7 @@ const stages=[
  {name:"The Chessboard",type:"PRECISION ROUND",title:"Read the details",description:"Another 4 × 4 challenge with a detailed image. Use lines, shapes and neighbouring edges to recognise each fragment's correct orientation.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/ChessSet.jpg?width=1200",size:4,time:240},
  {name:"Great Wave",type:"MASTER ALIGNMENT",title:"The full rotation test",description:"The largest board in this first Rotation Lab set. Align all 25 fragments before your time or rotation allowance runs out.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Great_Wave_off_Kanagawa2.jpg?width=1200",size:5,time:270}
 ];
-const $=id=>document.getElementById(id),KEY="puzo-rotation-unlocked-v2";
+const $=id=>document.getElementById(id),KEY="puzo-rotation-unlocked-v1";
 let unlocked=1,index=0,turns=[],moves=0,movesAtStart=0,seconds=0,timer=null,active=false;
 function fmt(n){return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")}
 function load(){try{unlocked=Math.max(1,Math.min(stages.length,+localStorage.getItem(KEY)||1))}catch{unlocked=1}}
