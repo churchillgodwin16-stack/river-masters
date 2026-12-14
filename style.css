@@ -149,3 +149,6 @@ background-size:173px 157px,211px 191px,239px 207px,197px 183px,263px 223px;anim
  .side-panel{grid-template-columns:1fr}
  .side-panel .legend-card{grid-column:auto}
 }
+
+/* Guided first-stage coach and travelling water */
+.tutorial-card{margin:0 auto 12px;max-width:690px;padding:14px 16px;border:1px solid #a9e9dc55;border-radius:14px;background:linear-gradient(120deg,#103b42,#102d35);box-shadow:0 10px 30px #0003}.tutorial-step{font-size:8px;letter-spacing:1.8px;color:#8fe8df;font-weight:800}.tutorial-card strong{display:block;font-family:'Playfair Display',serif;font-size:18px;margin:5px 0}.tutorial-card p{font-size:11px;line-height:1.55;color:#c1d8d0;margin:0 0 10px}.tutorial-next{border:0;background:transparent;color:#f1d28f;font-size:9px;letter-spacing:1.3px;font-weight:800;padding:5px 0}.pipe-water{opacity:0;transition:opacity .2s}.tile.water-active .pipe-water{opacity:1}.completion-stats{font-size:10px;letter-spacing:1.5px;color:#e8f4dc;margin:0 0 16px}.tile.water-active{animation:waterPulse .7s ease-in-out infinite alternate}@keyframes waterPulse{from{filter:brightness(1)}to{filter:brightness(1.24)}}
