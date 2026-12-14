@@ -1,8 +1,8 @@
 const $=id=>document.getElementById(id);
 
 const SLIDE_STAGES=[
- {id:1,name:"The King",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Lion_front_view_portrait.jpg?width=1600",time:120,moves:80},
- {id:2,name:"Marble Palace",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Taj_Mahal_in_March_2004.jpg?width=1600",time:120,moves:80},
+ {id:1,name:"The King",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Lion_front_view_portrait.jpg?width=1600",time:240,moves:80},
+ {id:2,name:"Marble Palace",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Taj_Mahal_in_March_2004.jpg?width=1600",time:240,moves:80},
  {id:3,name:"Woman Portrait",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Girl_with_a_Pearl_Earring.jpg?width=1600",time:120,moves:80},
  {id:4,name:"Chess Room",image:"https://commons.wikimedia.org/wiki/Special:FilePath/ChessSet.jpg?width=1600",time:120,moves:80},
  {id:5,name:"City at Night",image:"https://commons.wikimedia.org/wiki/Special:FilePath/New_York_City_at_night_HDR.jpg?width=1600",time:120,moves:80},
@@ -136,20 +136,23 @@ function startSliding(){
 function finishSliding(won,reason){
  slideActive=false;stopSlideClock();renderSlideBoard();
  $("complete").classList.remove("hidden");
+ const resultImage=$("resultImage");
  if(won){
+  resultImage.src=slideImage;resultImage.alt="Completed picture: "+SLIDE_STAGES[slideIndex].name;resultImage.classList.remove("hidden");
   const used=SLIDE_STAGES[slideIndex].moves-slideMoves;setBest(SLIDE_STAGES[slideIndex].id,used);
   unlockNextSlideStage(slideIndex);renderSlideStages();
   $("slideBest").textContent=getBest(SLIDE_STAGES[slideIndex].id);
-  $("modalEyebrow").textContent="SLIDING WORLDS · PICTURE RESTORED";
-  $("modalTitle").textContent="Picture restored!";
-  $("resultText").textContent="You solved "+SLIDE_STAGES[slideIndex].name+" in "+used+" moves.";
-  $("modalAction").textContent=slideIndex+1<getUnlockedThrough()?"NEXT PICTURE":"BACK TO PUZZLE WORLD";
+  $("modalEyebrow").textContent="SLIDING WORLDS · STAGE COMPLETE";
+  $("modalTitle").textContent="Congratulations!";
+  $("resultText").textContent="You successfully restored "+SLIDE_STAGES[slideIndex].name+" in "+used+" moves. "+(slideIndex+1<getUnlockedThrough()?"The next picture is now ready to play!":"You have completed every currently available picture.");
+  $("modalAction").textContent=slideIndex+1<getUnlockedThrough()?"UNLOCKED · NEXT STAGE":"BACK TO PUZZLE WORLD";
   $("modalAction").onclick=()=>{
    $("complete").classList.add("hidden");
    if(slideIndex+1<getUnlockedThrough())openSliding(slideIndex+1);
    else showView("homeView");
   };
  }else{
+  $("resultImage").classList.add("hidden");$("resultImage").removeAttribute("src");
   $("modalEyebrow").textContent="SLIDING WORLDS";
   $("modalTitle").textContent=reason==="moves"?"No moves left":"Time is up";
   $("resultText").textContent="The picture is not restored yet. Try the puzzle again.";
