@@ -414,13 +414,14 @@ body.reviewing .game-controls .secondary{background:linear-gradient(145deg,#f7f9
 #slidingView .play-top{margin-top:17px}
 #slideStages{display:flex;gap:9px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:8px 2px 13px;touch-action:pan-x;overscroll-behavior-x:contain}
 #slideStages::-webkit-scrollbar{display:none}
-.slide-picture-card{position:relative;flex:0 0 104px;min-width:104px;height:112px;padding:5px;border:1px solid #ffffff28;border-radius:13px;background:linear-gradient(155deg,#26364d,#111c2c);color:#f4f5f7;text-align:left;overflow:hidden;scroll-snap-align:start;box-shadow:0 7px 17px #0007,inset 0 1px #ffffff16;transition:transform .18s,border-color .18s,box-shadow .18s}
+.slide-picture-card{position:relative;flex:0 0 104px;min-width:104px;height:112px;padding:7px;border:1px solid #ffffff35;border-radius:13px;background:#101b2b;color:#fff;text-align:left;overflow:hidden;scroll-snap-align:start;box-shadow:0 8px 20px #0009,inset 0 1px #ffffff20;isolation:isolate;transition:transform .18s,border-color .18s,box-shadow .18s}
+.slide-picture-card:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#07111a20 0%,#07111a12 32%,#07111aeb 100%)}
 .slide-picture-card:active{transform:scale(.96)}
-.slide-picture-card img{display:block;width:100%;height:69px;object-fit:cover;border-radius:8px;background:#0b1422}
-.slide-picture-card .slide-card-line{display:flex;align-items:center;justify-content:space-between;gap:3px;margin-top:5px}
-.slide-picture-card .slide-card-no{font-size:8px;font-weight:950;letter-spacing:.8px;color:#f0c777}
-.slide-picture-card .slide-card-status{font-size:7px;font-weight:900;letter-spacing:.7px;color:#9fb0c6}
-.slide-picture-card strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px;line-height:1.15;margin-top:2px}
+.slide-picture-card img{position:absolute;inset:0;z-index:-2;display:block;width:100%;height:100%;object-fit:cover;border-radius:0;background:#0b1422}
+.slide-picture-card .slide-card-line{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:3px}
+.slide-picture-card .slide-card-no{font-size:8px;font-weight:950;letter-spacing:.8px;color:#ffe09a;text-shadow:0 1px 5px #000}
+.slide-picture-card .slide-card-status{font-size:7px;font-weight:950;letter-spacing:.5px;color:#fff;text-shadow:0 1px 5px #000}
+.slide-picture-card strong{position:absolute;z-index:1;left:7px;right:7px;bottom:8px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;line-height:1.15;font-weight:950;text-shadow:0 2px 7px #000}
 .slide-picture-card.active{border:2px solid #f1c46e;background:linear-gradient(155deg,#344b69,#192a40);box-shadow:0 0 0 2px #f1c46e35,0 9px 22px #0009,0 0 18px #e7b85c33;transform:translateY(-2px)}
 .slide-picture-card.active .slide-card-status{color:#f4cc7b}
 #slidingView .gallery-shell{margin:0 -2px}
