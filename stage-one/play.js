@@ -271,4 +271,5 @@ $("slideStart").addEventListener("click",()=>{
 });
 $("modalAction").addEventListener("click",()=>{});
 $("complete").addEventListener("click",event=>{if(event.target.id==="complete")$("complete").classList.add("hidden");});
+renderFeaturedDemo();
 showView("homeView");
