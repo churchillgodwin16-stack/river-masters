@@ -4,43 +4,46 @@ const $=id=>document.getElementById(id);
 const gallery=$("gallery"),board=$("board"),tray=$("tray"),message=$("message");
 const PHOTO_FILES={Lion:"Lion_front_view_portrait.jpg",Palace:"Taj_Mahal_in_March_2004.jpg",Portrait:"Girl_with_a_Pearl_Earring.jpg",Chess:"ChessSet.jpg",City:"New_York_City_at_night_HDR.jpg"};
 const REBUILD_IMAGES=[
-{name:"Lion",url:"https://commons.wikimedia.org/wiki/Special:FilePath/Lion_front_view_portrait.jpg?width=1600",difficulty:"BEGINNER",rows:2,cols:2,time:240,moves:12,study:0,scatter:7},
-{name:"Marble Palace",url:"https://commons.wikimedia.org/wiki/Special:FilePath/Taj_Mahal_in_March_2004.jpg?width=1600",difficulty:"EASY",rows:3,cols:3,time:240,moves:20,study:5,scatter:25},
-{name:"Woman Portrait",url:"https://commons.wikimedia.org/wiki/Special:FilePath/Girl_with_a_Pearl_Earring.jpg?width=1600",difficulty:"EASY",rows:3,cols:3,time:240,moves:20,study:5,scatter:35},
-{name:"Chess Room",url:"https://commons.wikimedia.org/wiki/Special:FilePath/ChessSet.jpg?width=1600",difficulty:"MEDIUM",rows:4,cols:4,time:270,moves:28,study:6,scatter:55},
-{name:"City at Night",url:"https://commons.wikimedia.org/wiki/Special:FilePath/New_York_City_at_night_HDR.jpg?width=1600",difficulty:"MEDIUM",rows:4,cols:4,time:270,moves:28,study:6,scatter:65},
-{name:"Ocean Waves",url:"https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1600",difficulty:"MEDIUM",rows:4,cols:4,time:270,moves:28,study:6,scatter:75},
-{name:"Mountain Summit",url:"https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1600",difficulty:"CHALLENGING",rows:4,cols:5,time:300,moves:36,study:7,scatter:95},
-{name:"Green Valley",url:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1600",difficulty:"CHALLENGING",rows:4,cols:5,time:300,moves:36,study:7,scatter:105},
-{name:"Modern House",url:"https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=1600",difficulty:"EXPERT",rows:5,cols:5,time:360,moves:48,study:8,scatter:125},
-{name:"Woman in Light",url:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=1600",difficulty:"CHALLENGING",rows:4,cols:5,time:300,moves:36,study:7,scatter:100},
-{name:"Waterfall",url:"https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?w=1600",difficulty:"CHALLENGING",rows:4,cols:5,time:300,moves:36,study:7,scatter:110},
-{name:"Deep Forest",url:"https://images.unsplash.com/photo-1448375240586-882707db888b?w=1600",difficulty:"EXPERT",rows:5,cols:5,time:360,moves:48,study:8,scatter:135},
-{name:"Flower Garden",url:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1600",difficulty:"MEDIUM",rows:4,cols:4,time:270,moves:28,study:6,scatter:70},
-{name:"Desert Dunes",url:"https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=1600",difficulty:"CHALLENGING",rows:4,cols:5,time:300,moves:36,study:7,scatter:115},
-{name:"City Bridge",url:"https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1600",difficulty:"EXPERT",rows:5,cols:5,time:360,moves:48,study:8,scatter:145},
-{name:"Sailing Boat",url:"https://images.unsplash.com/photo-1500534623283-312aade485b7?w=1600",difficulty:"MEDIUM",rows:4,cols:4,time:270,moves:28,study:6,scatter:80},
-{name:"Snow Peaks",url:"https://images.unsplash.com/photo-1454496522488-7a8e488e8606?w=1600",difficulty:"EXPERT",rows:5,cols:5,time:360,moves:48,study:8,scatter:155}
+{name:"Lion",url:"https://commons.wikimedia.org/wiki/Special:FilePath/Lion_front_view_portrait.jpg?width=1600",stage:1,difficulty:BEGINNER,rows:2,cols:3,time:240,moves:12,study:0,scatter:105},
+{name:"Marble Palace",url:"https://commons.wikimedia.org/wiki/Special:FilePath/Taj_Mahal_in_March_2004.jpg?width=1600",stage:2,difficulty:EASY,rows:3,cols:4,time:270,moves:22,study:5,scatter:145},
+{name:"Woman Portrait",url:"https://commons.wikimedia.org/wiki/Special:FilePath/Girl_with_a_Pearl_Earring.jpg?width=1600",stage:3,difficulty:EASY,rows:4,cols:4,time:300,moves:28,study:6,scatter:175},
+{name:"Chess Room",url:"https://commons.wikimedia.org/wiki/Special:FilePath/ChessSet.jpg?width=1600",stage:4,difficulty:MEDIUM,rows:4,cols:5,time:330,moves:34,study:6,scatter:205},
+{name:"City at Night",url:"https://commons.wikimedia.org/wiki/Special:FilePath/New_York_City_at_night_HDR.jpg?width=1600",stage:5,difficulty:MEDIUM,rows:5,cols:5,time:360,moves:40,study:7,scatter:230},
+{name:"Ocean Waves",url:"https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1600",stage:6,difficulty:MEDIUM,rows:4,cols:6,time:360,moves:44,study:7,scatter:260},
+{name:"Mountain Summit",url:"https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1600",stage:7,difficulty:MEDIUM,rows:5,cols:6,time:390,moves:48,study:8,scatter:290},
+{name:"Green Valley",url:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1600",stage:8,difficulty:CHALLENGING,rows:6,cols:6,time:420,moves:52,study:8,scatter:320},
+{name:"Modern House",url:"https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=1600",stage:9,difficulty:CHALLENGING,rows:5,cols:7,time:450,moves:58,study:9,scatter:350},
+{name:"Woman in Light",url:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=1600",stage:10,difficulty:CHALLENGING,rows:6,cols:7,time:480,moves:64,study:9,scatter:380},
+{name:"Waterfall",url:"https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?w=1600",stage:11,difficulty:CHALLENGING,rows:7,cols:7,time:510,moves:70,study:10,scatter:410},
+{name:"Deep Forest",url:"https://images.unsplash.com/photo-1448375240586-882707db888b?w=1600",stage:12,difficulty:CHALLENGING,rows:6,cols:8,time:540,moves:76,study:10,scatter:440},
+{name:"Flower Garden",url:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1600",stage:13,difficulty:EXPERT,rows:7,cols:8,time:570,moves:82,study:11,scatter:470},
+{name:"Desert Dunes",url:"https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=1600",stage:14,difficulty:EXPERT,rows:8,cols:8,time:600,moves:88,study:11,scatter:500},
+{name:"City Bridge",url:"https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1600",stage:15,difficulty:EXPERT,rows:7,cols:9,time:630,moves:94,study:12,scatter:530},
+{name:"Sailing Boat",url:"https://images.unsplash.com/photo-1500534623283-312aade485b7?w=1600",stage:16,difficulty:EXPERT,rows:8,cols:9,time:660,moves:100,study:12,scatter:560},
+{name:"Snow Peaks",url:"https://images.unsplash.com/photo-1454496522488-7a8e488e8606?w=1600",stage:17,difficulty:EXPERT,rows:9,cols:9,time:690,moves:108,study:13,scatter:590}
 ];
 let selectedRebuildImage=REBUILD_IMAGES[0];
 const PROGRESS_KEY="echo-water-unlocked-stage-v1";
-let unlocked=1,stageIndex=0,state=null,seconds=0,movesLeft=0,errors=0,clock=null,previewTimer=null,studyClock=null,activeGame=false,autoGallery=null,autoGameGallery=null,artworkUrl="";
+let unlocked=1,rebuildUnlocked=1,stageIndex=0,state=null,seconds=0,movesLeft=0,errors=0,clock=null,previewTimer=null,studyClock=null,activeGame=false,autoGallery=null,autoGameGallery=null,artworkUrl="";
 const photoUrl=stage=>"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(PHOTO_FILES[stage.animal])+"?width=1800";
-function loadProgress(){try{unlocked=Math.max(1,Math.min(STAGES.length,Number(localStorage.getItem(PROGRESS_KEY))||1));}catch{unlocked=1;}}
+function loadProgress(){try{unlocked=Math.max(1,Math.min(STAGES.length,Number(localStorage.getItem(PROGRESS_KEY))||1));rebuildUnlocked=Math.max(1,Math.min(REBUILD_IMAGES.length,Number(localStorage.getItem("rebuild-stage-unlocked-v2"))||1));}catch{unlocked=1;rebuildUnlocked=1;}}
+function saveRebuildProgress(){try{localStorage.setItem("rebuild-stage-unlocked-v2",String(rebuildUnlocked));}catch{}}
 function saveProgress(){try{localStorage.setItem(PROGRESS_KEY,String(unlocked));}catch{}}
 function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.body.classList.toggle("playing",id==="gameView");window.scrollTo({top:0,behavior:"smooth"});if(id==="galleryView")startGalleryAuto();else stopGalleryAuto();if(id==="homeView")startGameGalleryAuto();else stopGameGalleryAuto();}
 function stopTimers(){clearInterval(clock);clearInterval(studyClock);clearTimeout(previewTimer);clock=studyClock=previewTimer=null;}
 function stagePhoto(stage){return selectedRebuildImage?.url||photoUrl(stage);}
-function selectedChallenge(){return {id:1,name:selectedRebuildImage.name,animal:selectedRebuildImage.name,rows:selectedRebuildImage.rows,cols:selectedRebuildImage.cols,previewSeconds:selectedRebuildImage.study,timeLimitSeconds:selectedRebuildImage.time,moveLimit:selectedRebuildImage.moves};}
+function selectedChallenge(){return {id:selectedRebuildImage.stage,name:"STAGE "+selectedRebuildImage.stage,animal:selectedRebuildImage.name,rows:selectedRebuildImage.rows,cols:selectedRebuildImage.cols,previewSeconds:selectedRebuildImage.study,timeLimitSeconds:selectedRebuildImage.time,moveLimit:selectedRebuildImage.moves};}
 function renderRebuildCollection(){
  const rail=$("rebuildCollection");if(!rail)return;rail.innerHTML="";
  REBUILD_IMAGES.forEach((item,index)=>{
   const card=document.createElement("button");card.type="button";card.className="rebuild-choice"+(selectedRebuildImage===item?" active":"");
-  card.innerHTML='<img loading="lazy" src="'+item.url+'" alt=""><span>'+item.name+'</span>';
+  card.innerHTML='<img loading="lazy" src="'+item.url+'" alt=""><span>STAGE '+String(item.stage).padStart(2,"0")+'</span>';
+  card.classList.toggle("locked",item.stage>rebuildUnlocked);
   card.addEventListener("click",()=>{
    selectedRebuildImage=item;rail.querySelectorAll(".rebuild-choice").forEach((el,i)=>el.classList.toggle("active",i===index));
    artworkUrl=item.url;$("gameImage").src=item.url;$("gameImage").alt=item.name+" picture to rebuild";
-   $("gameStageTitle").textContent=item.name.toUpperCase();$("gameStageNo").textContent=item.difficulty;$("stage").textContent=item.difficulty;$("photoCaption").textContent=item.name.toUpperCase()+" · STUDY THE IMAGE";
+   $("gameStageTitle").textContent="STAGE "+String(item.stage).padStart(2,"0");$("gameStageNo").textContent=item.stage>rebuildUnlocked?"LOCKED":"STAGE "+String(item.stage).padStart(2,"0");$("stage").textContent=item.difficulty;
+   const locked=item.stage>rebuildUnlocked;$("start").disabled=locked;$("start").classList.toggle("hidden",locked);$("message").textContent=locked?"STAGE "+item.stage+" IS LOCKED · COMPLETE STAGE "+rebuildUnlocked+" TO UNLOCK IT.":"Picture selected. Study it, then begin when you are ready.";$("photoCaption").textContent=item.name.toUpperCase()+" · STUDY THE IMAGE";
    $("message").textContent="Picture selected. Study it, then begin when you are ready.";
    resetRebuildBoard();
   });rail.append(card);
@@ -141,8 +144,8 @@ function openGame(){
  document.body.classList.remove("rebuilding");
  const stage=selectedChallenge();state=createState(stage);seconds=stage.timeLimitSeconds;movesLeft=stage.moveLimit;errors=0;activeGame=false;stopTimers();
  artworkUrl=selectedRebuildImage.url;$("gameImage").src=artworkUrl;$("gameImage").alt=selectedRebuildImage.name+" reference photograph";
- $("gameStageTitle").textContent=selectedRebuildImage.name.toUpperCase();$("gameStageNo").textContent=selectedRebuildImage.difficulty;
- $("stage").textContent=selectedRebuildImage.difficulty;$("time").textContent=fmt(seconds);$("movesLeft").textContent=movesLeft;$("errors").textContent="0";
+ $("gameStageTitle").textContent="STAGE "+String(selectedRebuildImage.stage).padStart(2,"0");$("gameStageNo").textContent="STAGE "+String(selectedRebuildImage.stage).padStart(2,"0");
+ $("stage").textContent=selectedRebuildImage.difficulty;$("start").disabled=selectedRebuildImage.stage>rebuildUnlocked;$("start").classList.toggle("hidden",selectedRebuildImage.stage>rebuildUnlocked);$("time").textContent=fmt(seconds);$("movesLeft").textContent=movesLeft;$("errors").textContent="0";
  $("photoCaption").textContent=selectedRebuildImage.name.toUpperCase()+" · STUDY THE IMAGE";
  $("start").classList.remove("hidden");$("start").textContent="Begin the shatter";
  $("phase").textContent="READY";$("message").textContent="Study your chosen picture. The challenge begins when it scatters.";
@@ -317,13 +320,17 @@ function finish(won,reason){
  board.querySelectorAll("button").forEach(b=>b.disabled=true);tray.querySelectorAll("button").forEach(b=>b.disabled=true);
  $("complete").classList.remove("hidden");
  if(won){
-  const completedName=selectedRebuildImage.name;
-  $("modalEyebrow").textContent=selectedRebuildImage.difficulty+" CHALLENGE COMPLETE";
-  $("modalTitle").textContent="Beautifully rebuilt!";
-  $("resultText").textContent=completedName+" is back in one piece. You used "+state.moves+" moves and made "+errors+" misplaced placements. Choose another picture or take on this challenge again.";
-  $("modalAction").textContent="Choose another picture";
-  $("modalAction").onclick=()=>{ $("complete").classList.add("hidden");openGame(); };
+  $("resultImage").src=artworkUrl;$("resultImage").alt="Completed Stage "+selectedRebuildImage.stage+" picture";
+  if(rebuildUnlocked<REBUILD_IMAGES.length&&rebuildUnlocked<=selectedRebuildImage.stage)rebuildUnlocked=selectedRebuildImage.stage+1;
+  saveRebuildProgress();
+  $("modalEyebrow").textContent="STAGE "+String(selectedRebuildImage.stage).padStart(2,"0")+" COMPLETE";
+  $("modalTitle").textContent="PICTURE RESTORED";
+  $("resultText").textContent="Your completed picture is shown. You used "+state.moves+" moves.";
+  $("modalAction").textContent=selectedRebuildImage.stage<REBUILD_IMAGES.length?"ENTER STAGE "+String(selectedRebuildImage.stage+1).padStart(2,"0"):"CHOOSE A STAGE";
+  $("modalAction").onclick=()=>{ $("complete").classList.add("hidden");if(selectedRebuildImage.stage<REBUILD_IMAGES.length){selectedRebuildImage=REBUILD_IMAGES[selectedRebuildImage.stage];openGame();}else{renderRebuildCollection();openGame();} };
  }else{
+  $("resultImage").removeAttribute("src");
+  $("chooseStage").textContent="Choose another picture";$("chooseStage").onclick=()=>{$("complete").classList.add("hidden");renderRebuildCollection();openGame();};
   const reasonText=reason==="board"?"Every space on the board was filled, but some fragments were in the wrong positions.":reason==="moves"?"You ran out of moves, even though time remained.":"Time ran out before the picture was rebuilt.";
   $("modalEyebrow").textContent=selectedRebuildImage.difficulty+" · "+selectedRebuildImage.name.toUpperCase();
   $("modalTitle").textContent=reason==="board"?"Board filled — not yet correct":reason==="moves"?"No moves remaining.":"Time is up.";
@@ -333,7 +340,7 @@ function finish(won,reason){
  }
 }
 function begin(){
- if(activeGame)return;
+ if(activeGame||selectedRebuildImage.stage>rebuildUnlocked)return;
  document.body.classList.add("rebuilding");
  stopTimers();activeGame=false;startStage(state);
  $("start").classList.add("hidden");$("phase").textContent=state.stage.previewSeconds>0?"MEMORISE":"READY";
@@ -386,7 +393,7 @@ $("slideShuffle").addEventListener("click",()=>{slideActive=false;clearInterval(
 $("startGame").addEventListener("click",openGame);
 $("start").addEventListener("click",begin);
 $("restart").addEventListener("click",restartGame);
-$("modalAction").addEventListener("click",()=>{});
+$("modalAction").addEventListener("click",()=>{});$("chooseStage").addEventListener("click",()=>{$("complete").classList.add("hidden");renderRebuildCollection();openGame();});
 loadProgress();loadSlideProgress();renderGallery();renderRebuildCollection();startFeatureRotation();
 $("slidePhoto").addEventListener("error",()=>{$("slidePhoto").style.opacity=".25";});
 showView("homeView");
