@@ -1,0 +1,42 @@
+<svg class="garden-landscape" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#9ed9b8"/><stop offset=".58" stop-color="#d5e9a6"/><stop offset="1" stop-color="#7dbb72"/></linearGradient>
+ <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#6da96c"/><stop offset="1" stop-color="#285f45"/></linearGradient>
+ <linearGradient id="water" x2="0" y2="1"><stop stop-color="#b9fff0"/><stop offset=".35" stop-color="#39d9d1"/><stop offset="1" stop-color="#087e91"/></linearGradient>
+ <radialGradient id="leaf"><stop stop-color="#d7f59b"/><stop offset=".6" stop-color="#6fb75b"/><stop offset="1" stop-color="#236244"/></radialGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="16"/></filter>
+</defs>
+<rect width="1200" height="760" fill="url(#sky)"/>
+<circle cx="910" cy="105" r="65" fill="#fff5b9" opacity=".72"/><circle cx="910" cy="105" r="105" fill="#fff4bd" opacity=".25" filter="url(#soft)"/>
+<path d="M0 350 Q170 160 350 310 T720 280 T1200 270 V760 H0Z" fill="#83b77a"/>
+<path d="M0 420 Q180 280 370 400 T760 360 T1200 390 V760 H0Z" fill="url(#hill)"/>
+<!-- distant orchard -->
+<g opacity=".75" fill="#397b4d"><circle cx="130" cy="310" r="64"/><circle cx="195" cy="296" r="78"/><circle cx="280" cy="326" r="62"/><circle cx="840" cy="315" r="70"/><circle cx="930" cy="292" r="88/><circle cx="1030" cy="322" r="70"/></g>
+<!-- large trees -->
+<g>
+ <path d="M145 575 Q180 420 165 265 L210 265 Q197 440 250 575Z" fill="#765039"/>
+ <g fill="url(#leaf)"><circle cx="135" cy="260" r="100"/><circle cx="220" cy="230" r="112"/><circle cx="292" cy="290" r="92"/><circle cx="188" cy="345" r="92"/></g>
+ <path d="M1015 570 Q1030 420 1060 255 L1102 260 Q1080 430 1128 580Z" fill="#684a32"/>
+ <g fill="url(#leaf)"><circle cx="1000" cy="260" r="95"/><circle cx="1080" cy="205" r="112"/><circle cx="1150" cy="290" r="93"/><circle cx="1055" cy="340" r="91"/></g>
+</g>
+<!-- garden lawn -->
+<path d="M0 495 Q260 420 480 500 T900 470 T1200 500 V760 H0Z" fill="#3c944e"/>
+<path d="M0 580 Q260 515 480 590 T900 560 T1200 600 V760 H0Z" fill="#267745"/>
+<!-- winding river / waterfall -->
+<path d="M625 0 Q650 120 590 190 Q530 260 620 330 Q720 405 620 500 Q535 580 620 760" fill="none" stroke="#e8fff1" stroke-width="112" opacity=".5"/>
+<path d="M625 0 Q650 120 590 190 Q530 260 620 330 Q720 405 620 500 Q535 580 620 760" fill="none" stroke="url(#water)" stroke-width="82" stroke-linecap="round" stroke-dasharray="28 18" class="garden-river-flow"/>
+<path d="M625 0 Q650 120 590 190 Q530 260 620 330 Q720 405 620 500 Q535 580 620 760" fill="none" stroke="#e5fff8" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 25" class="garden-river-glint"/>
+<!-- banks and stepping stones -->
+<g fill="#c1ad7a" stroke="#e6d6a4" stroke-width="5"><ellipse cx="536" cy="210" rx="27" ry="15"/><ellipse cx="681" cy="370" rx="31" ry="16"/><ellipse cx="570" cy="530" rx="29" ry="16"/><ellipse cx="670" cy="650" rx="33" ry="17"/></g>
+<!-- flower beds -->
+<g>
+ <path d="M40 690 Q200 620 390 700 Q240 760 35 745Z" fill="#174f37"/>
+ <path d="M810 705 Q970 620 1170 690 L1180 760 H790Z" fill="#174f37"/>
+ <g fill="#ffcfdf" stroke="#fff0c5" stroke-width="3"><circle cx="85" cy="681" r="13"/><circle cx="140" cy="710" r="15"/><circle cx="205" cy="680" r="12"/><circle cx="275" cy="718" r="16"/><circle cx="350" cy="687" r="13"/><circle cx="860" cy="700" r="14"/><circle cx="925" cy="672" r="13"/><circle cx="1000" cy="715" r="16"/><circle cx="1080" cy="680" r="13"/><circle cx="1140" cy="714" r="15"/></g>
+ <g fill="#ffe58a"><circle cx="85" cy="681" r="5"/><circle cx="140" cy="710" r="5"/><circle cx="205" cy="680" r="5"/><circle cx="275" cy="718" r="5"/><circle cx="350" cy="687" r="5"/><circle cx="860" cy="700" r="5"/><circle cx="925" cy="672" r="5"/><circle cx="1000" cy="715" r="5"/><circle cx="1080" cy="680" r="5"/><circle cx="1140" cy="714" r="5"/></g>
+</g>
+<!-- grass tufts -->
+<g stroke="#b5e47a" stroke-width="5" stroke-linecap="round" fill="none"><path d="M20 620l-9 -35m9 35 12 -31m-12 31 0 -42M420 650l-8 -30m8 30 14 -35m-14 35 0 -39M770 640l-10 -35m10 35 13 -30m-13 30 0 -42M1170 600l-8 -32m8 32 13 -27"/></g>
+<!-- shrubs -->
+<g fill="#4d9a50"><circle cx="390" cy="520" r="37"/><circle cx="430" cy="510" r="42"/><circle cx="465" cy="530" r="32"/><circle cx="760" cy="530" r="38"/><circle cx="800" cy="515" r="42"/><circle cx="838" cy="538" r="32"/></g>
+</svg>
