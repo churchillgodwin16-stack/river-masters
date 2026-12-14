@@ -271,9 +271,9 @@ function emptySlotArt(slot){
  return '<svg class="slot-guide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="1" y="1" width="98" height="98" fill="#182a40" stroke="#71839c" stroke-width="1" stroke-dasharray="3 3"/></svg>';
 }
 function render(){
- board.innerHTML="";tray.innerHTML="";
- board.style.gridTemplateColumns="repeat("+state.stage.cols+",minmax(0,1fr))";
- board.style.aspectRatio=(1.2*state.stage.cols/state.stage.rows).toFixed(3);
+ board.innerHTML="";tray.innerHTML="";board.classList.toggle("restored",!!state.complete);
+ board.style.gridTemplateColumns="repeat("+state.stage.cols+",minmax(0,1fr))";board.style.gridTemplateRows="repeat("+state.stage.rows+",minmax(0,1fr))";
+ board.style.aspectRatio=(state.stage.cols/state.stage.rows).toFixed(3);
  state.board.forEach((id,slot)=>{
   const b=document.createElement("button");
   b.className="slot"+(id!==null?" filled":"")+(id!==null&&id!==slot?" wrong":"")+(state.selected!==null&&id===null?" selected":"");
