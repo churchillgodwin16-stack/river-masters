@@ -276,7 +276,7 @@ body.rebuilding .board.restored{gap:0!important;animation:rebuildReveal .75s eas
 
 /* Fixed play controls: only the picture, board and tray scroll beneath this rail. */
 body.playing main{padding-top:0}
-body.playing #gameView{padding-top:142px}
+body.playing #gameView{padding-top:calc(142px + env(safe-area-inset-top,0px))}
 body.playing .play-fixed{position:fixed;top:env(safe-area-inset-top,0px);left:50%;transform:translateX(-50%);width:min(870px,calc(100vw - 30px));z-index:100;background:linear-gradient(180deg,#0b1422 0%,#101d30 100%);padding:7px 0 9px;box-shadow:0 12px 24px #0005;border-bottom:1px solid #ffffff20}
 body.playing .play-top{position:static!important;padding:3px 0 7px;margin:0;border:0}
 body.playing .hud{position:static!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px;margin:0 0 7px;padding:0;background:transparent;backdrop-filter:none}
@@ -292,7 +292,7 @@ body.playing .board.full-board{gap:0!important;filter:drop-shadow(0 0 16px #e6bd
 body.playing .board.full-board .slot{border:0!important;background:transparent!important;outline:0!important}
 body.playing .board.full-board .slot .slot-guide{display:none!important}
 body.playing .message{font-size:12px;color:#e0e8f3}
-@media(max-width:600px){body.playing #gameView{padding-top:139px}body.playing .play-fixed{width:calc(100vw - 30px);padding-top:5px}body.playing .play-title{font-size:17px}body.playing .hud .stat{padding:6px 3px}body.playing .hud .stat span{font-size:7px;letter-spacing:0}body.playing .hud .stat strong{font-size:15px}}
+@media(max-width:600px){body.playing #gameView{padding-top:calc(142px + env(safe-area-inset-top,0px))}body.playing .play-fixed{width:calc(100vw - 30px);padding-top:5px}body.playing .play-title{font-size:17px}body.playing .hud .stat{padding:6px 3px}body.playing .hud .stat span{font-size:7px;letter-spacing:0}body.playing .hud .stat strong{font-size:15px}}
 </style></head><body><main>
 <header class="top"><div class="brand"><i>✦</i>PUZZLE WORLD</div><div class="top-note">PUZZLE COLLECTION</div></header>
 <section id="homeView" class="view active">
