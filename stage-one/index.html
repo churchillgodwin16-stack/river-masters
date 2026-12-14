@@ -622,18 +622,18 @@ body.sliding-immersive #slidingView{background:transparent}
 
 /* Clear visual guidance: keep the complete picture beside the board during play. */
 #slidingView .slide-controls{display:flex;align-items:center;gap:12px}
-#slidingView .slide-reference{display:block;width:64px;height:64px;flex:0 0 64px;object-fit:cover;object-position:center;border:2px solid #e8bd73;border-radius:9px;box-shadow:0 0 0 2px #e8bd7330,0 5px 16px #0008}
-#slidingView .slide-board{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(3,minmax(0,1fr))!important;aspect-ratio:1!important;gap:5px!important}
-#slidingView .slide-tile{border:2px solid #d7e6f455;border-radius:7px;box-shadow:0 4px 12px #0007,inset 0 0 0 1px #ffffff20}
+#slidingView .slide-reference{display:block;width:92px;height:92px;flex:0 0 92px;object-fit:cover;object-position:center;border:3px solid #f0c36d;border-radius:11px;box-shadow:0 0 0 3px #e8bd7340,0 7px 20px #0009}
+#slidingView .slide-board{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(3,minmax(0,1fr))!important;aspect-ratio:1!important;gap:7px!important}
+#slidingView .slide-tile{border:3px solid #dcecff88;border-radius:8px;box-shadow:0 5px 14px #0008,inset 0 0 0 1px #ffffff35}
 #slidingView .slide-empty{border:2px dashed #a8bad0!important;background:#091321!important}
-@media(max-width:600px){#slidingView .slide-reference{width:52px;height:52px;flex-basis:52px}#slidingView .slide-controls{gap:8px}#slidingView .slide-controls strong{flex:1}}
+@media(max-width:600px){#slidingView .slide-reference{width:70px;height:70px;flex-basis:70px}#slidingView .slide-controls{gap:8px}#slidingView .slide-controls strong{flex:1}#slidingView .slide-board{gap:5px!important}}
 </style></head><body><main>
 <header class="top"><div class="brand"><i>✦</i>PUZZLE WORLD</div><div class="top-note">PUZZLE COLLECTION</div></header>
 <section id="homeView" class="view active">
 <div class="home-brandline"><strong>PUZZLE WORLD</strong><span>PLAY WITH YOUR MIND</span></div>
 <div class="section-head home-feature-head"><div><div class="eyebrow">PUZZLE COLLECTION</div></div><span class="home-swipe">SWIPE TO EXPLORE ↔</span></div>
 <div class="game-gallery-shell"><div class="game-gallery" id="gameGallery" aria-label="Choose a puzzle game">
-<button class="game-card game-card-live" data-game="sliding"><span class="game-card-art photo-art"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lion_front_view_portrait.jpg?width=900" alt=""></span><strong>Sliding Worlds</strong><small>Choose a picture. Slide eight tiles around the empty space to restore it.</small><span class="card-play">PLAY&nbsp; →</span></button>
+<button class="game-card game-card-live" data-game="sliding"><span class="game-card-art photo-art"><img src="https://images.unsplash.com/photo-1711976219702-83c9fe83b07f?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=1800" alt=""></span><strong>Sliding Worlds</strong><small>Choose a picture. Slide eight tiles around the empty space to restore it.</small><span class="card-play">PLAY&nbsp; →</span></button>
 <button class="game-card" data-game="rotation"><span class="game-card-art photo-art rotation-art"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rubiks_cube.jpg?width=900" alt=""></span><strong>Rotation Lab</strong><small>Turn each image fragment upright.</small><span class="card-play">PLAY&nbsp; →</span></button>
 <button class="game-card" data-game="shape"><span class="game-card-art logic-art" aria-hidden="true"><span class="logic-shapes"><i>●</i><i>◆</i><i>▲</i><i>◆</i><i>▲</i><i>●</i><i>▲</i><i>●</i><i>?</i></span></span><strong>Shape Logic</strong><small>Find the missing shape and solve the pattern.</small><span class="card-play">PLAY&nbsp; →</span></button>
 </div></div>
@@ -654,4 +654,4 @@ body.sliding-immersive #slidingView{background:transparent}
 </section>
 </main>
 <div class="overlay hidden" id="complete"><div class="modal"><div class="eyebrow" id="modalEyebrow">SLIDING WORLDS · COMPLETE</div><img id="resultImage" class="result-picture hidden" alt="Your completed sliding puzzle"><h2 id="modalTitle">Picture restored!</h2><p id="resultText">You restored the picture.</p><button class="primary" id="modalAction">Next picture</button></div></div>
-<script src="./play.js?v=sliding-3x3-picture-clues-20261214"></script></body></html>
+<script src="./play.js?v=sliding-3x3-picture-clues-20261214b"></script></body></html>
