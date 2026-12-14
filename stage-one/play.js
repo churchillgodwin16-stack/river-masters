@@ -286,11 +286,11 @@ function render(){
    if(!activeGame)return;
    if(id!==null){
     if(state.selected===id){state=returnPiece(state,slot);state.selected=null;movesLeft--;message.textContent="That fragment is back in the tray. Choose another position when ready.";afterMove();return;}
-    if(state.selected!==null){const selectedId=state.selected;const selectedSlot=state.board.indexOf(selectedId);if(selectedSlot>=0){state.board[selectedSlot]=id;state.board[slot]=selectedId;state.selected=null;state.moves++;movesLeft--;message.textContent="The two board fragments have swapped positions.";afterMove();return;}}
+    if(state.selected!==null){const selectedId=state.selected;const selectedSlot=state.board.indexOf(selectedId);if(selectedSlot>=0){state.board[selectedSlot]=id;state.board[slot]=selectedId;state.selected=null;state.moves++;state.complete=state.board.every((piece,index)=>piece===index);movesLeft--;message.textContent="The two board fragments have swapped positions.";afterMove();return;}}
     state.selected=id;message.textContent="Fragment highlighted. Tap another placed fragment to swap, an empty space to move it, or this same fragment again to return it.";render();
    }else if(state.selected!==null){
     const selectedId=state.selected;const selectedSlot=state.board.indexOf(selectedId);
-    if(selectedSlot>=0){state.board[slot]=selectedId;state.board[selectedSlot]=null;state.selected=null;state.moves++;movesLeft--;message.textContent="Fragment moved to the empty position.";afterMove();}
+    if(selectedSlot>=0){state.board[slot]=selectedId;state.board[selectedSlot]=null;state.selected=null;state.moves++;state.complete=state.board.every((piece,index)=>piece===index);movesLeft--;message.textContent="Fragment moved to the empty position.";afterMove();}
    }
   });
   board.append(b);
