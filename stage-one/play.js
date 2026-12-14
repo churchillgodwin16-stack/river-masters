@@ -335,14 +335,14 @@ const gameRail=$("gameGallery");
 function launchGame(game){
  if(game==="picture"){stageIndex=0;openGame();showView("gameView");return;}
  if(game==="sliding"){openSliding(0);startSliding();return;}
- if(game==="rotation"){window.location.href="./rotation-lab.html";return;}
- if(game==="shape"){window.location.href="./shape-logic.html";return;}
+ if(game==="rotation"){window.location.assign("./rotation-lab.html");return;}
+ if(game==="shape"){window.location.assign("./shape-logic.html");return;}
 }
 if(gameRail){
  gameRail.addEventListener("pointerdown",stopGameGalleryAuto);
  gameRail.addEventListener("touchstart",stopGameGalleryAuto,{passive:true});
  gameRail.addEventListener("pointerup",()=>{if($("homeView").classList.contains("active"))setTimeout(startGameGalleryAuto,4500);});
- gameRail.querySelectorAll("[data-game]").forEach(card=>card.addEventListener("click",()=>launchGame(card.dataset.game)));
+ gameRail.addEventListener("click",event=>{const card=event.target.closest("[data-game]");if(!card)return;event.preventDefault();const game=card.getAttribute("data-game");if(game)launchGame(game);});
  $("featuredGame").addEventListener("click",()=>launchGame($("featuredGame").dataset.game));
 }
 
