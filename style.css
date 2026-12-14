@@ -43,3 +43,10 @@ button{touch-action:none}
  .race-strip{top:145px}
  .view-switch{bottom:145px}
 }
+
+@media (orientation:landscape) and (max-height:600px){
+ .hud{right:132px}
+ .race-strip{max-width:calc(100vw - 150px)}
+ .minimap-wrap{width:100px}
+}
+.drive.is-held,.boost.is-held{filter:brightness(.78);transform:scale(.97);outline:2px solid rgba(255,255,255,.9);outline-offset:1px}
