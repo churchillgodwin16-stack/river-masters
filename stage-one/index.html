@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#fbfaf7"><title>Puzzle World — Play with your mind</title>
+<meta name="theme-color" content="#0b101a"><title>Puzzle World — Sliding Worlds</title>
 <style>
 :root{color-scheme:light;--ink:#202536;--muted:#758095;--gold:#d89a36;--red:#c65b42;--line:#e9e6df;--paper:#fbfaf7}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 78% 0%,#fff0d9 0,transparent 34%),radial-gradient(ellipse at 8% 26%,#e9f2ff 0,transparent 38%),linear-gradient(145deg,#fff 0%,#fbfaf7 55%,#f5f2ed 100%);overflow-x:hidden}
@@ -409,30 +409,52 @@ body.reviewing .game-controls .secondary{background:linear-gradient(145deg,#f7f9
  body.reviewing .photo-frame.game-photo{aspect-ratio:1.18!important;max-height:45svh!important;min-height:245px!important}
 }
 
+
+/* Sliding Worlds: the 17 former picture themes are now playable picture choices. */
+#slidingView .play-top{margin-top:17px}
+#slideStages{display:flex;gap:9px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:8px 2px 13px;touch-action:pan-x;overscroll-behavior-x:contain}
+#slideStages::-webkit-scrollbar{display:none}
+.slide-picture-card{position:relative;flex:0 0 104px;min-width:104px;height:112px;padding:5px;border:1px solid #ffffff28;border-radius:13px;background:linear-gradient(155deg,#26364d,#111c2c);color:#f4f5f7;text-align:left;overflow:hidden;scroll-snap-align:start;box-shadow:0 7px 17px #0007,inset 0 1px #ffffff16;transition:transform .18s,border-color .18s,box-shadow .18s}
+.slide-picture-card:active{transform:scale(.96)}
+.slide-picture-card img{display:block;width:100%;height:69px;object-fit:cover;border-radius:8px;background:#0b1422}
+.slide-picture-card .slide-card-line{display:flex;align-items:center;justify-content:space-between;gap:3px;margin-top:5px}
+.slide-picture-card .slide-card-no{font-size:8px;font-weight:950;letter-spacing:.8px;color:#f0c777}
+.slide-picture-card .slide-card-status{font-size:7px;font-weight:900;letter-spacing:.7px;color:#9fb0c6}
+.slide-picture-card strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px;line-height:1.15;margin-top:2px}
+.slide-picture-card.active{border:2px solid #f1c46e;background:linear-gradient(155deg,#344b69,#192a40);box-shadow:0 0 0 2px #f1c46e35,0 9px 22px #0009,0 0 18px #e7b85c33;transform:translateY(-2px)}
+.slide-picture-card.active .slide-card-status{color:#f4cc7b}
+#slidingView .gallery-shell{margin:0 -2px}
+#slidingView .stats{margin:8px 0 12px}
+#slidingView .slide-board{width:min(100%,480px);margin:12px auto 16px}
+#slidingView .sliding-intro img{aspect-ratio:1.35}
+@media(max-width:600px){
+ #slidingView .play-top{margin-top:11px}
+ #slideStages{gap:8px;padding:7px 1px 12px}
+ .slide-picture-card{flex-basis:104px;min-width:104px;height:111px}
+ .slide-picture-card img{height:68px}
+ #slidingView .sliding-intro{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:8px 0 12px}
+ #slidingView .sliding-intro strong{font-size:15px}
+ #slidingView .sliding-intro p{font-size:10px;line-height:1.4}
+ #slidingView .slide-board{width:min(100%,430px);margin-top:10px}
+}
+
 </style></head><body><main>
 <header class="top"><div class="brand"><i>✦</i>PUZZLE WORLD</div><div class="top-note">PUZZLE COLLECTION</div></header>
 <section id="homeView" class="view active">
 <div class="home-brandline"><strong>PUZZLE WORLD</strong><span>PLAY WITH YOUR MIND</span></div>
 <div class="section-head home-feature-head"><div><div class="eyebrow">PUZZLE COLLECTION</div></div><span class="home-swipe">SWIPE TO EXPLORE ↔</span></div>
 <div class="game-gallery-shell"><div class="game-gallery" id="gameGallery" aria-label="Choose a puzzle game">
-<button class="game-card" data-game="picture"><span class="game-card-art photo-art"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Taj_Mahal_in_March_2004.jpg?width=900" alt=""></span><strong>Picture Reconstruction</strong><small>Study the photograph. Rebuild it from memory.</small><span class="card-play">PLAY&nbsp; →</span></button>
-<button class="game-card" data-game="sliding"><span class="game-card-art photo-art"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/New_York_City_at_night_HDR.jpg?width=900" alt=""></span><strong>Sliding Worlds</strong><small>Slide the picture tiles into the right order.</small><span class="card-play">PLAY&nbsp; →</span></button>
+<button class="game-card game-card-live" data-game="sliding"><span class="game-card-art photo-art"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lion_front_view_portrait.jpg?width=900" alt=""></span><strong>Sliding Worlds</strong><small>Choose a picture. Slide eight tiles around the empty space to restore it.</small><span class="card-play">PLAY&nbsp; →</span></button>
 <button class="game-card" data-game="rotation"><span class="game-card-art photo-art rotation-art"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rubiks_cube.jpg?width=900" alt=""></span><strong>Rotation Lab</strong><small>Turn each image fragment upright.</small><span class="card-play">PLAY&nbsp; →</span></button>
 <button class="game-card" data-game="shape"><span class="game-card-art logic-art" aria-hidden="true"><span class="logic-shapes"><i>●</i><i>◆</i><i>▲</i><i>◆</i><i>▲</i><i>●</i><i>▲</i><i>●</i><i>?</i></span></span><strong>Shape Logic</strong><small>Find the missing shape and solve the pattern.</small><span class="card-play">PLAY&nbsp; →</span></button>
 </div></div>
 <section class="feature-section" aria-label="Featured game">
 <div class="eyebrow">FEATURED GAME</div>
-<button class="feature-showcase" id="featuredGame" data-game="picture">
-<div class="feature-visual"><img id="featuredImage" src="https://commons.wikimedia.org/wiki/Special:FilePath/Lion_front_view_portrait.jpg?width=1400" alt="Featured wildlife picture puzzle"><div class="feature-preview-grid" id="featurePreviewGrid" aria-hidden="true"></div></div>
-<div class="feature-copy"><div class="eyebrow" id="featuredKicker">MEMORY · 5 STAGES</div><h1 id="featuredTitle">Picture Reconstruction</h1><p id="featuredDescription">Study a photograph, watch it break into fragments, then rebuild the image from memory.</p><span class="feature-cta">PLAY FEATURED GAME <b>→</b></span></div>
+<button class="feature-showcase" id="featuredGame" data-game="sliding">
+<div class="feature-visual"><img id="featuredImage" src="https://commons.wikimedia.org/wiki/Special:FilePath/Lion_front_view_portrait.jpg?width=1400" alt="Featured Sliding Worlds picture"><div class="feature-preview-grid" id="featurePreviewGrid" aria-hidden="true"></div></div>
+<div class="feature-copy"><div class="eyebrow" id="featuredKicker">SLIDING · 17 PICTURE WORLDS</div><h1 id="featuredTitle">Sliding Worlds</h1><p id="featuredDescription">Choose one of 17 picture worlds. Slide eight picture tiles around the empty space to restore the image.</p><span class="feature-cta">PLAY FEATURED GAME <b>→</b></span></div>
 </button>
 </section>
-</section>
-<section id="galleryView" class="view">
-<div class="hero"><div><div class="eyebrow">LOOK CLOSER. THINK DEEPER.</div><h1>Every picture has a way back.</h1><p> </p></div><div class="hero-art" aria-hidden="true"><div class="orbit"></div><div class="hero-word">EW</div></div></div>
-<button class="back" id="backHome">← &nbsp; ALL GAMES</button><div class="section-head"><div><div class="eyebrow">REBUILD WHAT WAS BROKEN</div><h2>Explore the stages</h2></div><p>Swipe to explore each stage</p></div>
-<div class="gallery-shell"><div class="gallery" id="gallery" aria-label="Swipe through game stages"></div></div>
-<div class="gallery-hint">Swipe to choose a stage</div>
 </section>
 <section id="slidingView" class="view">
 <div class="play-top"><div><div class="eyebrow">PUZZLE WORLD · SLIDING</div><div class="play-title" id="slideTitle">SLIDING WORLDS</div></div><button class="back" id="slideExit">ALL PUZZLES ×</button></div>
@@ -441,24 +463,6 @@ body.reviewing .game-controls .secondary{background:linear-gradient(145deg,#f7f9
 <div class="slide-board" id="slideBoard" aria-label="Sliding picture puzzle"></div>
 <div class="gallery-hint" id="slideMessage">Tap a tile next to the empty space.</div>
 </section>
-<section id="introView" class="view">
-<button class="back" id="backGallery">← &nbsp; ALL GAME EXPERIENCES</button>
-<div class="intro-layout"><figure class="intro-photo"><div class="photo-frame"><img id="introImage" alt="Lion wildlife photograph"></div><figcaption class="photo-label" id="introPhotoLabel">STAGE 01 · THE KING</figcaption></figure>
-<div class="intro-copy"><div class="eyebrow" id="introEyebrow">PICTURE · STAGE 01</div><h1 id="introTitle">The King</h1><p id="introDescription">Study this remarkable wildlife photograph. When the image breaks apart, trust your memory and rebuild the complete picture piece by piece.</p>
-<div class="rules"><div class="rule"><b>✦</b> Study the full photograph before it breaks.</div><div class="rule"><b>✦</b> Choose a picture, study it, then tap fragments to fill the next space.</div><div class="rule"><b>✦</b> Finish before either your time or moves run out.</div><div class="rule"><b>✦</b> Complete a stage to unlock the next one.</div></div>
-<button class="primary" id="startGame">Start this stage&nbsp; →</button></div></div>
-</section>
-<section id="gameView" class="view">
-<div class="play-fixed"><div class="play-top"><div><div class="eyebrow">PUZZLE WORLD</div><div class="play-title" id="gameStageTitle">THE KING</div></div><div style="display:flex;align-items:center;gap:12px"><div class="play-stage" id="gameStageNo">BEGINNER</div><button class="back" id="exitGame">Exit&nbsp; ×</button></div></div>
-<div class="hud"><div class="stat"><span>TIME LEFT</span><strong id="time">02:30</strong></div><div class="stat"><span>MOVES LEFT</span><strong id="movesLeft">26</strong></div><div class="stat"><span>MISPLACED</span><strong id="errors">0</strong></div><div class="stat"><span>DIFFICULTY</span><strong id="stage">—</strong></div></div>
-<div class="game-controls"><button class="primary" id="start">Begin the shatter</button><button class="secondary" id="restart">Restart</button></div></div>
-<div class="rebuild-picker"><div class="rebuild-picker-head"><strong>1 · CHOOSE YOUR PICTURE</strong><span>Swipe pictures ↔</span></div><div class="rebuild-collection" id="rebuildCollection" aria-label="Choose a picture to rebuild"></div></div><div class="study-row"><div class="study-copy"><h2>Study. Remember. Rebuild.</h2><p>Look closely at the photograph. You can revisit it above the puzzle whenever you need to.</p></div><figure class="intro-photo game-photo-wrap"><div class="photo-frame game-photo"><img id="gameImage" alt="Selected picture to rebuild"></div><figcaption class="photo-caption" id="photoCaption">THE KING · STUDY THE IMAGE</figcaption></figure></div>
-
-<section class="arena"><div class="arena-head"><strong>REBUILD WHAT WAS BROKEN</strong><span class="phase" id="phase">READY</span></div>
-<div class="board hidden" id="board" aria-label="Reconstruction board"></div>
-<div class="tray-title hidden" id="trayTitle"><span>SCATTERED PIECES</span><small>Tap a fragment to fill the next open position</small></div><div class="tray hidden" id="tray"></div>
-<div class="message" id="message" aria-live="polite">Your challenge begins when you are ready. Study the photograph, then begin.</div></section>
-</section>
 </main>
-<div class="overlay hidden" id="complete"><div class="modal result-screen"><div class="eyebrow" id="modalEyebrow">STAGE COMPLETE</div><img id="resultImage" alt="Your completed picture"><h2 id="modalTitle">PICTURE RESTORED</h2><p id="resultText">You restored the picture.</p><button class="primary" id="modalAction">Enter next stage</button><button class="secondary" id="chooseStage" type="button">Choose a stage</button></div></div>
-<script type="module" src="./play.js"></script></body></html>
+<div class="overlay hidden" id="complete"><div class="modal result-screen"><div class="eyebrow" id="modalEyebrow">STAGE COMPLETE</div><img id="resultImage" alt="Your completed picture"><h2 id="modalTitle">PICTURE RESTORED</h2><p id="resultText">You restored the picture.</p><button class="primary" id="modalAction">Enter next stage</button></div></div>
+<script src="./play.js"></script></body></html>
