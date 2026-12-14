@@ -1,28 +1,157 @@
 import {createState,STAGES,selectPiece,placePiece,returnPiece,startStage} from "./engine.js";
-let stageIndex=0,state=createState(STAGES[0]),clock=null,seconds=STAGES[0].timeLimitSeconds,errors=0,previewTimer=null,studyClock=null;
-const $=id=>document.getElementById(id),board=$("board"),tray=$("tray"),message=$("message");
-const lionSvg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500"><defs><radialGradient id="bg"><stop stop-color="#40566b"/><stop offset="1" stop-color="#111d30"/></radialGradient><radialGradient id="mane"><stop stop-color="#f4c66f"/><stop offset=".65" stop-color="#a95c27"/><stop offset="1" stop-color="#63331f"/></radialGradient><linearGradient id="face" x2="0" y2="1"><stop stop-color="#f6d58b"/><stop offset="1" stop-color="#b8793d"/></linearGradient></defs><rect width="600" height="500" fill="url(#bg)"/><circle cx="300" cy="245" r="214" fill="#e2b66d" opacity=".12"/><path d="M300 24 C390 26 483 90 516 185 L555 245 511 287 536 354 475 371 448 447 372 424 300 476 228 424 152 447 125 371 64 354 89 287 45 245 84 185 C117 90 210 26 300 24Z" fill="url(#mane)" stroke="#f1c878" stroke-width="8"/><path d="M174 125 Q113 65 112 170 L147 226 198 205Z M426 125 Q487 65 488 170 L453 226 402 205Z" fill="#9b542a" stroke="#efbd69" stroke-width="12"/><path d="M174 143 Q145 120 143 170 L174 196Z M426 143 Q455 120 457 170 L426 196Z" fill="#3d2020"/><path d="M171 191 Q190 116 300 113 Q410 116 429 191 L411 321 Q390 408 300 421 Q210 408 189 321Z" fill="url(#face)" stroke="#f4d18b" stroke-width="6"/><path d="M193 223 Q235 184 274 220 Q239 253 198 245Z M326 220 Q365 184 407 223 L402 245 Q361 253 326 220Z" fill="#38271c"/><ellipse cx="240" cy="235" rx="10" ry="15" fill="#d9b45b"/><ellipse cx="360" cy="235" rx="10" ry="15" fill="#d9b45b"/><ellipse cx="240" cy="235" rx="4" ry="11" fill="#11151a"/><ellipse cx="360" cy="235" rx="4" ry="11" fill="#11151a"/><path d="M270 300 Q300 276 330 300 Q319 327 300 330 Q281 327 270 300Z" fill="#30201d"/><path d="M300 330 Q298 362 269 365 M300 330 Q302 362 331 365" fill="none" stroke="#6c3c29" stroke-width="8" stroke-linecap="round"/><path d="M201 300 Q237 285 269 306 M399 300 Q363 285 331 306" stroke="#fff0c5" stroke-width="5" fill="none" opacity=".8"/><path d="M216 338 L150 328 M216 354 L143 362 M384 338 L450 328 M384 354 L457 362" stroke="#f7e2b7" stroke-width="4" stroke-linecap="round"/><text x="300" y="480" text-anchor="middle" fill="#f6d79d" font-family="Georgia,serif" font-size="13" letter-spacing="7">THE KING</text></svg>`;
-const elephantSvg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500"><defs><linearGradient id="ebg" x2="0" y2="1"><stop stop-color="#526d78"/><stop offset="1" stop-color="#172a38"/></linearGradient><linearGradient id="skin" x2="1" y2="1"><stop stop-color="#b8b7a8"/><stop offset="1" stop-color="#626f72"/></linearGradient></defs><rect width="600" height="500" fill="url(#ebg)"/><circle cx="300" cy="240" r="210" fill="#d8d4bb" opacity=".1"/><path d="M165 160 Q72 65 75 225 Q83 343 190 337 L218 260Z M435 160 Q528 65 525 225 Q517 343 410 337 L382 260Z" fill="#77878a" stroke="#d0c8ad" stroke-width="12"/><path d="M175 150 Q300 55 425 150 Q475 215 425 365 Q380 445 300 442 Q220 445 175 365 Q125 215 175 150Z" fill="url(#skin)" stroke="#d6d0bc" stroke-width="7"/><path d="M260 275 Q300 310 340 275 Q355 350 330 392 Q300 435 270 392 Q245 350 260 275Z" fill="#7c8986"/><path d="M250 365 Q220 405 235 438 Q250 458 270 425 M350 365 Q380 405 365 438 Q350 458 330 425" fill="#f1e4c8" stroke="#b7a98c" stroke-width="7"/><ellipse cx="225" cy="235" rx="14" ry="18" fill="#e5c77b"/><ellipse cx="375" cy="235" rx="14" ry="18" fill="#e5c77b"/><ellipse cx="225" cy="235" rx="5" ry="12" fill="#111"/><ellipse cx="375" cy="235" rx="5" ry="12" fill="#111"/><path d="M280 295 Q300 280 320 295 Q315 315 300 317 Q285 315 280 295Z" fill="#454f51"/><path d="M180 180 Q135 225 175 300 M420 180 Q465 225 425 300" fill="none" stroke="#d7d1bf" stroke-width="7" opacity=".5"/><text x="300" y="480" text-anchor="middle" fill="#e8dfc9" font-family="Georgia,serif" font-size="13" letter-spacing="7">GENTLE GIANT</text></svg>`;
-const wolfSvg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500"><defs><linearGradient id="wbg" x2="0" y2="1"><stop stop-color="#607487"/><stop offset="1" stop-color="#182638"/></linearGradient><linearGradient id="fur" x2="0" y2="1"><stop stop-color="#e1e5e7"/><stop offset="1" stop-color="#718394"/></linearGradient></defs><rect width="600" height="500" fill="url(#wbg)"/><circle cx="300" cy="240" r="215" fill="#dce6ef" opacity=".12"/><path d="M140 190 L105 35 250 125 Q300 100 350 125 L495 35 460 190 Q500 320 420 405 Q360 455 300 466 Q240 455 180 405 Q100 320 140 190Z" fill="url(#fur)" stroke="#e6edf2" stroke-width="8"/><path d="M153 165 L132 72 225 139 M447 165 L468 72 375 139" fill="#536779"/><path d="M170 210 Q225 155 275 215 Q240 260 180 250Z M325 215 Q375 155 430 210 L420 250 Q360 260 325 215Z" fill="#263443"/><ellipse cx="230" cy="220" rx="12" ry="17" fill="#d6b56e"/><ellipse cx="370" cy="220" rx="12" ry="17" fill="#d6b56e"/><ellipse cx="230" cy="220" rx="5" ry="12" fill="#111820"/><ellipse cx="370" cy="220" rx="5" ry="12" fill="#111820"/><path d="M225 275 Q300 235 375 275 Q365 375 300 420 Q235 375 225 275Z" fill="#dce3e7"/><path d="M268 300 Q300 278 332 300 Q322 328 300 332 Q278 328 268 300Z" fill="#1c2732"/><path d="M300 332 Q295 365 262 370 M300 332 Q305 365 338 370" stroke="#667887" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M195 330 L125 320 M195 350 L130 365 M405 330 L475 320 M405 350 L470 365" stroke="#f3f5f6" stroke-width="4" stroke-linecap="round"/><text x="300" y="480" text-anchor="middle" fill="#f2f5f8" font-family="Georgia,serif" font-size="13" letter-spacing="7">ARCTIC EYES</text></svg>`;
-const owlSvg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500"><defs><linearGradient id="obg" x2="0" y2="1"><stop stop-color="#35466d"/><stop offset="1" stop-color="#11182c"/></linearGradient><linearGradient id="feather" x2="1" y2="1"><stop stop-color="#b78d61"/><stop offset="1" stop-color="#49352e"/></linearGradient></defs><rect width="600" height="500" fill="url(#obg)"/><circle cx="300" cy="230" r="215" fill="#d8c4a0" opacity=".1"/><path d="M130 170 L115 40 245 125 Q300 85 355 125 L485 40 470 170 Q510 300 440 410 Q370 470 300 465 Q230 470 160 410 Q90 300 130 170Z" fill="url(#feather)" stroke="#d3b58a" stroke-width="8"/><circle cx="220" cy="230" r="83" fill="#d7c8a9"/><circle cx="380" cy="230" r="83" fill="#d7c8a9"/><circle cx="220" cy="230" r="52" fill="#d8a94e"/><circle cx="380" cy="230" r="52" fill="#d8a94e"/><circle cx="220" cy="230" r="22" fill="#11151c"/><circle cx="380" cy="230" r="22" fill="#11151c"/><path d="M300 260 L274 302 326 302Z" fill="#e6ad4e"/><path d="M180 340 Q300 400 420 340 M190 370 Q300 425 410 370" fill="none" stroke="#e5d0ae" stroke-width="12" opacity=".6"/><text x="300" y="480" text-anchor="middle" fill="#f0d8b4" font-family="Georgia,serif" font-size="13" letter-spacing="7">NIGHT WATCH</text></svg>`;
-const PHOTO_FILES={
- Lion:"Lion_front_view_portrait.jpg",
- Tiger:"Tiger_(15931475963).jpg",
- Elephant:"African_elephant_high_resolution.jpg",
- Owl:"An_owl_portrait_(52264733713).jpg",
- Wolf:"Grey_Wolf_Portrait.jpg"
-};
-function artSvg(){return "";}
-function photoUrl(){const file=PHOTO_FILES[state.stage.animal];return "https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(file)+"?width=1800";}
-let artwork=artSvg(),imageUrl="";
-function refreshArt(){artwork="";imageUrl=photoUrl();$("previewArt").innerHTML=`<image href="${imageUrl}" x="0" y="0" width="600" height="500" preserveAspectRatio="xMidYMid slice"/>`;$("previewArt").setAttribute("aria-label",state.stage.animal+" wildlife photograph");}
-function art(id){const cols=state.stage.cols,rows=state.stage.rows,w=600/cols,h=500/rows,c=id%cols,r=Math.floor(id/cols),x=c*w,y=r*h;return `<svg class="piece-art" viewBox="${x} ${y} ${w} ${h}" preserveAspectRatio="none"><image href="${imageUrl}" x="0" y="0" width="600" height="500" preserveAspectRatio="xMidYMid slice"/></svg>`;}
-function render(){board.innerHTML="";tray.innerHTML="";board.style.gridTemplateColumns=`repeat(${state.stage.cols},minmax(0,1fr))`;board.style.aspectRatio=(1.2*state.stage.cols/state.stage.rows).toFixed(3);
- state.board.forEach((id,slot)=>{const b=document.createElement("button");b.className="slot"+(id!==null?" filled":"")+(id!==null&&id!==slot?" wrong":"")+(state.selected!==null&&id===null?" selected":"");b.setAttribute("aria-label",id===null?"Empty picture position "+(slot+1):"Placed picture piece");if(id!==null)b.innerHTML=art(id);b.addEventListener("click",()=>{if(id!==null){state=returnPiece(state,slot);message.textContent="Piece returned to the tray. Try another position.";}else if(state.selected!==null&&seconds>0){const result=placePiece(state,slot);if(result.ok){if(!result.correct){errors++;seconds=Math.max(0,seconds-5);message.textContent="Not quite. Five seconds deducted. You can tap that piece on the board to return it and try again.";}else{message.textContent=result.complete?"Every fragment is home. The portrait is restored.":"Good placement. The image is coming together.";}} }render();});board.append(b);});
- state.tray.forEach(id=>{const b=document.createElement("button");b.className="piece"+(state.selected===id?" selected":"");b.setAttribute("aria-label","Select scattered picture piece");b.innerHTML=art(id);b.addEventListener("click",()=>{if(seconds<=0)return;selectPiece(state,id);message.textContent=state.selected===null?"Piece deselected.":"Piece selected. Now choose an empty square in the picture.";render();});tray.append(b);});
- $("stage").textContent=String(state.stage.id).padStart(2,"0");$("moves").textContent=state.moves;$("time").textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");$("errors").textContent=errors;
- if(state.complete){clearInterval(clock);$("resultText").textContent=state.stage.animal+" restored in "+state.moves+" moves with "+errors+" misplaced pieces. Time remaining: "+$("time").textContent+". The next portrait is waiting."; $("next").textContent=stageIndex<STAGES.length-1?"Next stage":"Replay Stage One";$("complete").classList.remove("hidden");}
+
+const $=id=>document.getElementById(id);
+const gallery=$("gallery"),board=$("board"),tray=$("tray"),message=$("message");
+const PHOTO_FILES={Lion:"Lion_front_view_portrait.jpg",Tiger:"Tiger_(15931475963).jpg",Elephant:"African_elephant_high_resolution.jpg",Owl:"An_owl_portrait_(52264733713).jpg",Wolf:"Grey_Wolf_Portrait.jpg"};
+const PROGRESS_KEY="echo-water-unlocked-stage-v1";
+let unlocked=1,stageIndex=0,state=null,seconds=0,movesLeft=0,errors=0,clock=null,previewTimer=null,studyClock=null,activeGame=false,autoGallery=null,artworkUrl="";
+const photoUrl=stage=>"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(PHOTO_FILES[stage.animal])+"?width=1800";
+function loadProgress(){try{unlocked=Math.max(1,Math.min(STAGES.length,Number(localStorage.getItem(PROGRESS_KEY))||1));}catch{unlocked=1;}}
+function saveProgress(){try{localStorage.setItem(PROGRESS_KEY,String(unlocked));}catch{}}
+function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));window.scrollTo({top:0,behavior:"smooth"});if(id==="galleryView")startGalleryAuto();else stopGalleryAuto();}
+function stopTimers(){clearInterval(clock);clearInterval(studyClock);clearTimeout(previewTimer);clock=studyClock=previewTimer=null;}
+function stagePhoto(stage){return photoUrl(stage);}
+function renderGallery(){
+ gallery.innerHTML="";
+ STAGES.forEach((stage,i)=>{
+  const open=stage.id<=unlocked;
+  const card=document.createElement("button");
+  card.className="stage-card"+(open?" active":"");
+  card.disabled=!open;
+  card.setAttribute("aria-label",open?"Open Stage "+stage.id+" "+stage.name:"Stage "+stage.id+" locked. Complete earlier stages first.");
+  card.innerHTML='<span class="card-top"><span class="card-no">STAGE '+String(stage.id).padStart(2,"0")+'</span><span class="lock">'+(open?"AVAILABLE":"🔒 LOCKED")+'</span></span><span class="card-title">'+stage.name+'</span><span class="card-sub">'+stage.animal+" · "+stage.rows*stage.cols+' fragments</span><span class="card-symbol" aria-hidden="true">'+["◈","✧","◉","✦","◇"][i]+'</span>';
+  card.addEventListener("click",()=>{if(open)openIntro(i);});
+  gallery.append(card);
+ });
 }
-function begin(){clearTimeout(previewTimer);clearInterval(clock);clearInterval(studyClock);state=createState(STAGES[stageIndex]);seconds=state.stage.timeLimitSeconds;errors=0;refreshArt();startStage(state);$("start").classList.add("hidden");$("phase").textContent="MEMORISE";let remaining=state.stage.previewSeconds;$("previewCaption").textContent="STUDY THE "+state.stage.animal.toUpperCase()+" · "+remaining+" SECONDS";message.textContent="Study the whole portrait. It will break apart when the countdown ends.";studyClock=setInterval(()=>{remaining--;if(remaining>0)$("previewCaption").textContent="STUDY THE "+state.stage.animal.toUpperCase()+" · "+remaining+" SECONDS";},1000);previewTimer=setTimeout(()=>{clearInterval(studyClock);$("phase").textContent="SHATTER";message.textContent="The portrait is breaking apart. Watch the fragments scatter.";const layer=document.createElement("div");layer.className="shatter-layer";layer.style.gridTemplateColumns=`repeat(${state.stage.cols},1fr)`;layer.style.gridTemplateRows=`repeat(${state.stage.rows},1fr)`;for(let id=0;id<state.stage.rows*state.stage.cols;id++){const shard=document.createElement("div");shard.className="shard";shard.innerHTML=art(id);shard.style.setProperty("--dx",(Math.random()*260-130)+"px");shard.style.setProperty("--dy",(Math.random()*260-130)+"px");shard.style.setProperty("--turn",(Math.random()*100-50)+"deg");shard.style.animationDelay=(Math.random()*130)+"ms";layer.append(shard);} $("previewWrap").append(layer);$("previewWrap").classList.add("shattering");setTimeout(()=>{$("previewWrap").classList.remove("shattering");layer.remove();$("previewCaption").textContent="REFERENCE IMAGE · "+state.stage.animal.toUpperCase()+" · KEEP IT IN VIEW";board.classList.remove("hidden");tray.classList.remove("hidden");$("trayTitle").classList.remove("hidden");$("phase").textContent="RECONSTRUCT";message.textContent="The fragments have scattered. Keep the reference photograph in view, choose a piece, then tap the position where you believe it belongs. Tap a placed piece to return it.";render();clock=setInterval(()=>{seconds=Math.max(0,seconds-1);$("time").textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");if(seconds===0){clearInterval(clock);$("phase").textContent="TIME UP";message.textContent="Time is up. Your arrangement remains on the board. Restart the stage and try a faster reconstruction.";board.querySelectorAll("button").forEach(b=>b.disabled=true);tray.querySelectorAll("button").forEach(b=>b.disabled=true);}},1000);},1150);},state.stage.previewSeconds*1000);}
-function reset(){clearTimeout(previewTimer);clearInterval(clock);clearInterval(studyClock);seconds=STAGES[stageIndex].timeLimitSeconds;errors=0;state=createState(STAGES[stageIndex]);$("complete").classList.add("hidden");$("previewWrap").classList.remove("hidden","shattering");$("previewWrap").querySelectorAll(".shatter-layer").forEach(n=>n.remove());refreshArt();$("previewCaption").textContent="STUDY THE IMAGE · "+state.stage.previewSeconds+" SECONDS";board.classList.add("hidden");tray.classList.add("hidden");$("trayTitle").classList.add("hidden");$("start").classList.remove("hidden");$("phase").textContent="MEMORISE";message.textContent="Study the "+state.stage.animal+". When you begin, it will shatter and the reference will disappear.";render();}
-$("start").addEventListener("click",begin);$("restart").addEventListener("click",reset);$("next").addEventListener("click",()=>{stageIndex=stageIndex<STAGES.length-1?stageIndex+1:0;reset();});refreshArt();render();
+function startGalleryAuto(){
+ stopGalleryAuto();if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ autoGallery=setInterval(()=>{if(!gallery.matches(":hover")&&document.getElementById("galleryView").classList.contains("active")){const end=gallery.scrollWidth-gallery.clientWidth;if(end<20)return;const next=gallery.scrollLeft+gallery.clientWidth*.72;if(next>=end-8)gallery.scrollTo({left:0,behavior:"smooth"});else gallery.scrollTo({left:next,behavior:"smooth"});}},4300);
+}
+gallery.addEventListener("pointerdown",stopGalleryAuto);gallery.addEventListener("touchstart",stopGalleryAuto,{passive:true});
+gallery.addEventListener("pointerup",()=>{if(document.getElementById("galleryView").classList.contains("active"))setTimeout(startGalleryAuto,5000);});
+function openIntro(index){
+ if(index+1>unlocked)return;
+ stopTimers();stageIndex=index;const stage=STAGES[index],url=stagePhoto(stage);
+ $("introImage").src=url;$("introImage").alt=stage.animal+" wildlife photograph";
+ $("introPhotoLabel").textContent="STAGE "+String(stage.id).padStart(2,"0")+" · "+stage.name;
+ $("introEyebrow").textContent="PICTURE RECONSTRUCTION · STAGE "+String(stage.id).padStart(2,"0");
+ $("introTitle").textContent=stage.name.replace(/\b\w/g,c=>c.toUpperCase());
+ $("introDescription").textContent="Study this remarkable wildlife photograph. When the image breaks apart, trust your memory and rebuild the complete picture, fragment by fragment. Each stage asks more of your observation and memory.";
+ $("startGame").textContent="Start Stage "+stage.id+"  →";
+ $("complete").classList.add("hidden");showView("introView");
+}
+function openGame(){
+ const stage=STAGES[stageIndex];state=createState(stage);seconds=stage.timeLimitSeconds;movesLeft=stage.moveLimit;errors=0;activeGame=false;stopTimers();
+ artworkUrl=stagePhoto(stage);$("gameImage").src=artworkUrl;$("gameImage").alt=stage.animal+" wildlife reference photograph";
+ $("gameStageTitle").textContent=stage.name;$("gameStageNo").textContent="STAGE "+String(stage.id).padStart(2,"0");
+ $("stage").textContent=String(stage.id).padStart(2,"0");$("time").textContent=fmt(seconds);$("movesLeft").textContent=movesLeft;$("errors").textContent="0";
+ $("photoCaption").textContent=stage.name+" · STUDY THE IMAGE";
+ $("start").classList.remove("hidden");$("start").textContent="Begin the shatter";
+ $("phase").textContent="READY";$("message").textContent="Study the photograph. Begin when you are ready; the image will break apart after the memory countdown.";
+ $("board").classList.add("hidden");$("tray").classList.add("hidden");$("trayTitle").classList.add("hidden");
+ $("board").innerHTML="";$("tray").innerHTML="";
+ $("gameImage").parentElement.querySelectorAll(".shatter-layer").forEach(n=>n.remove());
+ $("complete").classList.add("hidden");showView("gameView");renderHud();
+}
+function fmt(n){return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");}
+function renderHud(){$("time").textContent=fmt(seconds);$("movesLeft").textContent=movesLeft;$("errors").textContent=errors;}
+function art(id){
+ const cols=state.stage.cols,rows=state.stage.rows,w=600/cols,h=500/rows,c=id%cols,r=Math.floor(id/cols),x=c*w,y=r*h;
+ return '<svg class="piece-art" viewBox="'+x+" "+y+" "+w+" "+h+'" preserveAspectRatio="none"><image href="'+artworkUrl+'" x="0" y="0" width="600" height="500" preserveAspectRatio="xMidYMid slice"/></svg>';
+}
+function render(){
+ board.innerHTML="";tray.innerHTML="";
+ board.style.gridTemplateColumns="repeat("+state.stage.cols+",minmax(0,1fr))";
+ board.style.aspectRatio=(1.2*state.stage.cols/state.stage.rows).toFixed(3);
+ state.board.forEach((id,slot)=>{
+  const b=document.createElement("button");
+  b.className="slot"+(id!==null?" filled":"")+(id!==null&&id!==slot?" wrong":"")+(state.selected!==null&&id===null?" selected":"");
+  b.setAttribute("aria-label",id===null?"Empty picture position "+(slot+1):"Placed fragment. Tap to return it");
+  if(id!==null)b.innerHTML=art(id);
+  b.disabled=!activeGame;
+  b.addEventListener("click",()=>{
+   if(!activeGame)return;
+   if(id!==null){
+    state=returnPiece(state,slot);movesLeft--;message.textContent="Fragment returned. That used a move. Choose carefully.";
+    afterMove();
+   }else if(state.selected!==null){
+    const result=placePiece(state,slot);
+    if(result.ok){
+     if(!result.correct){errors++;seconds=Math.max(0,seconds-5);message.textContent="Not quite. Five seconds deducted. You can return that fragment, but returning it also costs a move.";}
+     else message.textContent=result.complete?"Every fragment is home. The photograph is restored.":"Correct. One more part of the photograph is back in place.";
+     afterMove();
+    }
+   }
+  });
+  board.append(b);
+ });
+ state.tray.forEach(id=>{
+  const b=document.createElement("button");b.className="piece"+(state.selected===id?" selected":"");
+  b.setAttribute("aria-label","Select picture fragment");b.innerHTML=art(id);b.disabled=!activeGame;
+  b.addEventListener("click",()=>{if(!activeGame)return;selectPiece(state,id);message.textContent=state.selected===null?"Fragment deselected.":"Fragment selected. Now choose where it belongs.";render();});
+  tray.append(b);
+ });
+ renderHud();
+}
+function afterMove(){
+ render();
+ if(state.complete){finish(true,"complete");return;}
+ if(movesLeft<=0){finish(false,"moves");return;}
+ if(seconds<=0){finish(false,"time");}
+}
+function finish(won,reason){
+ if(!activeGame&& !won)return;
+ activeGame=false;stopTimers();
+ board.querySelectorAll("button").forEach(b=>b.disabled=true);tray.querySelectorAll("button").forEach(b=>b.disabled=true);
+ $("complete").classList.remove("hidden");
+ if(won){
+  const completed=stageIndex+1;
+  if(completed<STAGES.length&&unlocked<completed+1){unlocked=completed+1;saveProgress();}
+  renderGallery();$("modalEyebrow").textContent="STAGE "+String(completed).padStart(2,"0")+" COMPLETE";
+  $("modalTitle").textContent="The image lives again.";
+  $("resultText").textContent=STAGES[stageIndex].animal+" restored. You used "+state.moves+" moves, with "+errors+" misplaced placements. The next stage is now "+(completed<STAGES.length?"unlocked.":"ready for another challenge.");
+  $("modalAction").textContent=completed<STAGES.length?"Continue to Stage "+(completed+1):"Return to the game gallery";
+  $("modalAction").onclick=()=>{if(completed<STAGES.length)openIntro(stageIndex+1);else showView("galleryView");};
+ }else{
+  const reasonText=reason==="moves"?"You ran out of moves, even though time remained.": "Time ran out before the picture was rebuilt.";
+  $("modalEyebrow").textContent="CHALLENGE ENDED";
+  $("modalTitle").textContent=reason==="moves"?"No moves remaining.":"Time is up.";
+  $("resultText").textContent=reasonText+" Your "+state.moves+" moves and "+fmt(seconds)+" remaining time are recorded for this attempt. Study the photograph and try again.";
+  $("modalAction").textContent="Retry this stage";
+  $("modalAction").onclick=()=>openGame();
+ }
+}
+function begin(){
+ if(activeGame)return;
+ stopTimers();activeGame=false;startStage(state);
+ $("start").classList.add("hidden");$("phase").textContent="MEMORISE";
+ let remaining=state.stage.previewSeconds;
+ $("photoCaption").textContent="STUDY THE "+state.stage.animal.toUpperCase()+" · "+remaining+" SECONDS";
+ $("message").textContent="Take a close look. The photograph will shatter when the study countdown ends.";
+ studyClock=setInterval(()=>{remaining--;if(remaining>0)$("photoCaption").textContent="STUDY THE "+state.stage.animal.toUpperCase()+" · "+remaining+" SECONDS";},1000);
+ previewTimer=setTimeout(()=>{
+  clearInterval(studyClock);studyClock=null;$("phase").textContent="SHATTER";
+  $("message").textContent="The fragments are scattering. Remember what you saw.";
+  const frame=$("gameImage").parentElement,layer=document.createElement("div");
+  layer.className="shatter-layer";layer.style.gridTemplateColumns="repeat("+state.stage.cols+",1fr)";layer.style.gridTemplateRows="repeat("+state.stage.rows+",1fr)";
+  for(let id=0;id<state.stage.rows*state.stage.cols;id++){
+   const shard=document.createElement("div");shard.className="shard";shard.innerHTML=art(id);
+   shard.style.setProperty("--dx",(Math.random()*210-105)+"px");shard.style.setProperty("--dy",(Math.random()*210-105)+"px");shard.style.setProperty("--turn",(Math.random()*90-45)+"deg");shard.style.animationDelay=(Math.random()*120)+"ms";layer.append(shard);
+  }
+  frame.append(layer);
+  setTimeout(()=>{
+   layer.remove();$("photoCaption").textContent=state.stage.name+" · REFERENCE PHOTOGRAPH";
+   $("board").classList.remove("hidden");$("tray").classList.remove("hidden");$("trayTitle").classList.remove("hidden");
+   $("phase").textContent="RECONSTRUCT";$("message").textContent="The photograph remains above. Look back whenever you need to, then select a fragment and place it where you believe it belongs.";
+   activeGame=true;render();clock=setInterval(()=>{if(!activeGame)return;seconds=Math.max(0,seconds-1);renderHud();if(seconds<=0)finish(false,"time");},1000);
+  },1050);
+ },state.stage.previewSeconds*1000);
+}
+function restartGame(){openGame();}
+$("backGallery").addEventListener("click",()=>{showView("galleryView");renderGallery();});
+$("startGame").addEventListener("click",openGame);
+$("start").addEventListener("click",begin);
+$("restart").addEventListener("click",restartGame);
+$("modalAction").addEventListener("click",()=>{});
+loadProgress();renderGallery();showView("galleryView");startGalleryAuto();
