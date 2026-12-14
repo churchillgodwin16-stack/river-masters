@@ -1,171 +1,180 @@
-// Echo Water Stage One — deterministic water-network simulation.
-// Rendering is intentionally kept separate from these rules.
-export const DIRECTIONS = ["N", "E", "S", "W"];
+// Echo Water — Stage One water-system rules.
+// This module is deliberately independent of the screen and animation layer.
+export const DIRS = ["N", "E", "S", "W"];
 export const DELTA = { N: [-1, 0], E: [0, 1], S: [1, 0], W: [0, -1] };
 export const OPPOSITE = { N: "S", E: "W", S: "N", W: "E" };
+const SHAPES = {
+  straight: ["E", "W"],
+  elbow: ["N", "E"],
+  tee: ["N", "E", "W"],
+  cross: ["N", "E", "S", "W"]
+};
 
 export const STAGE_ONE = {
   id: "orchard-waterworks",
   rows: 7,
   cols: 7,
   source: { r: 3, c: 0, outlet: "E" },
-  cistern: { r: 3, c: 3, capacity: 4, pressureAt: 3 },
-  sluice: { r: 3, c: 4 },
-  beds: [{ id: "north-bed", r: 1, c: 6 }, { id: "south-bed", r: 5, c: 6 }],
-  // The board is a real network, not a generated guaranteed route.
-  // Players rotate the pipe pieces and operate the selector and repair the leak.
-  cells: [
-    { r: 3, c: 1, id: "intake-elbow", type: "elbow", rotation: 1, fixed: false },
-    { r: 3, c: 2, id: "main-straight", type: "straight", rotation: 1, fixed: false },
-    { r: 2, c: 3, id: "north-riser", type: "straight", rotation: 0, fixed: false },
-    { r: 1, c: 3, id: "north-elbow", type: "elbow", rotation: 2, fixed: false },
-    { r: 1, c: 4, id: "north-run", type: "straight", rotation: 1, fixed: false },
-    { r: 1, c: 5, id: "north-drop", type: "elbow", rotation: 1, fixed: false },
-    { r: 4, c: 3, id: "south-riser", type: "straight", rotation: 0, fixed: false },
-    { r: 5, c: 3, id: "south-elbow", type: "elbow", rotation: 3, fixed: false },
-    { r: 5, c: 4, id: "south-run", type: "straight", rotation: 1, fixed: false },
-    { r: 5, c: 5, id: "south-drop", type: "elbow", rotation: 2, fixed: false },
-    { r: 2, c: 2, id: "damaged-branch", type: "leak", rotation: 0, fixed: true },
-    { r: 2, c: 1, id: "stone-block", type: "rock", rotation: 0, fixed: true }
+  cistern: { r: 3, c: 3, capacity: 4, pressureRequired: 3 },
+  beds: [
+    { id: "north-bed", r: 1, c: 6 },
+    { id: "south-bed", r: 5, c: 6 }
   ],
-  selector: { mode: "north" },
-  leak: { repaired: false },
-  gate: { open: false },
-  garden: { "north-bed": 0, "south-bed": 0 }
+  cells: [
+    { id: "intake", r: 3, c: 1, shape: "straight", rotation: 0 },
+    { id: "junction", r: 3, c: 2, shape: "tee", rotation: 2 },
+    { id: "north-riser", r: 2, c: 3, shape: "straight", rotation: 0 },
+    { id: "north-elbow", r: 1, c: 3, shape: "elbow", rotation: 2 },
+    { id: "north-run", r: 1, c: 4, shape: "straight", rotation: 0 },
+    { id: "north-drop", r: 1, c: 5, shape: "elbow", rotation: 1 },
+    { id: "south-riser", r: 4, c: 3, shape: "straight", rotation: 0 },
+    { id: "south-elbow", r: 5, c: 3, shape: "elbow", rotation: 0 },
+    { id: "south-run", r: 5, c: 4, shape: "straight", rotation: 0 },
+    { id: "south-drop", r: 5, c: 5, shape: "elbow", rotation: 3 },
+    { id: "leak", r: 2, c: 2, shape: "drain", fixed: true },
+    { id: "rock", r: 2, c: 1, shape: "block", fixed: true }
+  ]
 };
 
-const PORTS = { straight: ["N", "S"], elbow: ["N", "E"], tee: ["N", "E", "W"], cross: DIRECTIONS };
-export function rotatePorts(type, rotation = 0) {
-  const ports = PORTS[type] || [];
-  return ports.map((d) => DIRECTIONS[(DIRECTIONS.indexOf(d) + rotation) % 4]);
+export function ports(shape, rotation = 0) {
+  return (SHAPES[shape] || []).map((d) => DIRS[(DIRS.indexOf(d) + rotation) % 4]);
 }
-export function createStageState() {
+export function createState() {
   return {
     cells: STAGE_ONE.cells.map((cell) => ({ ...cell })),
+    leakSealed: false,
     selector: "north",
-    leakRepaired: false,
-    gateOpen: false,
-    cistern: 0,
-    beds: { "north-bed": 0, "south-bed": 0 },
-    lastResult: null
+    sluiceOpen: false,
+    cisternFill: 0,
+    beds: { "north-bed": false, "south-bed": false },
+    lastMessage: "THE SPRING IS RUNNING. RESTORE THE ORCHARD WATERWORKS."
   };
 }
-function cellAt(state, r, c) { return state.cells.find((cell) => cell.r === r && cell.c === c); }
-function portsFor(cell, state) {
-  if (!cell) return [];
-  if (cell.type === "rock" || cell.type === "leak") return [];
-  if (cell.type === "sluice") return state.gateOpen ? ["N", "S"] : [];
-  return rotatePorts(cell.type, cell.rotation);
-}
-function connected(a, b, direction, state) {
-  return portsFor(a, state).includes(direction) && portsFor(b, state).includes(OPPOSITE[direction]);
-}
+const key = (r, c) => r + "," + c;
+function findCell(state, r, c) { return state.cells.find((cell) => cell.r === r && cell.c === c); }
+function portList(cell) { return cell ? ports(cell.shape, cell.rotation) : []; }
 
-// Water is traced only across matching open ports. The leak is a real drain:
-// if water reaches its branch before repair, usable cistern pressure is lost.
-export function simulate(state) {
-  const queue = [{ r: STAGE_ONE.source.r, c: STAGE_ONE.source.c, from: "W" }];
+// Simulates a single source-to-cistern fill cycle. The tee has a damaged
+// branch leading to a drain; sealing it is required to build pressure.
+export function inspectIntake(state) {
+  const source = STAGE_ONE.source;
+  const queue = [{ r: source.r, c: source.c + 1, enteredFrom: "W" }];
   const visited = new Set();
   const wet = new Set();
-  const leaks = new Set();
-  let reachedCistern = false;
-  let reachedNorth = false;
-  let reachedSouth = false;
-  let flow = 0;
-
+  const drains = new Set();
+  let cisternReached = false;
   while (queue.length) {
-    const current = queue.shift();
-    const key = current.r + "," + current.c;
-    if (visited.has(key)) continue;
-    visited.add(key);
-    const cell = cellAt(state, current.r, current.c);
-    if (!cell) continue;
+    const p = queue.shift();
+    const k = key(p.r, p.c);
+    if (visited.has(k)) continue;
+    visited.add(k);
+    const cell = findCell(state, p.r, p.c);
+    if (!cell || cell.shape === "block") continue;
+    if (cell.shape === "drain") {
+      if (!state.leakSealed) drains.add(cell.id);
+      continue;
+    }
     wet.add(cell.id);
-    if (cell.id === "damaged-branch" && !state.leakRepaired) {
-      leaks.add(cell.id);
+    if (p.r === STAGE_ONE.cistern.r && p.c === STAGE_ONE.cistern.c) {
+      cisternReached = true;
       continue;
     }
-    if (cell.r === STAGE_ONE.cistern.r && cell.c === STAGE_ONE.cistern.c) {
-      reachedCistern = true;
-      flow = 4;
-      continue;
-    }
-    for (const direction of portsFor(cell, state)) {
-      if (direction === current.from) continue;
-      const [dr, dc] = DELTA[direction];
-      const nr = current.r + dr, nc = current.c + dc;
-      const next = cellAt(state, nr, nc);
+    for (const d of portList(cell)) {
+      if (d === p.enteredFrom) continue;
+      const [dr, dc] = DELTA[d];
+      const nr = p.r + dr, nc = p.c + dc;
+      if (nr === STAGE_ONE.cistern.r && nc === STAGE_ONE.cistern.c) {
+        if (d && portList(cell).includes(d)) cisternReached = true;
+        continue;
+      }
+      const next = findCell(state, nr, nc);
       if (!next) continue;
-      if (next.id === "north-bed" || next.id === "south-bed") continue;
-      if (connected(cell, next, direction, state)) {
-        queue.push({ r: nr, c: nc, from: OPPOSITE[direction] });
+      if (next.shape === "drain") {
+        if (d === "N" && !state.leakSealed) drains.add(next.id);
+        continue;
+      }
+      if (portList(next).includes(OPPOSITE[d])) {
+        queue.push({ r: nr, c: nc, enteredFrom: OPPOSITE[d] });
       }
     }
   }
-
-  // Cistern pressure is only available when the inlet is reached and the
-  // damaged branch is sealed. The sluice is a stateful, pressure-locked part.
-  const pressure = reachedCistern && state.leakRepaired ? 4 : reachedCistern ? 1 : 0;
-  const gateCanOpen = pressure >= 3;
-  const gateOpen = state.gateOpen && gateCanOpen;
-
-  // The selector feeds one irrigation branch at a time. The player must
-  // switch it and run the system again to fill the other bed.
-  if (gateOpen && state.selector === "north") reachedNorth = branchAligned(state, "north");
-  if (gateOpen && state.selector === "south") reachedSouth = branchAligned(state, "south");
-
+  const inlet = findCell(state, source.r, source.c + 1);
+  const sourceConnected = !!inlet && portList(inlet).includes(source.outlet);
+  const reached = sourceConnected && cisternReached;
+  const pressure = reached ? (state.leakSealed && drains.size === 0 ? 4 : 1) : 0;
   return {
     wet,
-    leaks,
-    reachedCistern,
+    drains,
+    sourceConnected,
+    cisternReached: reached,
     pressure,
-    gateCanOpen,
-    gateOpen,
-    reachedNorth,
-    reachedSouth,
-    flow,
-    complete: reachedCistern && state.leakRepaired && gateOpen && state.beds["north-bed"] >= 1 && state.beds["south-bed"] >= 1
+    pressureReady: pressure >= STAGE_ONE.cistern.pressureRequired
   };
 }
-function branchAligned(state, side) {
-  const ids = side === "north"
-    ? ["north-riser", "north-elbow", "north-run", "north-drop"]
-    : ["south-riser", "south-elbow", "south-run", "south-drop"];
-  // All pieces must form a continuous, matching-port path to that bed.
-  return ids.every((id) => {
-    const cell = state.cells.find((item) => item.id === id);
-    return cell && rotatePorts(cell.type, cell.rotation).length === 2;
-  });
-}
-export function rotateCell(state, id) {
+
+export function rotatePipe(state, id) {
   const cell = state.cells.find((item) => item.id === id);
-  if (!cell || cell.fixed || !["straight", "elbow", "tee", "cross"].includes(cell.type)) return state;
+  if (!cell || cell.fixed || !SHAPES[cell.shape]) return state;
   cell.rotation = (cell.rotation + 1) % 4;
   return state;
 }
+export function sealLeak(state) { state.leakSealed = true; return state; }
 export function toggleSelector(state) {
   state.selector = state.selector === "north" ? "south" : "north";
   return state;
 }
-export function repairLeak(state) {
-  state.leakRepaired = true;
-  return state;
-}
 export function openSluice(state) {
-  const result = simulate(state);
-  if (!result.gateCanOpen) return { ok: false, reason: "CISTERN_PRESSURE_LOW", state };
-  state.gateOpen = !state.gateOpen;
+  const intake = inspectIntake(state);
+  if (!intake.pressureReady) {
+    return { ok: false, reason: "PRESSURE_NOT_READY", message: "THE CISTERN NEEDS A SEALED INTAKE AND FULL PRESSURE." };
+  }
+  state.sluiceOpen = !state.sluiceOpen;
   return { ok: true, state };
 }
-export function runCycle(state) {
-  const result = simulate(state);
-  if (!result.reachedCistern) return { ...result, message: "THE CISTERN IS DRY — THE INTAKE ROUTE IS NOT CONNECTED." };
-  if (result.leaks.size) return { ...result, message: "WATER IS ESCAPING THROUGH THE DAMAGED BRANCH. SEAL THE LEAK." };
-  if (!result.gateCanOpen) return { ...result, message: "THE CISTERN HAS NOT BUILT ENOUGH PRESSURE." };
-  if (!state.gateOpen) return { ...result, message: "PRESSURE READY — OPEN THE SLUICE." };
-  const bed = state.selector + "-bed";
-  state.beds[bed] = 1;
-  const updated = simulate(state);
-  updated.complete = state.beds["north-bed"] === 1 && state.beds["south-bed"] === 1;
-  return { ...updated, message: updated.complete ? "BOTH ORCHARD BEDS ARE RECEIVING WATER." : state.selector.toUpperCase() + " BED SUPPLIED — SWITCH THE SELECTOR TO WATER THE OTHER BED." };
+
+// A bed receives water only if every pipe on its branch is physically aligned.
+export function branchStatus(state, side) {
+  const ids = side === "north"
+    ? ["north-riser", "north-elbow", "north-run", "north-drop"]
+    : ["south-riser", "south-elbow", "south-run", "south-drop"];
+  const cells = ids.map((id) => state.cells.find((cell) => cell.id === id));
+  if (cells.some((cell) => !cell)) return false;
+  const expected = side === "north"
+    ? [["N", "S"], ["S", "E"], ["E", "W"], ["W", "S"]]
+    : [["N", "S"], ["N", "E"], ["E", "W"], ["W", "N"]];
+  return cells.every((cell, i) => {
+    const actual = portList(cell);
+    return expected[i].every((d) => actual.includes(d)) && actual.length === 2;
+  });
+}
+export function runIrrigationCycle(state) {
+  const intake = inspectIntake(state);
+  if (!intake.sourceConnected || !intake.cisternReached) {
+    state.lastMessage = "THE CISTERN IS DRY. THE INTAKE CHANNELS DO NOT JOIN.";
+    return { ok: false, intake, state };
+  }
+  if (intake.drains.size || !state.leakSealed) {
+    state.lastMessage = "WATER IS ESCAPING THROUGH THE DAMAGED BRANCH. SEAL THE LEAK TO BUILD PRESSURE.";
+    return { ok: false, intake, state };
+  }
+  state.cisternFill = Math.min(STAGE_ONE.cistern.capacity, state.cisternFill + 2);
+  if (state.cisternFill < STAGE_ONE.cistern.pressureRequired) {
+    state.lastMessage = "THE CISTERN IS FILLING. RUN ANOTHER INTAKE CYCLE TO BUILD PRESSURE.";
+    return { ok: true, intake, state };
+  }
+  if (!state.sluiceOpen) {
+    state.lastMessage = "PRESSURE IS READY. OPEN THE SLUICE.";
+    return { ok: true, intake, state };
+  }
+  const side = state.selector;
+  if (!branchStatus(state, side)) {
+    state.lastMessage = side.toUpperCase() + " IRRIGATION LINE IS MISALIGNED. CHECK ITS ELBOWS AND JOINTS.";
+    return { ok: false, intake, state };
+  }
+  state.beds[side + "-bed"] = true;
+  const complete = state.beds["north-bed"] && state.beds["south-bed"];
+  state.lastMessage = complete
+    ? "BOTH ORCHARD BEDS ARE WATERED. THE GARDEN IS RESTORED."
+    : side.toUpperCase() + " BED WATERED. SWITCH THE SELECTOR TO SUPPLY THE OTHER BED.";
+  return { ok: true, complete, intake, state };
 }
