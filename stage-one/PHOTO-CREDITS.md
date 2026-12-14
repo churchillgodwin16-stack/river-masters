@@ -11,3 +11,10 @@ The picture-reconstruction stages use externally hosted photographs via Wikimedi
 | Wolf | [Grey Wolf Portrait.jpg](https://commons.wikimedia.org/wiki/File:Grey_Wolf_Portrait.jpg) | Public domain; Gary Kramer / USFWS |
 
 Photographs are cropped consistently to the 600 × 500 puzzle canvas. Attribution and license links are retained here for the project.
+
+
+## Sliding Worlds image selection
+
+| Stage | Image choice | Source / license |
+|---|---|---|
+| The King (Stage 1) | [Close-up frontal lion portrait](https://unsplash.com/photos/close-up-of-a-male-lions-face-with-a-mane-NwpIoGDR9Sg) | Unsplash License; image by the Unsplash contributor. Selected for a centered, symmetrical face with strong visual landmarks across all nine sections. |
