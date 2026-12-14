@@ -659,6 +659,23 @@ body.sliding-immersive #slidingView{background:transparent}
 @media(max-width:600px){#homeView .feature-visual{min-height:190px}.feature-demo{padding:14px}.feature-demo-board{width:min(67%,230px);gap:4px}.feature-demo-status{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.feature-demo-tile{transition:none}}
 
+
+/* Featured Sliding Worlds preview uses the actual Stage 1 lion image, not numbered placeholders. */
+.feature-visual{position:relative;overflow:hidden}
+.feature-demo{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:10px 12px;background:radial-gradient(ellipse at 50% 40%,#263b55,#0b1422 78%)}
+.feature-demo-caption{font-size:8px;letter-spacing:1.5px;font-weight:950;color:#f0c777;text-align:center}
+.lion-demo-scene{position:relative;width:min(100%,330px);height:calc(100% - 34px);min-height:120px;margin:0 auto;overflow:hidden;border-radius:10px;background:#09111d;box-shadow:0 9px 25px #0009}
+.lion-demo-whole{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .65s,transform .65s}
+.lion-demo-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:3px;padding:3px;opacity:0;transform:scale(.94);transition:opacity .6s,transform .6s}
+.lion-demo-scene.is-split .lion-demo-whole{opacity:0;transform:scale(1.04)}
+.lion-demo-scene.is-split .lion-demo-grid{opacity:1;transform:scale(1)}
+.lion-demo-tile{min-width:0;min-height:0;border:1px solid #ffffff75;border-radius:4px;background-repeat:no-repeat;box-shadow:0 3px 9px #0007;animation:lionTileIn .42s ease both}
+.lion-demo-tile.empty{background:#07111f!important;border:1px dashed #b7c5d8;box-shadow:inset 0 0 14px #000b}
+@keyframes lionTileIn{from{opacity:.15;transform:translateY(-9px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
+.feature-demo-progress{height:3px;width:100%;background:#ffffff20;border-radius:4px;overflow:hidden}
+.feature-demo-progress span{display:block;height:100%;width:12%;background:linear-gradient(90deg,#d89a3e,#f6d58d);transition:width .5s}
+.feature-demo-status{position:absolute;left:10px;right:10px;bottom:7px;text-align:center;color:#f4d18d;font-size:7px;font-weight:950;letter-spacing:1.2px;text-shadow:0 2px 7px #000}
+@media(max-width:600px){.feature-demo{padding:8px 9px;gap:7px}.lion-demo-scene{width:min(100%,390px);height:calc(100% - 30px)}.feature-demo-caption{font-size:7px}.feature-demo-status{font-size:7px;bottom:5px}}
 </style></head><body><main>
 <header class="top"><div class="brand"><i>✦</i>PUZZLE WORLD</div><div class="top-note">PUZZLE COLLECTION</div></header>
 <section id="homeView" class="view active">
