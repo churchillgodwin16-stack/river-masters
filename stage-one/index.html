@@ -12,19 +12,19 @@ h1{font-size:clamp(25px,6vw,38px);letter-spacing:-1.3px;margin:20px 0 3px}.intro
 .preview-wrap{position:relative;max-width:430px;margin:auto;aspect-ratio:1.2;border-radius:13px;overflow:hidden;background:#172337;border:1px solid #8fa4be33}
 #previewArt{width:100%;height:100%;display:block}.preview-caption{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 9px;text-align:center;font-size:9px;letter-spacing:2px;background:linear-gradient(transparent,#07101ddd);color:#fff}
 .preview-wrap.shattering{animation:breakAway .8s ease-in forwards;transform-origin:center}@keyframes breakAway{0%{filter:brightness(1)}35%{filter:brightness(1.7)}100%{opacity:0;transform:scale(.92) rotate(-2deg);filter:blur(5px)}}
-.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;width:min(100%,430px);aspect-ratio:1;margin:auto;background:#080f1b;padding:5px;border-radius:12px;border:1px solid #ffffff20}
-.slot{position:relative;min-width:0;aspect-ratio:1;border:1px dashed #63758d66;border-radius:4px;background:linear-gradient(145deg,#121f30,#0b1422);padding:0;overflow:hidden}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;width:min(100%,430px);aspect-ratio:1.2;margin:auto;background:#080f1b;padding:5px;border-radius:12px;border:1px solid #ffffff20}
+.slot{position:relative;min-width:0;aspect-ratio:1.2;border:1px dashed #63758d66;border-radius:4px;background:linear-gradient(145deg,#121f30,#0b1422);padding:0;overflow:hidden}
 .slot.filled{border:1px solid #d6c18c66;box-shadow:inset 0 0 0 1px #fff1}.slot.selected{outline:2px solid var(--gold);outline-offset:-2px}.slot .piece-art{width:100%;height:100%;display:block}
 .slot-num{position:absolute;top:3px;left:4px;font-size:8px;color:#91a4bd}
 .tray-title{display:flex;justify-content:space-between;align-items:center;margin:14px 2px 8px;color:#b8c7da;font-size:9px;letter-spacing:1.5px}.tray-title small{color:#7e91a9;letter-spacing:.4px}
 .tray{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:min(100%,430px);margin:auto}
-.piece{aspect-ratio:1;min-width:0;border:1px solid #71839b66;border-radius:7px;background:#26364b;padding:0;overflow:hidden;box-shadow:0 3px 8px #0005;touch-action:manipulation}
+.piece{aspect-ratio:1.2;min-width:0;border:1px solid #71839b66;border-radius:7px;background:#26364b;padding:0;overflow:hidden;box-shadow:0 3px 8px #0005;touch-action:manipulation}
 .piece.selected{outline:2px solid var(--gold);outline-offset:1px;transform:translateY(-2px);box-shadow:0 0 18px #e9bd6a55}.piece.used{visibility:hidden;pointer-events:none}.piece svg{width:100%;height:100%;display:block}
 .controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 0}.action{border:1px solid #60748e77;border-radius:30px;background:#17253a;color:#e7edf7;padding:11px 17px;font:700 11px system-ui;letter-spacing:.5px}.action.primary{background:linear-gradient(110deg,#f6d99d,#dba94f);border:0;color:#241b0d}.action:disabled{opacity:.4}
 .message{margin-top:12px;padding:12px 13px;border-left:2px solid var(--gold);background:#0c1726;color:#c4d0df;font-size:12px;line-height:1.5;min-height:45px}
 .overlay{position:fixed;inset:0;z-index:5;background:#050912ed;display:grid;place-items:center;padding:22px}.modal{width:min(100%,430px);border:1px solid #9b8050;border-radius:20px;background:linear-gradient(145deg,#1d2b3e,#101827);padding:22px;text-align:center;box-shadow:0 25px 80px #000b}.modal h2{font-size:27px;margin:8px 0}.modal p{color:#b6c3d4;font-size:13px;line-height:1.6}.modal .action{margin-top:9px}.hidden{display:none!important}
 @media(max-width:390px){main{padding-top:7px}.arena{padding:8px}.board{gap:2px;padding:4px}.tray{gap:4px}.piece{border-radius:5px}.stat{padding:8px}.world{min-width:104px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@keyframes shardFly{0%{transform:translate(0,0) rotate(0) scale(1);opacity:1}65%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--turn)) scale(.45);opacity:0}}.shatter-layer{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);z-index:2;pointer-events:none}.shard{overflow:hidden;animation:shardFly .95s cubic-bezier(.2,.7,.2,1) forwards;border:1px solid #f4d18b55}.shard svg{width:100%;height:100%;display:block}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body><main>
 <header class="top"><div class="brand"><b>✦</b> ECHO WATER</div><div class="stage-tag">THE PUZZLE WORLDS</div></header>
 <h1>Rebuild what was broken.</h1><p class="intro">Study the image. Watch it disappear. Trust your eyes and bring it back.</p>
