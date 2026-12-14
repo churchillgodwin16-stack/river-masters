@@ -1,50 +1,15 @@
-import {createState,STAGE_ONE,ports,getFlowState,rotatePipe,sealLeak,toggleSelector,openSluice,runIrrigationCycle} from "./engine.js";
-let state=createState(),moves=0;
-const grid=document.querySelector("#grid"),message=document.querySelector("#message");
-const edge={N:[50,4],E:[96,50],S:[50,96],W:[4,50]};
-function art(cell){
- const dirs=ports(cell.shape,cell.rotation),lines=dirs.map(d=>{const [x,y]=edge[d];return `<path class="pipe-line" d="M50 50 L${x} ${y}"/><path class="pipe-core" d="M50 50 L${x} ${y}"/>`;}).join("");
- return `<svg viewBox="0 0 100 100" aria-hidden="true">${lines}<circle cx="50" cy="50" r="9" fill="#394541" stroke="#d4c9a2" stroke-width="5"/></svg>`;
+import {createState,STAGE_ONE,selectPiece,placePiece,returnPiece,startStage} from "./engine.js";
+let state=createState(),clock=null,seconds=0,previewTimer=null;
+const $=id=>document.getElementById(id),board=$("board"),tray=$("tray"),message=$("message");
+const lionSvg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500"><defs><radialGradient id="bg"><stop stop-color="#40566b"/><stop offset="1" stop-color="#111d30"/></radialGradient><radialGradient id="mane"><stop stop-color="#f4c66f"/><stop offset=".65" stop-color="#a95c27"/><stop offset="1" stop-color="#63331f"/></radialGradient><linearGradient id="face" x2="0" y2="1"><stop stop-color="#f6d58b"/><stop offset="1" stop-color="#b8793d"/></linearGradient><linearGradient id="shade" x2="0" y2="1"><stop stop-color="#1b2633"/><stop offset="1" stop-color="#080e18"/></linearGradient></defs><rect width="600" height="500" fill="url(#bg)"/><circle cx="300" cy="245" r="214" fill="#e2b66d" opacity=".12"/><path d="M300 24 C390 26 483 90 516 185 L555 245 511 287 536 354 475 371 448 447 372 424 300 476 228 424 152 447 125 371 64 354 89 287 45 245 84 185 C117 90 210 26 300 24Z" fill="url(#mane)" stroke="#f1c878" stroke-width="8"/><path d="M174 125 Q113 65 112 170 L147 226 198 205Z M426 125 Q487 65 488 170 L453 226 402 205Z" fill="#9b542a" stroke="#efbd69" stroke-width="12"/><path d="M174 143 Q145 120 143 170 L174 196Z M426 143 Q455 120 457 170 L426 196Z" fill="#3d2020"/><path d="M171 191 Q190 116 300 113 Q410 116 429 191 L411 321 Q390 408 300 421 Q210 408 189 321Z" fill="url(#face)" stroke="#f4d18b" stroke-width="6"/><path d="M193 223 Q235 184 274 220 Q239 253 198 245Z M326 220 Q365 184 407 223 L402 245 Q361 253 326 220Z" fill="#38271c"/><path d="M207 225 Q238 210 260 227 M340 227 Q363 210 393 225" stroke="#f6e0aa" stroke-width="8" fill="none"/><ellipse cx="240" cy="235" rx="10" ry="15" fill="#d9b45b"/><ellipse cx="360" cy="235" rx="10" ry="15" fill="#d9b45b"/><ellipse cx="240" cy="235" rx="4" ry="11" fill="#11151a"/><ellipse cx="360" cy="235" rx="4" ry="11" fill="#11151a"/><path d="M270 300 Q300 276 330 300 Q319 327 300 330 Q281 327 270 300Z" fill="#30201d"/><path d="M300 330 Q298 362 269 365 M300 330 Q302 362 331 365" fill="none" stroke="#6c3c29" stroke-width="8" stroke-linecap="round"/><path d="M201 300 Q237 285 269 306 M399 300 Q363 285 331 306" stroke="#fff0c5" stroke-width="5" fill="none" opacity=".8"/><path d="M216 338 L150 328 M216 354 L143 362 M384 338 L450 328 M384 354 L457 362" stroke="#f7e2b7" stroke-width="4" stroke-linecap="round"/><path d="M205 80 Q300 42 395 80" fill="none" stroke="#ffd98d" stroke-width="7" opacity=".5"/><text x="300" y="480" text-anchor="middle" fill="#f6d79d" font-family="Georgia,serif" font-size="13" letter-spacing="7">THE KING</text></svg>`;
+const imageUrl="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(lionSvg);
+function art(id){const c=id%4,r=Math.floor(id/4),x=c*150,y=r*125;return `<svg class="piece-art" viewBox="${x} ${y} 150 125" preserveAspectRatio="none"><image href="${imageUrl}" x="0" y="0" width="600" height="500"/></svg>`;}
+function render(){board.innerHTML="";tray.innerHTML="";
+ state.board.forEach((id,slot)=>{const b=document.createElement("button");b.className="slot"+(id!==null?" filled":"")+(state.selected!==null&&id===null?" selected":"");b.setAttribute("aria-label",id===null?"Empty picture position "+(slot+1):"Placed picture piece");if(id!==null)b.innerHTML=art(id);b.addEventListener("click",()=>{if(id!==null){state=returnPiece(state,slot);message.textContent="Piece returned to the tray. Try another position.";}else if(state.selected!==null){const result=placePiece(state,slot);if(result.ok){message.textContent=result.complete?"Every fragment is home. The portrait is restored.": "Piece placed. Study the edges and colour transitions as you rebuild the portrait.";} }render();});board.append(b);});
+ state.tray.forEach(id=>{const b=document.createElement("button");b.className="piece"+(state.selected===id?" selected":"");b.setAttribute("aria-label","Select scattered picture piece");b.innerHTML=art(id);b.addEventListener("click",()=>{selectPiece(state,id);message.textContent=state.selected===null?"Piece deselected.":"Piece selected. Now choose an empty square in the picture.";render();});tray.append(b);});
+ $("moves").textContent=state.moves;$("time").textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");
+ if(state.complete){clearInterval(clock);$("resultText").textContent="Lion portrait restored in "+state.moves+" moves and "+$("time").textContent+". Try the stage again and beat your record."; $("complete").classList.remove("hidden");}
 }
-function specialArt(kind){
- if(kind==="spring")return '<svg viewBox="0 0 100 100"><path d="M8 65 Q25 42 42 65 T76 65 T108 65" fill="none" stroke="#d8ffff" stroke-width="9" stroke-linecap="round"/><path d="M8 79 Q25 56 42 79 T76 79 T108 79" fill="none" stroke="#42f0e8" stroke-width="5" stroke-linecap="round"/></svg>';
- if(kind==="tank")return `<svg viewBox="0 0 100 100"><path d="M18 25 L82 25 L76 84 L24 84 Z" fill="#59482b" stroke="#f5d99b" stroke-width="6"/><path d="M25 67 L75 67 L73 80 L27 80 Z" fill="#40d5d6" opacity="${Math.max(.15,state.cisternFill/4)}"/><path d="M12 25 H88" stroke="#fff0c2" stroke-width="7" stroke-linecap="round"/><path d="M50 5 V25" stroke="#fff0c2" stroke-width="5"/></svg>`;
- if(kind==="sluice")return '<svg viewBox="0 0 100 100"><path d="M18 15 V85 M82 15 V85" stroke="#e9d9ad" stroke-width="8"/><path d="M22 30 H78 M22 45 H78 M22 60 H78" stroke="#f0dba5" stroke-width="8" stroke-linecap="round"/></svg>';
- if(kind==="leak")return '<svg viewBox="0 0 100 100"><path d="M50 8 C42 27 20 48 25 67 A25 25 0 0 0 75 67 C80 48 58 27 50 8Z" fill="#ffcf9b" stroke="#472f2a" stroke-width="6"/><path d="M39 64 Q43 76 56 74" fill="none" stroke="#fff1d8" stroke-width="5" stroke-linecap="round"/></svg>';
- return '<svg viewBox="0 0 100 100"><path d="M15 72 L28 30 L57 18 L86 48 L75 82 Z" fill="#68766e" stroke="#d1d4bd" stroke-width="5"/></svg>';
-}
-function actTile(cell){
- if(cell.id==="leak"){if(!state.leakSealed){sealLeak(state);moves++;} }
- else if(cell.id==="junction"){toggleSelector(state);moves++;}
- else if(cell.id==="sluice"){const result=openSluice(state);if(!result.ok)state.lastMessage=result.message;}
- else {rotatePipe(state,cell.id);moves++;}
- draw();
-}
-function draw(){
- const sim=getFlowState(state);grid.innerHTML="";
- for(let r=0;r<7;r++)for(let c=0;c<7;c++){
-  const cell=state.cells.find(x=>x.r===r&&x.c===c),bed=STAGE_ONE.beds.find(x=>x.r===r&&x.c===c),b=document.createElement("button");
-  b.type="button";b.className="tile";b.setAttribute("aria-label",cell?cell.id:bed?bed.id:r===3&&c===0?"Spring":r===3&&c===3?"Cistern":"Empty channel space");
-  if(r===3&&c===0){b.classList.add("source");b.innerHTML=specialArt("spring")+'<small>SPRING</small>';b.disabled=true;}
-  else if(r===3&&c===3){b.classList.add("tank");if(state.cisternFill>=3)b.classList.add("ready");b.innerHTML=specialArt("tank")+'<small>'+state.cisternFill+'/4</small>';b.addEventListener("click",()=>actTile({id:"sluice"}));}
-  else if(bed){b.classList.add("bed");b.innerHTML='<span class="glyph">'+(state.beds[bed.id]?"✿":"●")+'</span><small>'+(bed.id==="north-bed"?"NORTH":"SOUTH")+'</small>';if(state.beds[bed.id])b.classList.add("restored");b.disabled=true;}
-  else if(cell){
-   if(cell.id==="leak"){b.classList.add("leak");b.innerHTML=state.leakSealed?'<span class="glyph">✓</span><small>SEALED</small>':specialArt("leak")+'<small>LEAK</small>';b.disabled=state.leakSealed;if(!state.leakSealed)b.addEventListener("click",()=>actTile(cell));}
-   else if(cell.id==="rock"){b.classList.add("block");b.innerHTML=specialArt("rock");b.disabled=true;}
-   else{b.classList.add("pipe");b.innerHTML=art(cell)+'<small>'+(cell.id==="junction"?(state.selector==="north"?"N ↑":"S ↓"):"")+'</small>';if(sim.wet.has(cell.id))b.classList.add("wet");b.addEventListener("click",()=>actTile(cell));}
-  }else{b.classList.add("empty");b.disabled=true;}
-  if(sim.wet.has(cell?.id))b.classList.add("wet");
-  grid.append(b);
- }
- document.querySelector("#fill").textContent=state.cisternFill+" / 4";
- document.querySelector("#pressure").textContent=state.cisternFill>=3?"READY":state.cisternFill>0?"BUILDING":"LOW";
- document.querySelector("#bedsCount").textContent=Object.values(state.beds).filter(Boolean).length+" / 2";
- document.querySelector("#moves").textContent=moves;
- for(const [id,bed] of [["northBed","north-bed"],["southBed","south-bed"]]){
-  const el=document.getElementById(id),done=state.beds[bed];el.classList.toggle("restored",done);el.querySelector("p").textContent=done?"Channel delivered water":"Awaiting a working route";
- }
- message.textContent=state.lastMessage;
-}
-document.querySelector("#cycle").addEventListener("click",()=>{runIrrigationCycle(state);draw();});
-document.querySelector("#reset").addEventListener("click",()=>{state=createState();moves=0;draw();});
-draw();
+function begin(){clearTimeout(previewTimer);clearInterval(clock);state=createState();seconds=0;startStage(state);$("start").classList.add("hidden");$("previewWrap").classList.add("shattering");$("phase").textContent="SHATTER";message.textContent="The portrait is breaking apart. Rebuild it from memory.";previewTimer=setTimeout(()=>{$("previewWrap").classList.add("hidden");board.classList.remove("hidden");tray.classList.remove("hidden");$("trayTitle").classList.remove("hidden");$("phase").textContent="RECONSTRUCT";message.textContent="The reference is gone. Select a fragment, then tap the square where you believe it belongs. Tap a placed piece to return it.";render();clock=setInterval(()=>{seconds++;$("time").textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");},1000);},850);}
+function reset(){clearTimeout(previewTimer);clearInterval(clock);seconds=0;state=createState();$("complete").classList.add("hidden");$("previewWrap").classList.remove("hidden","shattering");$("previewArt").innerHTML=lionSvg.replace(/<svg[^>]*>|<\/svg>/g,"");$("previewCaption").textContent="STUDY THE IMAGE · 8 SECONDS";board.classList.add("hidden");tray.classList.add("hidden");$("trayTitle").classList.add("hidden");$("start").classList.remove("hidden");$("phase").textContent="MEMORISE";message.textContent="Study the lion. When you begin, it will shatter and the reference will disappear.";render();}
+$("previewArt").innerHTML=lionSvg.replace(/<svg[^>]*>|<\/svg>/g,"");$("start").addEventListener("click",begin);$("restart").addEventListener("click",reset);$("next").addEventListener("click",reset);render();
