@@ -45,7 +45,7 @@ function openSliding(index){
  if(index>=getUnlockedThrough())return;
  stopSlideClock();slideActive=false;slideIndex=Math.max(0,Math.min(getUnlockedThrough()-1,index));
  const stage=SLIDE_STAGES[slideIndex];slideImage=stage.image;
- slideTiles=Array.from({length:SLIDE_SIZE*SLIDE_SIZE-1},(_,i)=>i);slideTiles.push(null);
+ slideTiles=Array.from({length:SLIDE_SIZE*SLIDE_SIZE},(_,i)=>i);
  slideMoves=stage.moves;slideSeconds=stage.time;
  $("slideTitle").textContent=stage.name.toUpperCase();
  $("slideStage").textContent=String(stage.id).padStart(2,"0");
@@ -54,8 +54,8 @@ function openSliding(index){
  $("slideBest").textContent=getBest(stage.id);
  $("slideBoard").style.gridTemplateColumns="repeat(3,minmax(0,1fr))";
  $("slideBoard").style.aspectRatio="1";
- $("slideStart").textContent="Start puzzle";$("slideStart").disabled=false;
- $("slideMessage").textContent="Choose a picture, then start. Slide a tile beside the empty space.";
+ $("slideStart").textContent="START";$("slideStart").disabled=false;
+ $("slideMessage").textContent="";
  renderSlideStages();renderSlideBoard();showView("slidingView");
 }
 function renderSlideStages(){
@@ -76,28 +76,39 @@ function renderSlideStages(){
   rail.append(card);
  });
 }
-function slideShuffle(){
+function createSlideArrangement(){
  const count=SLIDE_SIZE*SLIDE_SIZE;
- slideTiles=Array.from({length:count-1},(_,i)=>i);slideTiles.push(null);
- let blank=count-1,previous=-1;
- for(let step=0;step<140;step++){
-  const row=Math.floor(blank/SLIDE_SIZE),col=blank%SLIDE_SIZE,options=[];
-  if(row>0)options.push(blank-SLIDE_SIZE);
-  if(row<SLIDE_SIZE-1)options.push(blank+SLIDE_SIZE);
-  if(col>0)options.push(blank-1);
-  if(col<SLIDE_SIZE-1)options.push(blank+1);
-  const legal=options.filter(pos=>pos!==previous);
-  const pick=legal[Math.floor(Math.random()*legal.length)];
-  [slideTiles[blank],slideTiles[pick]]=[slideTiles[pick],slideTiles[blank]];
-  previous=blank;blank=pick;
+ const solved=Array.from({length:count-1},(_,i)=>i);solved.push(null);
+ const neighbours=position=>{
+  const row=Math.floor(position/SLIDE_SIZE),col=position%SLIDE_SIZE,options=[];
+  if(row>0)options.push(position-SLIDE_SIZE);
+  if(row<SLIDE_SIZE-1)options.push(position+SLIDE_SIZE);
+  if(col>0)options.push(position-1);
+  if(col<SLIDE_SIZE-1)options.push(position+1);
+  return options;
+ };
+ // Begin at the solved board and perform legal moves. This guarantees solvability.
+ // Retry until every numbered tile has left its home position, avoiding easy visual clues.
+ let best=solved;
+ for(let attempt=0;attempt<120;attempt++){
+  const candidate=solved.slice();let blank=count-1,previous=-1;
+  for(let step=0;step<260;step++){
+   const choices=neighbours(blank).filter(position=>position!==previous);
+   const next=choices[Math.floor(Math.random()*choices.length)];
+   [candidate[blank],candidate[next]]=[candidate[next],candidate[blank]];
+   previous=blank;blank=next;
+  }
+  best=candidate;
+  const everyTileMoved=candidate.every((tile,index)=>tile===null||tile!==index);
+  if(everyTileMoved&&!candidate.every((tile,index)=>tile===solved[index]))break;
  }
- if(slideTiles.every((tile,index)=>tile===index))slideShuffle();
+ slideTiles=best;
 }
 function renderSlideBoard(){
  const board=$("slideBoard");board.innerHTML="";
  slideTiles.forEach((tile,position)=>{
   const button=document.createElement("button");
-  button.type="button";button.className="slide-tile"+(tile===null?" slide-empty":"");
+  button.type="button";button.className="slide-tile"+(tile===null?" slide-empty":(!slideActive?" preview-tile":""));
   button.disabled=!slideActive||tile===null;
   if(tile!==null){
    const row=Math.floor(tile/SLIDE_SIZE),col=tile%SLIDE_SIZE;
@@ -122,10 +133,10 @@ function moveSlideTile(position){
 }
 function startSliding(){
  if(slideActive)return;
- slideShuffle();const stage=SLIDE_STAGES[slideIndex];
+ createSlideArrangement();const stage=SLIDE_STAGES[slideIndex];
  slideMoves=stage.moves;slideSeconds=stage.time;slideActive=true;
- $("slideStart").textContent="Restart puzzle";
- $("slideMessage").textContent="Find the order. Every slide uses one move.";
+ $("slideStart").textContent="RESTART";
+ $("slideMessage").textContent="";
  renderSlideBoard();$("slideMoves").textContent=slideMoves;$("slideTime").textContent=fmt(slideSeconds);
  stopSlideClock();
  slideClock=setInterval(()=>{
@@ -161,7 +172,7 @@ function finishSliding(won,reason){
  }
 }
 function launchGame(game){
- if(game==="sliding"){openSliding(0);startSliding();return;}
+ if(game==="sliding"){openSliding(0);return;}
  if(game==="rotation"){window.location.assign("./rotation-lab.html");return;}
  if(game==="shape"){window.location.assign("./shape-logic.html");return;}
 }
@@ -176,11 +187,6 @@ $("slideStart").addEventListener("click",()=>{
  if(slideActive){stopSlideClock();slideActive=false;}
  startSliding();
 });
-$("slideShuffle").addEventListener("click",()=>{
- stopSlideClock();slideActive=false;startSliding();
-});
-$("slidePhoto").addEventListener("error",()=>{$("slidePhoto").style.opacity=".25";});
-$("slidePhoto").addEventListener("load",()=>{$("slidePhoto").style.opacity="1";});
 $("modalAction").addEventListener("click",()=>{});
 $("complete").addEventListener("click",event=>{if(event.target.id==="complete")$("complete").classList.add("hidden");});
 showView("homeView");
