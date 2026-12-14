@@ -21,11 +21,7 @@ const SLIDE_STAGES=[
 ];
 
 let slideIndex=0,slideTiles=[],slideMoves=0,slideSeconds=0,slideClock=null,slideActive=false,slideImage="";
-let slideColumns=3,slideRows=3,slideTileCount=8;
-function slideBoardShape(tileCount){
- const total=tileCount+1,columns=Math.ceil(Math.sqrt(total)),rows=Math.ceil(total/columns);
- return {total,columns,rows};
-}
+const SLIDE_SIZE=3;
 /* All 17 Sliding Worlds pictures are open during the full-category review. */
 const SLIDE_OPEN_STAGES=SLIDE_STAGES.length;
 const SLIDE_PROGRESS_KEY="puzo-sliding-unlocked-through-v1";
@@ -55,18 +51,16 @@ function openSliding(index){
  if(index>=getUnlockedThrough())return;
  stopSlideClock();slideActive=false;slideIndex=Math.max(0,Math.min(getUnlockedThrough()-1,index));
  const stage=SLIDE_STAGES[slideIndex];slideImage=stage.image;
- slideTileCount=slideIndex===0?6:slideIndex===1?7:slideIndex+6;
- const shape=slideBoardShape(slideTileCount);slideColumns=shape.columns;slideRows=shape.rows;
- slideTiles=Array.from({length:shape.total},(_,i)=>i===shape.total-1?null:i);
+ slideTiles=Array.from({length:SLIDE_SIZE*SLIDE_SIZE},(_,i)=>i);
  slideMoves=stage.moves;slideSeconds=stage.time;
  $("slideTime").textContent=fmt(slideSeconds);
  $("slideTitle").textContent=stage.name.toUpperCase();
  $("slideStage").textContent=String(stage.id).padStart(2,"0");
  $("slideTime").textContent=fmt(slideSeconds);$("slideMoves").textContent=slideMoves;
  $("slideBest").textContent=getBest(stage.id);
- $("slideBoard").style.gridTemplateColumns="repeat("+slideColumns+",minmax(0,1fr))";
- $("slideBoard").style.gridTemplateRows="repeat("+slideRows+",minmax(0,1fr))";
- $("slideBoard").style.aspectRatio=slideColumns+"/"+slideRows;
+ $("slideBoard").style.gridTemplateColumns="repeat(3,minmax(0,1fr))";
+ $("slideBoard").style.gridTemplateRows="repeat(3,minmax(0,1fr))";
+ $("slideBoard").style.aspectRatio="1";
  $("slideStart").textContent="START";$("slideStart").disabled=false;
  $("slideMessage").textContent="";
  renderSlideStages();renderSlideBoard();showView("slidingView");
@@ -84,23 +78,20 @@ function renderSlideStages(){
   const number=document.createElement("span");number.className="slide-card-no";number.textContent="PICTURE "+String(stage.id).padStart(2,"0");
   const status=document.createElement("span");status.className="slide-card-status";status.textContent=locked?"🔒 LOCKED":(index===slideIndex?"SELECTED":"OPEN");
   const name=document.createElement("strong");name.textContent=stage.name;
-  const count=document.createElement("span");count.className="slide-card-count";
-  const tiles=index===0?6:index===1?7:index+6;
-  count.textContent=tiles+" TILES + EMPTY";
-  line.append(number,status);card.append(image,line,name,count);
+  line.append(number,status);card.append(image,line,name);
   if(!locked)card.addEventListener("click",()=>openSliding(index));
   rail.append(card);
  });
 }
 function createSlideArrangement(){
- const shape=slideBoardShape(slideTileCount),count=shape.total,columns=shape.columns,rows=shape.rows;
+ const count=SLIDE_SIZE*SLIDE_SIZE;
  const solved=Array.from({length:count-1},(_,i)=>i);solved.push(null);
  const neighbours=position=>{
-  const row=Math.floor(position/columns),col=position%columns,options=[];
-  if(row>0&&position-columns<count)options.push(position-columns);
-  if(row<rows-1&&position+columns<count)options.push(position+columns);
+  const row=Math.floor(position/SLIDE_SIZE),col=position%SLIDE_SIZE,options=[];
+  if(row>0)options.push(position-SLIDE_SIZE);
+  if(row<SLIDE_SIZE-1)options.push(position+SLIDE_SIZE);
   if(col>0)options.push(position-1);
-  if(col<columns-1&&position+1<count)options.push(position+1);
+  if(col<SLIDE_SIZE-1)options.push(position+1);
   return options;
  };
  // Begin at the solved board and perform legal moves. This guarantees solvability.
@@ -108,7 +99,8 @@ function createSlideArrangement(){
  let best=solved;
  for(let attempt=0;attempt<120;attempt++){
   const candidate=solved.slice();let blank=count-1,previous=-1;
-  for(let step=0;step<Math.max(180,slideTileCount*45);step++){
+  const scrambleSteps=18+slideIndex*12;
+  for(let step=0;step<scrambleSteps;step++){
    const choices=neighbours(blank).filter(position=>position!==previous);
    const next=choices[Math.floor(Math.random()*choices.length)];
    [candidate[blank],candidate[next]]=[candidate[next],candidate[blank]];
@@ -122,19 +114,18 @@ function createSlideArrangement(){
 }
 function renderSlideBoard(){
  const board=$("slideBoard");board.innerHTML="";
- const shape=slideBoardShape(slideTileCount);slideColumns=shape.columns;slideRows=shape.rows;
- board.style.gridTemplateColumns="repeat("+slideColumns+",minmax(0,1fr))";
- board.style.gridTemplateRows="repeat("+slideRows+",minmax(0,1fr))";
- board.style.aspectRatio=slideColumns+"/"+slideRows;
+ board.style.gridTemplateColumns="repeat(3,minmax(0,1fr))";
+ board.style.gridTemplateRows="repeat(3,minmax(0,1fr))";
+ board.style.aspectRatio="1";
  slideTiles.forEach((tile,position)=>{
   const button=document.createElement("button");
   button.type="button";button.className="slide-tile"+(tile===null?" slide-empty":(!slideActive?" preview-tile":""));
   button.disabled=!slideActive||tile===null;
   if(tile!==null){
-   const row=Math.floor(tile/slideColumns),col=tile%slideColumns;
+   const row=Math.floor(tile/SLIDE_SIZE),col=tile%SLIDE_SIZE;
    button.style.backgroundImage='url("'+slideImage+'")';
-   button.style.backgroundSize=(slideColumns*100)+"% "+(slideRows*100)+"%";
-   button.style.backgroundPosition=(slideColumns===1?0:col/(slideColumns-1)*100)+"% "+(slideRows===1?0:row/(slideRows-1)*100)+"%";
+   button.style.backgroundSize="300% 300%";
+   button.style.backgroundPosition=(col*50)+"% "+(row*50)+"%";
    button.setAttribute("aria-label","Move picture tile "+(tile+1));
    button.addEventListener("click",()=>moveSlideTile(position));
   }else button.setAttribute("aria-label","Empty space");
@@ -144,18 +135,16 @@ function renderSlideBoard(){
 function moveSlideTile(position){
  if(!slideActive)return;
  const blank=slideTiles.indexOf(null);
- const adjacent=Math.abs(Math.floor(position/slideColumns)-Math.floor(blank/slideColumns))+Math.abs(position%slideColumns-blank%slideColumns)===1;
+ const adjacent=Math.abs(Math.floor(position/SLIDE_SIZE)-Math.floor(blank/SLIDE_SIZE))+Math.abs(position%SLIDE_SIZE-blank%SLIDE_SIZE)===1;
  if(!adjacent)return;
  [slideTiles[position],slideTiles[blank]]=[slideTiles[blank],slideTiles[position]];
  slideMoves--;renderSlideBoard();$("slideMoves").textContent=slideMoves;
- if(slideTiles[slideTiles.length-1]===null&&slideTiles.slice(0,-1).every((tile,index)=>tile===index)){finishSliding(true,"complete");return;}
+ if(slideTiles[SLIDE_SIZE*SLIDE_SIZE-1]===null&&slideTiles.slice(0,-1).every((tile,index)=>tile===index)){finishSliding(true,"complete");return;}
  if(slideMoves<=0){finishSliding(false,"moves");return;}
 }
 function startSliding(){
  if(slideActive)return;
  document.body.classList.add("sliding-immersive");
- slideTileCount=slideIndex===0?6:slideIndex===1?7:slideIndex+6;
- const shape=slideBoardShape(slideTileCount);slideColumns=shape.columns;slideRows=shape.rows;
  createSlideArrangement();const stage=SLIDE_STAGES[slideIndex];
  slideMoves=stage.moves;slideSeconds=stage.time;slideActive=true;
  $("slideStart").textContent="RESTART";
