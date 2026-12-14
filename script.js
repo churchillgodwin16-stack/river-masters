@@ -56,7 +56,44 @@ const camera=new BABYLON.FollowCamera('chase',new BABYLON.Vector3(0,7,-14),scene
 const hemi=new BABYLON.HemisphericLight('sky',new BABYLON.Vector3(0,1,0),scene);hemi.intensity=.85;
 const sun=new BABYLON.DirectionalLight('sun',new BABYLON.Vector3(-.4,-1,.3),scene);sun.position=new BABYLON.Vector3(40,70,-30);sun.intensity=1.1;
 const waterMat=new BABYLON.StandardMaterial('water',scene);waterMat.diffuseColor=new BABYLON.Color3(.025,.32,.48);waterMat.specularColor=new BABYLON.Color3(.75,.9,1);waterMat.specularPower=100;waterMat.emissiveColor=new BABYLON.Color3(.005,.075,.12);
-const water=BABYLON.MeshBuilder.CreateGround('ocean',{width:1800,height:1800,subdivisions:100},scene);water.position.y=-.35;water.material=waterMat;
+
+// A real winding river channel over a broad green landscape (not a flat ocean plane).
+const terrain=BABYLON.MeshBuilder.CreateGround('river-valley',{width:2200,height:2400,subdivisions:2},scene);
+terrain.position.y=-1.25;
+const earthMat=new BABYLON.StandardMaterial('river-valley-material',scene);
+earthMat.diffuseColor=new BABYLON.Color3(.19,.29,.18);
+earthMat.specularColor=new BABYLON.Color3(.04,.06,.04);
+terrain.material=earthMat;
+function riverCenterX(z){return Math.sin(z*.0038)*92+Math.sin(z*.0105)*22;}
+const leftBank=[],rightBank=[],leftShore=[],rightShore=[];
+for(let z=-1200;z<=1200;z+=12){
+ const x=riverCenterX(z),bend=Math.cos(z*.0038)*.35+Math.cos(z*.0105)*.23;
+ leftBank.push(new BABYLON.Vector3(x-58-bend*7,-.25,z));
+ rightBank.push(new BABYLON.Vector3(x+58-bend*7,-.25,z));
+ leftShore.push(new BABYLON.Vector3(x-67-bend*9,1.2,z));
+ rightShore.push(new BABYLON.Vector3(x+67-bend*9,1.2,z));
+}
+const river=BABYLON.MeshBuilder.CreateRibbon('winding-river',{pathArray:[leftBank,rightBank],sideOrientation:BABYLON.Mesh.DOUBLESIDE},scene);
+river.material=waterMat;
+const bankMat=new BABYLON.StandardMaterial('riverbank-material',scene);
+bankMat.diffuseColor=new BABYLON.Color3(.31,.37,.19);
+bankMat.specularColor=new BABYLON.Color3(.08,.1,.05);
+const bankL=BABYLON.MeshBuilder.CreateRibbon('left-raised-bank',{pathArray:[leftBank,leftShore],sideOrientation:BABYLON.Mesh.DOUBLESIDE},scene);bankL.material=bankMat;
+const bankR=BABYLON.MeshBuilder.CreateRibbon('right-raised-bank',{pathArray:[rightBank,rightShore],sideOrientation:BABYLON.Mesh.DOUBLESIDE},scene);bankR.material=bankMat;
+// Tree-lined banks make the channel readable from the chase camera.
+for(let z=-1100;z<=1100;z+=48){
+ const cx=riverCenterX(z);
+ for(const side of [-1,1]){
+  const tx=cx+side*(83+Math.sin(z*.04)*8),tz=z+Math.sin(z*.07+side)*13;
+  const trunk=BABYLON.MeshBuilder.CreateCylinder('river-tree-trunk',{height:5,diameter:.8,tessellation:7},scene);
+  trunk.position.set(tx,1.7,tz);
+  const bark=new BABYLON.StandardMaterial('bark-'+z+'-'+side,scene);bark.diffuseColor=new BABYLON.Color3(.25,.15,.08);trunk.material=bark;
+  const crown=BABYLON.MeshBuilder.CreateSphere('river-tree-crown',{diameter:6,segments:7},scene);
+  crown.scaling.y=1.25;crown.position.set(tx,5,tz);
+  const leaves=new BABYLON.StandardMaterial('leaves-'+z+'-'+side,scene);leaves.diffuseColor=new BABYLON.Color3(.08,.25+Math.random()*.12,.12);crown.material=leaves;
+ }
+}
+
 const sunDisk=BABYLON.MeshBuilder.CreateSphere('sun',{diameter:13,segments:24},scene);sunDisk.position=new BABYLON.Vector3(-170,110,330);const sm=new BABYLON.StandardMaterial('sunmat',scene);sm.emissiveColor=new BABYLON.Color3(1,.72,.39);sunDisk.material=sm;
 const hull=BABYLON.MeshBuilder.CreateBox('hull',{width:2.35,height:.75,depth:5.2},scene);hull.position.y=.65;const hullMat=new BABYLON.StandardMaterial('hullmat',scene);hullMat.diffuseColor=new BABYLON.Color3(.025,.12,.19);hullMat.specularColor=new BABYLON.Color3(.7,.9,1);hull.material=hullMat;
 const bow=BABYLON.MeshBuilder.CreateCylinder('bow',{height:2.35,diameter:2.3,tessellation:3},scene);bow.rotation.z=Math.PI/2;bow.rotation.y=Math.PI/2;bow.scaling.z=1.12;bow.position.set(0,.62,2.65);bow.material=hullMat;
