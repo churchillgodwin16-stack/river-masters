@@ -312,4 +312,15 @@ $("startGame").addEventListener("click",openGame);
 $("start").addEventListener("click",begin);
 $("restart").addEventListener("click",restartGame);
 $("modalAction").addEventListener("click",()=>{});
-loadProgress();loadSlideProgress();renderGallery();$("homeLion").src=stagePhoto(STAGES[0]);showView("homeView");
+loadProgress();loadSlideProgress();renderGallery();$("homeLion").src=stagePhoto(STAGES[0]);
+document.querySelectorAll(".mini-grid").forEach(grid=>{
+ const size=3;grid.querySelectorAll(".mini-cell").forEach((cell,i)=>{
+  const row=Math.floor(i/size),col=i%size;
+  cell.style.backgroundImage='url("'+stagePhoto(STAGES[0])+'")';
+  cell.style.backgroundSize="300% 300%";
+  cell.style.backgroundPosition=(col*50)+"% "+(row*50)+"%";
+ });
+});
+$("homeLion").addEventListener("error",()=>{$("homeLion").style.display="none";$("homeLion").parentElement.style.background="radial-gradient(circle at 60% 35%,#b7864c,#35485c 48%,#111b2b)";});
+$("slidePhoto").addEventListener("error",()=>{$("slidePhoto").style.opacity=".25";});
+showView("homeView");
