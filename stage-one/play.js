@@ -50,7 +50,7 @@ function openSliding(index){
  document.body.classList.remove("sliding-immersive");
  if(index>=getUnlockedThrough())return;
  stopSlideClock();slideActive=false;slideIndex=Math.max(0,Math.min(getUnlockedThrough()-1,index));
- const stage=SLIDE_STAGES[slideIndex];slideImage=stage.image;
+ const stage=SLIDE_STAGES[slideIndex];slideImage=stage.image;$("slideReference").src=stage.image;$("slideReference").alt="Reference picture: "+stage.name;
  slideTiles=Array.from({length:SLIDE_SIZE*SLIDE_SIZE},(_,i)=>i);
  slideMoves=stage.moves;slideSeconds=stage.time;
  $("slideTime").textContent=fmt(slideSeconds);
@@ -94,12 +94,14 @@ function createSlideArrangement(){
   if(col<SLIDE_SIZE-1)options.push(position+1);
   return options;
  };
- // Begin at the solved board and perform legal moves. This guarantees solvability.
- // Retry until every numbered tile has left its home position, avoiding easy visual clues.
+ // Every stage keeps the same eight picture tiles and one empty space.
+ // Stage 1 uses a short, fair scramble so the clear picture remains easy to recognise.
+ // Later pictures receive gradually more legal moves. No reverse move is allowed immediately.
+ const scrambleSteps=6+slideIndex*2;
+ const minimumDisplaced=Math.min(7,3+Math.floor(slideIndex/2));
  let best=solved;
- for(let attempt=0;attempt<120;attempt++){
+ for(let attempt=0;attempt<100;attempt++){
   const candidate=solved.slice();let blank=count-1,previous=-1;
-  const scrambleSteps=18+slideIndex*12;
   for(let step=0;step<scrambleSteps;step++){
    const choices=neighbours(blank).filter(position=>position!==previous);
    const next=choices[Math.floor(Math.random()*choices.length)];
@@ -107,8 +109,8 @@ function createSlideArrangement(){
    previous=blank;blank=next;
   }
   best=candidate;
-  const everyTileMoved=candidate.every((tile,index)=>tile===null||tile!==index);
-  if(everyTileMoved&&!candidate.every((tile,index)=>tile===solved[index]))break;
+  const displaced=candidate.reduce((total,tile,index)=>total+(tile!==null&&tile!==index?1:0),0);
+  if(displaced>=minimumDisplaced)break;
  }
  slideTiles=best;
 }
