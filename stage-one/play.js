@@ -23,6 +23,16 @@ const SLIDE_STAGES=[
 let slideIndex=0,slideTiles=[],slideMoves=0,slideSeconds=0,slideClock=null,slideActive=false,slideImage="";
 const SLIDE_SIZE=3;
 const SLIDE_OPEN_STAGES=2;
+const SLIDE_PROGRESS_KEY="puzo-sliding-unlocked-through-v1";
+function getUnlockedThrough(){
+ try{return Math.max(SLIDE_OPEN_STAGES,Math.min(SLIDE_STAGES.length,Number(localStorage.getItem(SLIDE_PROGRESS_KEY))||SLIDE_OPEN_STAGES));}
+ catch{return SLIDE_OPEN_STAGES;}
+}
+function unlockNextSlideStage(completedIndex){
+ const unlocked=getUnlockedThrough();
+ const next=Math.min(SLIDE_STAGES.length,completedIndex+2);
+ if(next>unlocked){try{localStorage.setItem(SLIDE_PROGRESS_KEY,String(next));}catch{}}
+}
 function fmt(n){return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");}
 function showView(id){
  document.querySelectorAll(".view").forEach(view=>view.classList.toggle("active",view.id===id));
@@ -32,8 +42,8 @@ function stopSlideClock(){clearInterval(slideClock);slideClock=null;}
 function getBest(id){try{return localStorage.getItem("puzo-sliding-best-v2-"+id)||"—";}catch{return "—";}}
 function setBest(id,moves){try{const key="puzo-sliding-best-v2-"+id,old=Number(localStorage.getItem(key)||0);if(!old||moves<old)localStorage.setItem(key,String(moves));}catch{}}
 function openSliding(index){
- if(index>=SLIDE_OPEN_STAGES)return;
- stopSlideClock();slideActive=false;slideIndex=Math.max(0,Math.min(SLIDE_OPEN_STAGES-1,index));
+ if(index>=getUnlockedThrough())return;
+ stopSlideClock();slideActive=false;slideIndex=Math.max(0,Math.min(getUnlockedThrough()-1,index));
  const stage=SLIDE_STAGES[slideIndex];slideImage=stage.image;
  slideTiles=Array.from({length:SLIDE_SIZE*SLIDE_SIZE-1},(_,i)=>i);slideTiles.push(null);
  slideMoves=stage.moves;slideSeconds=stage.time;
@@ -52,7 +62,7 @@ function renderSlideStages(){
  const rail=$("slideStages");rail.innerHTML="";
  SLIDE_STAGES.forEach((stage,index)=>{
   const card=document.createElement("button");card.type="button";
-  const locked=index>=SLIDE_OPEN_STAGES;
+  const locked=index>=getUnlockedThrough();
   card.className="slide-picture-card"+(index===slideIndex?" active":"")+(locked?" locked":"");
   card.disabled=locked;
   card.setAttribute("aria-label",locked?"Locked picture "+stage.id+": "+stage.name:"Choose picture "+stage.id+": "+stage.name);
@@ -128,14 +138,15 @@ function finishSliding(won,reason){
  $("complete").classList.remove("hidden");
  if(won){
   const used=SLIDE_STAGES[slideIndex].moves-slideMoves;setBest(SLIDE_STAGES[slideIndex].id,used);
+  unlockNextSlideStage(slideIndex);renderSlideStages();
   $("slideBest").textContent=getBest(SLIDE_STAGES[slideIndex].id);
   $("modalEyebrow").textContent="SLIDING WORLDS · PICTURE RESTORED";
   $("modalTitle").textContent="Picture restored!";
   $("resultText").textContent="You solved "+SLIDE_STAGES[slideIndex].name+" in "+used+" moves.";
-  $("modalAction").textContent=slideIndex+1<SLIDE_OPEN_STAGES?"NEXT PICTURE":"BACK TO PUZZLE WORLD";
+  $("modalAction").textContent=slideIndex+1<getUnlockedThrough()?"NEXT PICTURE":"BACK TO PUZZLE WORLD";
   $("modalAction").onclick=()=>{
    $("complete").classList.add("hidden");
-   if(slideIndex+1<SLIDE_OPEN_STAGES)openSliding(slideIndex+1);
+   if(slideIndex+1<getUnlockedThrough())openSliding(slideIndex+1);
    else showView("homeView");
   };
  }else{
