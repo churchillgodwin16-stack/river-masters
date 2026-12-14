@@ -42,6 +42,7 @@ function stopSlideClock(){clearInterval(slideClock);slideClock=null;}
 function getBest(id){try{return localStorage.getItem("puzo-sliding-best-v2-"+id)||"—";}catch{return "—";}}
 function setBest(id,moves){try{const key="puzo-sliding-best-v2-"+id,old=Number(localStorage.getItem(key)||0);if(!old||moves<old)localStorage.setItem(key,String(moves));}catch{}}
 function openSliding(index){
+ document.body.classList.remove("sliding-immersive");
  if(index>=getUnlockedThrough())return;
  stopSlideClock();slideActive=false;slideIndex=Math.max(0,Math.min(getUnlockedThrough()-1,index));
  const stage=SLIDE_STAGES[slideIndex];slideImage=stage.image;
@@ -133,6 +134,7 @@ function moveSlideTile(position){
 }
 function startSliding(){
  if(slideActive)return;
+ document.body.classList.add("sliding-immersive");
  createSlideArrangement();const stage=SLIDE_STAGES[slideIndex];
  slideMoves=stage.moves;slideSeconds=stage.time;slideActive=true;
  $("slideStart").textContent="RESTART";
@@ -149,6 +151,7 @@ function finishSliding(won,reason){
  $("complete").classList.remove("hidden");
  const resultImage=$("resultImage");
  if(won){
+  document.body.classList.remove("sliding-immersive");
   resultImage.src=slideImage;resultImage.alt="Completed picture: "+SLIDE_STAGES[slideIndex].name;resultImage.classList.remove("hidden");
   const used=SLIDE_STAGES[slideIndex].moves-slideMoves;setBest(SLIDE_STAGES[slideIndex].id,used);
   unlockNextSlideStage(slideIndex);renderSlideStages();
@@ -163,6 +166,7 @@ function finishSliding(won,reason){
    else showView("homeView");
   };
  }else{
+  document.body.classList.remove("sliding-immersive");
   $("resultImage").classList.add("hidden");$("resultImage").removeAttribute("src");
   $("modalEyebrow").textContent="SLIDING WORLDS";
   $("modalTitle").textContent=reason==="moves"?"No moves left":"Time is up";
@@ -182,7 +186,7 @@ gameRail.addEventListener("click",event=>{
  const game=card.getAttribute("data-game");if(game)launchGame(game);
 });
 $("featuredGame").addEventListener("click",()=>launchGame("sliding"));
-$("slideExit").addEventListener("click",()=>{stopSlideClock();slideActive=false;$("complete").classList.add("hidden");showView("homeView");});
+$("slideExit").addEventListener("click",()=>{document.body.classList.remove("sliding-immersive");stopSlideClock();slideActive=false;$("complete").classList.add("hidden");showView("homeView");});
 $("slideStart").addEventListener("click",()=>{
  if(slideActive){stopSlideClock();slideActive=false;}
  startSliding();
