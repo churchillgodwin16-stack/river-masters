@@ -142,8 +142,8 @@ function startSliding(){
  document.body.classList.add("sliding-immersive");
  createSlideArrangement();const stage=SLIDE_STAGES[slideIndex];
  slideMoves=stage.moves;slideSeconds=stage.time;slideActive=true;
- $("slideStart").textContent="PICTURES";
- $("slideStart").setAttribute("aria-label","Return to picture selection");
+ $("slideStart").textContent="RESTART";
+ $("slideStart").setAttribute("aria-label","Return to picture categories");
  $("slideMessage").textContent="";
  renderSlideBoard();$("slideMoves").textContent=slideMoves;$("slideTime").textContent=fmt(slideSeconds);
  stopSlideClock();
