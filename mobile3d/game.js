@@ -18,7 +18,7 @@ function resize(){if(!renderer)return;const w=$('scene').clientWidth,h=$('scene'
 function animate(){
  const elapsed=clock.getElapsedTime(),pulse=1.05+Math.sin(elapsed*3.2)*.18;
  mat.water.emissiveIntensity=pulse;
- const active=wet.size>0&&!complete;
+ const active=wet.size>0;
  flowDrops.forEach((drop,i)=>{
    drop.visible=active&&i<Math.max(1,wet.size*2);
    if(!drop.visible)return;
