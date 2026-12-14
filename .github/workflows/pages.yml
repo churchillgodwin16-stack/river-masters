@@ -1,8 +1,8 @@
-name: Deploy Echo Water to GitHub Pages
+name: Deploy Echo Water preview
 
 on:
   push:
-    branches: ["main", "echo-water-mobile-3d", "echo-water-stage-one-redesign"]
+    branches: ["echo-water-stage-one-redesign"]
   workflow_dispatch:
 
 permissions:
@@ -11,28 +11,24 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "pages"
+  group: "echo-water-preview"
   cancel-in-progress: true
 
 jobs:
   deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Check JavaScript syntax
-        run: node --check script.js
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-        with:
-          enablement: true
+      - name: Validate JavaScript
+        run: |
+          node --check script.js
+          node --check stage-one/play.js
+          node --check stage-one/engine.js
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
-      - name: Deploy
+      - name: Deploy preview
         id: deployment
         uses: actions/deploy-pages@v4
