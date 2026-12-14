@@ -72,3 +72,34 @@ background-size:173px 157px,211px 191px,239px 207px,197px 183px,263px 223px;anim
 .tile.garden-tile:before{content:"GARDEN";position:absolute;z-index:5;left:50%;top:-7px;transform:translate(-50%,-100%);padding:3px 6px;border-radius:5px;background:#f1df9b;color:#44371a;font-size:7px;font-weight:900;letter-spacing:.7px;white-space:nowrap}
 .tile.empty{opacity:.62}
 @media(max-width:480px){.how-to-play{font-size:9px;gap:4px;padding:9px 10px}.how-to-play strong{font-size:8px}}
+
+/* Living stream: keep the garden's luminous turquoise water visible during every move. */
+.board-wrap{position:relative;background:
+ radial-gradient(ellipse at 50% 100%,#1b8c78 0,transparent 43%),
+ radial-gradient(ellipse at 0 0,#557b4b66,transparent 35%),
+ linear-gradient(145deg,#49664a,#203f38 55%,#173c3c);
+ border:1px solid #b7e8b45c;box-shadow:inset 0 0 35px #071f1c99,0 12px 35px #0004}
+.board{gap:6px;padding:2px}
+.tile{border-radius:10px;border-color:#d8c18a70;background:
+ linear-gradient(145deg,#b18a56 0%,#80603d 52%,#55432f 100%);
+ box-shadow:inset 0 2px 5px #fff4c766,inset 0 -7px 9px #251d185c,0 3px 5px #061b1b}
+.tile.empty{background:linear-gradient(145deg,#34594a,#203d36 75%,#17342f);opacity:.88;border:1px solid #91b68c40}
+.tile.rock,.tile.thorn{background:linear-gradient(145deg,#718477,#3c5548)}
+.tile.channel .pipe-svg{width:88%;height:88%;filter:drop-shadow(0 2px 2px #102c25)}
+.pipe-base{stroke:#59432d;stroke-width:17}
+.pipe-water{stroke:#c4fff5;stroke-width:10;opacity:.98;stroke-dasharray:12 9;stroke-dashoffset:0}
+.pipe-core{stroke:#24d9e8;stroke-width:4;opacity:1}
+.tile.water-active{background:linear-gradient(145deg,#478c78,#285b50 75%,#17433e);box-shadow:inset 0 0 20px #3ef5df88,0 0 17px #32e8e277;border-color:#b9fff0;animation:liveWaterPulse .8s ease-in-out infinite alternate}
+.tile.water-active .pipe-water{stroke:#e0fff6;stroke-dasharray:10 7;animation:waterTravel .42s linear infinite;filter:drop-shadow(0 0 5px #51f6ff)}
+.tile.water-active .pipe-core{stroke:#37f2fa;filter:drop-shadow(0 0 4px #30eaff)}
+.tile.water-leak{box-shadow:inset 0 0 18px #40dff088,0 0 12px #38dff088}
+.tile.water-leak:after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:#cfffff;box-shadow:0 0 12px 5px #42efff;animation:leakSpark .65s ease-out infinite;pointer-events:none}
+.tile.source-tile{z-index:1}
+.tile.goal{background:radial-gradient(circle at 50% 35%,#d7eaa1,#7cae68 60%,#416c4b)}
+.tile.goal.water-active{background:radial-gradient(circle at 50% 35%,#f7f6b2,#65d9a2 65%,#227e70)}
+.tile.gold-touch:before{content:"👆";position:absolute;z-index:8;left:50%;top:-24px;transform:translateX(-50%);font-size:25px;filter:drop-shadow(0 0 5px #ffd66e);animation:goldTap .6s ease-out both;pointer-events:none}
+.tile.gold-touch{outline:2px solid #ffdc83;outline-offset:-2px}
+.how-to-play{background:linear-gradient(120deg,#174a40ed,#153b3ced);border-color:#a7e6b65c}
+@keyframes liveWaterPulse{from{filter:brightness(1)}to{filter:brightness(1.22)}}
+@keyframes leakSpark{0%{transform:scale(.45);opacity:.95}100%{transform:scale(1.7);opacity:0}}
+@keyframes goldTap{0%{opacity:0;transform:translate(-50%,10px) scale(.7)}35%{opacity:1;transform:translate(-50%,-3px) scale(1.1)}100%{opacity:0;transform:translate(-50%,-19px) scale(.9)}}
