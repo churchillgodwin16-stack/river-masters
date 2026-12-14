@@ -26,10 +26,10 @@ let selectedRebuildImage=REBUILD_IMAGES[0];
 const PROGRESS_KEY="echo-water-unlocked-stage-v1";
 let unlocked=1,rebuildUnlocked=1,stageIndex=0,state=null,seconds=0,movesLeft=0,errors=0,clock=null,previewTimer=null,studyClock=null,activeGame=false,autoGallery=null,autoGameGallery=null,artworkUrl="";
 const photoUrl=stage=>"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(PHOTO_FILES[stage.animal])+"?width=1800";
-function loadProgress(){try{unlocked=Math.max(1,Math.min(STAGES.length,Number(localStorage.getItem(PROGRESS_KEY))||1));rebuildUnlocked=REBUILD_IMAGES.length;localStorage.setItem("rebuild-stage-unlocked-v2",String(rebuildUnlocked));}catch{unlocked=1;rebuildUnlocked=REBUILD_IMAGES.length;}}
+function loadProgress(){rebuildUnlocked=REBUILD_IMAGES.length;try{unlocked=Math.max(1,Math.min(STAGES.length,Number(localStorage.getItem(PROGRESS_KEY))||1));localStorage.setItem("rebuild-stage-unlocked-v2",String(rebuildUnlocked));}catch{unlocked=1;}}
 function saveRebuildProgress(){try{localStorage.setItem("rebuild-stage-unlocked-v2",String(rebuildUnlocked));}catch{}}
 function saveProgress(){try{localStorage.setItem(PROGRESS_KEY,String(unlocked));}catch{}}
-function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.body.classList.toggle("playing",id==="gameView");window.scrollTo({top:0,behavior:"smooth"});if(id==="galleryView")startGalleryAuto();else stopGalleryAuto();if(id==="homeView")startGameGalleryAuto();else stopGameGalleryAuto();}
+function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.body.classList.toggle("playing",id==="gameView");document.body.classList.toggle("reviewing",id==="gameView"&&!document.body.classList.contains("rebuilding"));window.scrollTo({top:0,behavior:"smooth"});if(id==="galleryView")startGalleryAuto();else stopGalleryAuto();if(id==="homeView")startGameGalleryAuto();else stopGameGalleryAuto();}
 function stopTimers(){clearInterval(clock);clearInterval(studyClock);clearTimeout(previewTimer);clock=studyClock=previewTimer=null;}
 function stagePhoto(stage){return selectedRebuildImage?.url||photoUrl(stage);}
 function selectedChallenge(){return {id:selectedRebuildImage.stage,name:"STAGE "+selectedRebuildImage.stage,animal:selectedRebuildImage.name,rows:selectedRebuildImage.rows,cols:selectedRebuildImage.cols,previewSeconds:selectedRebuildImage.study,timeLimitSeconds:selectedRebuildImage.time,moveLimit:selectedRebuildImage.moves};}
@@ -37,17 +37,17 @@ function renderRebuildCollection(){
  const rail=$("rebuildCollection");if(!rail)return;rail.innerHTML="";
  REBUILD_IMAGES.forEach((item,index)=>{
   const card=document.createElement("button");card.type="button";card.className="rebuild-choice"+(selectedRebuildImage===item?" active":"");
-  card.innerHTML='<img loading="lazy" src="'+item.url+'" alt=""><span>STAGE '+String(item.stage).padStart(2,"0")+'</span>';
-  card.classList.toggle("locked",item.stage>rebuildUnlocked);
+  card.disabled=false;card.setAttribute("aria-label","Review Stage "+item.stage+" · "+item.name);
+  card.innerHTML='<img loading="lazy" src="'+item.url+'" alt=""><span>STAGE '+String(item.stage).padStart(2,"0")+'</span><small class="review-card-name">'+item.name+'</small><b class="review-card-status">'+(selectedRebuildImage===item?"SELECTED":"OPEN")+'</b>';
   card.addEventListener("click",()=>{
-   selectedRebuildImage=item;rail.querySelectorAll(".rebuild-choice").forEach((el,i)=>el.classList.toggle("active",i===index));
+   selectedRebuildImage=item;rail.querySelectorAll(".rebuild-choice").forEach((el,i)=>{el.classList.toggle("active",i===index);const status=el.querySelector(".review-card-status");if(status)status.textContent=i===index?"SELECTED":"OPEN";});
    artworkUrl=item.url;$("gameImage").src=item.url;$("gameImage").alt=item.name+" picture to rebuild";
-   $("gameStageTitle").textContent="STAGE "+String(item.stage).padStart(2,"0");$("gameStageNo").textContent=item.stage>rebuildUnlocked?"LOCKED":"STAGE "+String(item.stage).padStart(2,"0");$("stage").textContent=item.difficulty;
-   const locked=item.stage>rebuildUnlocked;$("start").disabled=locked;$("start").classList.toggle("hidden",locked);$("photoCaption").textContent="STAGE "+String(item.stage).padStart(2,"0")+" · "+item.name.toUpperCase();
+   $("gameStageTitle").textContent="STAGE "+String(item.stage).padStart(2,"0");$("gameStageNo").textContent="STAGE "+String(item.stage).padStart(2,"0");$("stage").textContent=item.difficulty;
+   $("start").disabled=false;$("start").classList.remove("hidden");$("photoCaption").textContent=item.name.toUpperCase()+" · STUDY THE IMAGE";
    resetRebuildBoard();
-   $("start").disabled=locked;$("start").classList.toggle("hidden",locked);
-   $("gameStageNo").textContent=locked?"LOCKED":"STAGE "+String(item.stage).padStart(2,"0");
-   $("message").textContent=locked?"STAGE "+item.stage+" IS LOCKED · COMPLETE STAGE "+rebuildUnlocked+" TO UNLOCK IT.":"Picture selected. Study it, then begin when you are ready.";
+   $("start").disabled=false;$("start").classList.remove("hidden");
+   $("gameStageNo").textContent="STAGE "+String(item.stage).padStart(2,"0");
+   $("message").textContent="Study the picture. Begin when you are ready.";
   });rail.append(card);
  });
 }
@@ -144,13 +144,14 @@ function openIntro(index){
 }
 function openGame(){
  document.body.classList.remove("rebuilding");
+ document.body.classList.add("reviewing");
  const stage=selectedChallenge();state=createState(stage);seconds=stage.timeLimitSeconds;movesLeft=stage.moveLimit;errors=0;activeGame=false;stopTimers();
  artworkUrl=selectedRebuildImage.url;$("gameImage").src=artworkUrl;$("gameImage").alt=selectedRebuildImage.name+" reference photograph";
  $("gameStageTitle").textContent="STAGE "+String(selectedRebuildImage.stage).padStart(2,"0");$("gameStageNo").textContent="STAGE "+String(selectedRebuildImage.stage).padStart(2,"0");
- $("stage").textContent=selectedRebuildImage.difficulty;$("start").disabled=selectedRebuildImage.stage>rebuildUnlocked;$("start").classList.toggle("hidden",selectedRebuildImage.stage>rebuildUnlocked);$("time").textContent=fmt(seconds);$("movesLeft").textContent=movesLeft;$("errors").textContent="0";
+ $("stage").textContent=selectedRebuildImage.difficulty;$("start").disabled=false;$("start").classList.remove("hidden");$("time").textContent=fmt(seconds);$("movesLeft").textContent=movesLeft;$("errors").textContent="0";
  $("photoCaption").textContent=selectedRebuildImage.name.toUpperCase()+" · STUDY THE IMAGE";
- $("start").textContent="Begin Stage "+selectedRebuildImage.stage;$("start").disabled=selectedRebuildImage.stage>rebuildUnlocked;$("start").classList.toggle("hidden",selectedRebuildImage.stage>rebuildUnlocked);
- $("phase").textContent="READY";$("message").textContent="Study your chosen picture. The challenge begins when it scatters.";
+ $("start").textContent="BEGIN STAGE "+selectedRebuildImage.stage;$("start").disabled=false;$("start").classList.remove("hidden");
+ $("phase").textContent="READY";$("message").textContent="Study the picture. Begin when you are ready.";
  $("board").classList.add("hidden");$("tray").classList.add("hidden");$("trayTitle").classList.add("hidden");
  $("board").innerHTML="";$("tray").innerHTML="";
  $("gameImage").parentElement.querySelectorAll(".shatter-layer").forEach(n=>n.remove());
@@ -342,8 +343,8 @@ function finish(won,reason){
  }
 }
 function begin(){
- if(activeGame||selectedRebuildImage.stage>rebuildUnlocked)return;
- document.body.classList.add("rebuilding");
+ if(activeGame)return;
+ document.body.classList.remove("reviewing");document.body.classList.add("rebuilding");
  stopTimers();activeGame=false;startStage(state);
  $("start").classList.add("hidden");$("phase").textContent=state.stage.previewSeconds>0?"MEMORISE":"READY";
  let remaining=state.stage.previewSeconds;
