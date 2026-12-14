@@ -178,6 +178,7 @@ function finishSliding(won,reason){
    $("complete").classList.add("hidden");
    if(slideIndex+1<getUnlockedThrough())openSliding(slideIndex+1);
    else renderFeaturedDemo();
+startGameRailMotion();
 showView("homeView");
   };
  }else{
@@ -201,21 +202,20 @@ const FEATURED_GAMES=[
 function renderFeaturedDemo(){
  const game=FEATURED_GAMES[featuredIndex],root=$("featureDemo");
  if(!root)return;
- const status=$("featureDemoStatus"),image=SLIDE_STAGES[0].image;
+ const status=$("featureDemoStatus");
+ const lion=SLIDE_STAGES[0].image;
+ const rotationImage="https://commons.wikimedia.org/wiki/Special:FilePath/Rubiks_cube.jpg?width=1200";
  $("featuredGame").dataset.game=game.key;
  $("featuredKicker").textContent=game.kicker;
  $("featuredTitle").textContent=game.name;
  $("featuredDescription").textContent=game.description;
  $("featuredGame").setAttribute("aria-label","Play featured game: "+game.name);
- status.textContent="FEATURED GAME "+(featuredIndex+1)+" OF 3 · "+game.name.toUpperCase();
- clearInterval(featuredTimer);clearTimeout(featuredTimer);
- featuredFrame=0;
+ clearInterval(featuredTimer);clearTimeout(featuredTimer);featuredFrame=0;
  if(game.key==="sliding"){
-  root.innerHTML='<div class="feature-demo-caption">STAGE 01 · THE KING</div><div class="lion-demo-scene" id="lionDemoScene"><img class="lion-demo-whole" src="'+image+'" alt="The complete Stage 1 lion picture"><div class="lion-demo-grid" id="lionDemoGrid" aria-label="The lion picture divided into nine sliding tiles"></div></div><div class="feature-demo-progress"><span id="lionDemoProgress"></span></div>';
+  root.innerHTML='<div class="feature-demo-caption">STAGE 01 · THE KING</div><div class="lion-demo-scene" id="lionDemoScene"><img class="lion-demo-whole" src="'+lion+'" alt="Complete Stage 1 lion picture"><div class="lion-demo-grid" id="lionDemoGrid"></div></div><div class="feature-demo-progress"><span id="lionDemoProgress"></span></div>';
   const scene=$("lionDemoScene"),grid=$("lionDemoGrid"),progress=$("lionDemoProgress");
-  const order=[0,1,2,3,4,5,6,7,null];
-  const blankState=[0,1,2,3,4,5,6,null,7];
-  const moves=[
+  const states=[
+   [0,1,2,3,4,5,6,7,null],
    [0,1,2,3,4,5,6,null,7],
    [0,1,2,3,4,5,6,7,null],
    [0,1,2,3,4,5,null,6,7],
@@ -224,82 +224,85 @@ function renderFeaturedDemo(){
    [0,1,2,null,3,4,5,6,7],
    [0,1,null,2,3,4,5,6,7],
    [0,null,1,2,3,4,5,6,7],
-   [null,0,1,2,3,4,5,6,7],
    [0,1,2,3,4,5,6,null,7],
-   [0,1,2,3,4,5,6,7,8]
+   [0,1,2,3,4,5,6,7,null]
   ];
-  let phase=0,moveIndex=0,tick=0;
-  function drawTiles(state,revealAll){
+  let tick=0;
+  function draw(state){
    grid.innerHTML="";
-   state.forEach((tile,position)=>{
-    const cell=document.createElement("div");
-    cell.className="lion-demo-tile"+(tile===null?" empty":"");
+   state.forEach(tile=>{
+    const el=document.createElement("div");
+    el.className="lion-demo-tile"+(tile===null?" empty":"");
     if(tile!==null){
      const row=Math.floor(tile/3),col=tile%3;
-     cell.style.backgroundImage='url("'+image+'")';
-     cell.style.backgroundSize="300% 300%";
-     cell.style.backgroundPosition=(col*50)+"% "+(row*50)+"%";
-     cell.setAttribute("aria-label","Lion picture tile "+(tile+1));
-    }else cell.setAttribute("aria-label","Empty space");
-    if(revealAll)cell.classList.add("tile-reveal");
-    grid.append(cell);
+     el.style.backgroundImage='url("'+lion+'")';
+     el.style.backgroundSize="300% 300%";
+     el.style.backgroundPosition=(col*50)+"% "+(row*50)+"%";
+    }
+    grid.append(el);
    });
   }
-  function update(){
+  function step(){
    tick++;
-   if(tick===1){
-    scene.classList.remove("is-split");
-    status.textContent="FIRST, LOOK AT THE COMPLETE LION PICTURE";
-    progress.style.width="12%";
-   }else if(tick===3){
-    scene.classList.add("is-split");
-    drawTiles(order,true);
-    status.textContent="THE PICTURE SEPARATES INTO NINE REAL IMAGE TILES";
-    progress.style.width="28%";
-   }else if(tick>=4&&tick<=14){
-    moveIndex=Math.min(moves.length-1,tick-4);
-    drawTiles(moves[moveIndex],true);
-    status.textContent=moveIndex<2?"SLIDE A NEIGHBOURING LION TILE INTO THE EMPTY SPACE":moveIndex<7?"WATCH THE LION PICTURE MOVE ACROSS THE BOARD":"KEEP SLIDING TILES TO RESTORE THE PICTURE";
-    progress.style.width=(30+moveIndex*5)+"%";
-   }else if(tick===15){
-    scene.classList.remove("is-split");
-    status.textContent="AND THE LION PICTURE IS WHOLE AGAIN";
-    progress.style.width="100%";
-   }else if(tick>=18){
-    clearInterval(featuredTimer);
-    featuredTimer=setTimeout(()=>{featuredIndex=(featuredIndex+1)%FEATURED_GAMES.length;renderFeaturedDemo();},900);
-   }
+   if(tick===1){scene.classList.remove("is-split");status.textContent="THE COMPLETE LION PICTURE";}
+   else if(tick===3){draw(states[0]);scene.classList.add("is-split");status.textContent="THE LION IMAGE DIVIDES INTO EIGHT TILES";}
+   else if(tick>=4&&tick<=14){draw(states[Math.min(states.length-1,tick-4)]);status.textContent="SLIDE A NEIGHBOURING PICTURE TILE INTO THE EMPTY SPACE";}
+   else if(tick===15){scene.classList.remove("is-split");status.textContent="THE LION PICTURE IS RESTORED";}
+   else if(tick>=18){clearInterval(featuredTimer);featuredTimer=setTimeout(nextFeatured,1200);return;}
+   progress.style.width=Math.min(100,tick/15*100)+"%";
   }
-  update();
-  featuredTimer=setInterval(update,850);
+  step();featuredTimer=setInterval(step,900);
+ }else if(game.key==="rotation"){
+  root.innerHTML='<div class="feature-demo-caption">ROTATION LAB · STAGE 01</div><div class="rotation-demo" id="rotationDemo"><div class="rotation-photo-grid" id="rotationPhotoGrid"></div><div class="rotation-demo-hint">TAP A FRAGMENT · TURN 90°</div></div><div class="feature-demo-progress"><span id="rotationDemoProgress"></span></div>';
+  const grid=$("rotationPhotoGrid"),progress=$("rotationDemoProgress");
+  const positions=[0,1,2,3,4,5,6,7,8];
+  positions.forEach((v,i)=>{const cell=document.createElement("div");cell.className="rotation-photo-tile";cell.style.backgroundImage='url("'+rotationImage+'")';cell.style.backgroundSize="300% 300%";cell.style.backgroundPosition=((v%3)*50)+"% "+(Math.floor(v/3)*50)+"%";grid.append(cell);});
+  let step=0;
+  function turn(){
+   const cells=Array.from(grid.children);cells.forEach(c=>c.classList.remove("turned"));
+   const target=cells[[1,5,7,2,4,0,8,3][step%8]];target.classList.add("turned");
+   status.textContent=step<3?"A FRAGMENT IS TURNED SIDEWAYS":step<6?"ROTATE EACH FRAGMENT 90° CLOCKWISE":"RESTORE THE FULL UPRIGHT PICTURE";
+   progress.style.width=((step+1)/10*100)+"%";step++;
+   if(step===10){cells.forEach(c=>c.classList.remove("turned"));clearInterval(featuredTimer);featuredTimer=setTimeout(nextFeatured,1200);}
+  }
+  turn();featuredTimer=setInterval(turn,850);
  }else{
-  const cells=game.key==="shape"?["●","◆","▲","◆","▲","●","▲","●","?"]:["◉","◆","▲","◈","✦","●","⬟","◇","✧"];
-  root.innerHTML='<div class="feature-demo-caption">HOW TO PLAY · '+game.name.toUpperCase()+'</div><div class="feature-demo-board" id="featureDemoBoard">'+cells.map((v,i)=>'<div class="feature-demo-tile '+(v==="?"?"empty":"")+'" data-cell="'+i+'">'+v+'</div>').join("")+'</div><div class="feature-demo-progress" id="featureDemoProgress"></div>';
-  const nodes=Array.from($("featureDemoBoard").children),progress=$("featureDemoProgress");
-  function updateOther(){
-   const step=featuredFrame%12;
-   nodes.forEach(n=>{n.classList.remove("turn","correct");n.style.transform="";});
-   if(game.key==="rotation"){
-    const target=nodes[(step*2+1)%8];target.classList.add("turn");target.style.transform="rotate(90deg) scale(.88)";
-    if(step>=8)nodes.forEach(n=>{n.classList.remove("turn");n.style.transform="";});
-   }else{
-    if(step>=7){nodes[8].textContent="◆";nodes[8].classList.add("correct");}
-    if(step>=9){nodes[8].textContent="✓";nodes[8].classList.add("correct");}
-   }
-   status.textContent=game.name.toUpperCase()+" · "+game.steps[Math.min(2,Math.floor(step/4))];
-   progress.style.width=((step+1)/12*100)+"%";
-   featuredFrame++;
+  root.innerHTML='<div class="feature-demo-caption">SHAPE LOGIC · FIND THE MISSING PIECE</div><div class="shape-demo"><div class="shape-demo-pattern" id="shapeDemoPattern"><span>●</span><span>◆</span><span>▲</span><span>◆</span><span>▲</span><span>●</span><span>▲</span><span>●</span><span class="missing" id="shapeMissing">?</span></div><div class="shape-demo-choices" id="shapeDemoChoices"><span>●</span><span>◆</span><span>▲</span><span>⬟</span></div></div><div class="feature-demo-progress"><span id="shapeDemoProgress"></span></div>';
+  const missing=$("shapeMissing"),choices=Array.from($("shapeDemoChoices").children),progress=$("shapeDemoProgress");
+  let step=0;
+  function solve(){
+   choices.forEach(c=>c.classList.remove("chosen"));choices[step%choices.length].classList.add("chosen");
+   status.textContent=step<3?"STUDY THE SHAPES AND COLOUR PATTERN":step<6?"CHOOSE THE SHAPE THAT COMPLETES THE RULE":"THE MISSING SHAPE IS REVEALED";
+   if(step>=7){missing.textContent="◆";missing.classList.add("solved");choices[1].classList.add("chosen");}
+   if(step>=9){missing.textContent="✓";}
+   progress.style.width=((step+1)/11*100)+"%";step++;
+   if(step===11){clearInterval(featuredTimer);featuredTimer=setTimeout(nextFeatured,1200);}
   }
-  updateOther();
-  featuredTimer=setInterval(()=>{
-   updateOther();
-   if(featuredFrame>=12){
-    clearInterval(featuredTimer);
-    featuredTimer=setTimeout(()=>{featuredIndex=(featuredIndex+1)%FEATURED_GAMES.length;renderFeaturedDemo();},900);
-   }
-  },850);
+  solve();featuredTimer=setInterval(solve,850);
  }
 }
+
+function startGameRailMotion(){
+ const rail=$("gameGallery");if(!rail)return;
+ let direction=1,paused=false,last=0;
+ rail.addEventListener("touchstart",()=>paused=true,{passive:true});
+ rail.addEventListener("touchend",()=>{setTimeout(()=>paused=false,1800)},{passive:true});
+ rail.addEventListener("pointerdown",()=>paused=true);
+ rail.addEventListener("pointerup",()=>{setTimeout(()=>paused=false,1800)});
+ rail.addEventListener("wheel",()=>{paused=true;setTimeout(()=>paused=false,1800)},{passive:true});
+ function drift(now){
+  if(!last)last=now;
+  if(!paused&&now-last>24){
+   const max=rail.scrollWidth-rail.clientWidth;
+   if(max>0){rail.scrollLeft+=direction*.45;if(rail.scrollLeft>=max-1)direction=-1;else if(rail.scrollLeft<=1)direction=1;}
+   last=now;
+  }
+  requestAnimationFrame(drift);
+ }
+ requestAnimationFrame(drift);
+}
+
+function nextFeatured(){featuredIndex=(featuredIndex+1)%FEATURED_GAMES.length;renderFeaturedDemo();}
 function launchGame(game){
  if(game==="sliding"){openSliding(0);return;}
  if(game==="rotation"){window.location.assign("./rotation-lab.html");return;}
