@@ -36,7 +36,9 @@ function draw(){
   document.querySelector("#sluice").disabled=!sim.pressureReady||state.cisternFill<3;
   document.querySelector("#seal").disabled=state.leakSealed;
   document.querySelector("#northBed").classList.toggle("restored",state.beds["north-bed"]);
+  document.querySelector("#northBed").querySelector("span").textContent=state.beds["north-bed"]?"Watered · plants recovering":"Dry soil · awaiting water";
   document.querySelector("#southBed").classList.toggle("restored",state.beds["south-bed"]);
+  document.querySelector("#southBed").querySelector("span").textContent=state.beds["south-bed"]?"Watered · plants recovering":"Dry soil · awaiting water";
   message.textContent=state.lastMessage;
 }
 document.querySelector("#seal").addEventListener("click",()=>{sealLeak(state);state.lastMessage="DAMAGED BRANCH SEALED. THE CISTERN CAN NOW BUILD PRESSURE.";draw();});
