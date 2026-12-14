@@ -627,6 +627,20 @@ body.sliding-immersive #slidingView{background:transparent}
 #slidingView .slide-tile{border:3px solid #dcecff88;border-radius:8px;box-shadow:0 5px 14px #0008,inset 0 0 0 1px #ffffff35}
 #slidingView .slide-empty{border:2px dashed #a8bad0!important;background:#091321!important}
 @media(max-width:600px){#slidingView .slide-reference{width:70px;height:70px;flex-basis:70px}#slidingView .slide-controls{gap:8px}#slidingView .slide-controls strong{flex:1}#slidingView .slide-board{gap:5px!important}}
+
+/* Living picture pieces: a quiet breathing light, with no tile resizing or layout movement. */
+#slidingView .slide-tile:not(.slide-empty){
+ animation:pictureTileBreath 4.8s ease-in-out infinite;
+ will-change:filter,box-shadow;
+}
+#slidingView .slide-tile:not(.slide-empty):nth-child(3n+2){animation-delay:-1.6s}
+#slidingView .slide-tile:not(.slide-empty):nth-child(3n){animation-delay:-3.2s}
+@keyframes pictureTileBreath{
+ 0%,100%{filter:brightness(1) saturate(1);box-shadow:0 5px 14px #0008,inset 0 0 0 1px #ffffff35}
+ 50%{filter:brightness(1.09) saturate(1.12);box-shadow:0 5px 17px #0009,inset 0 0 0 1px #ffffff65,0 0 13px #54d8d055}
+}
+@media(prefers-reduced-motion:reduce){#slidingView .slide-tile:not(.slide-empty){animation:none!important}}
+
 </style></head><body><main>
 <header class="top"><div class="brand"><i>✦</i>PUZZLE WORLD</div><div class="top-note">PUZZLE COLLECTION</div></header>
 <section id="homeView" class="view active">
@@ -640,7 +654,7 @@ body.sliding-immersive #slidingView{background:transparent}
 <section class="feature-section" aria-label="Featured game">
 <div class="eyebrow">FEATURED GAME</div>
 <button class="feature-showcase" id="featuredGame" data-game="sliding">
-<div class="feature-visual"><img id="featuredImage" src="https://commons.wikimedia.org/wiki/Special:FilePath/Lion_front_view_portrait.jpg?width=1400" alt="Featured Sliding Worlds picture"><div class="feature-preview-grid" id="featurePreviewGrid" aria-hidden="true"></div></div>
+<div class="feature-visual"><img id="featuredImage" src="https://images.unsplash.com/photo-1711976219702-83c9fe83b07f?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=1800" alt="Featured Sliding Worlds picture"><div class="feature-preview-grid" id="featurePreviewGrid" aria-hidden="true"></div></div>
 <div class="feature-copy"><div class="eyebrow" id="featuredKicker">SLIDING · 17 PICTURE WORLDS</div><h1 id="featuredTitle">Sliding Worlds</h1><p id="featuredDescription">Choose one of 17 picture worlds. Slide eight picture tiles around the empty space to restore the image.</p><span class="feature-cta">PLAY FEATURED GAME <b>→</b></span></div>
 </button>
 </section>
@@ -654,4 +668,4 @@ body.sliding-immersive #slidingView{background:transparent}
 </section>
 </main>
 <div class="overlay hidden" id="complete"><div class="modal"><div class="eyebrow" id="modalEyebrow">SLIDING WORLDS · COMPLETE</div><img id="resultImage" class="result-picture hidden" alt="Your completed sliding puzzle"><h2 id="modalTitle">Picture restored!</h2><p id="resultText">You restored the picture.</p><button class="primary" id="modalAction">Next picture</button></div></div>
-<script src="./play.js?v=sliding-3x3-picture-clues-20261214b"></script></body></html>
+<script src="./play.js?v=sliding-living-tiles-feature-lion-20261214c"></script></body></html>
