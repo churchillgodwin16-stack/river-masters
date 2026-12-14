@@ -676,6 +676,34 @@ body.sliding-immersive #slidingView{background:transparent}
 .feature-demo-progress span{display:block;height:100%;width:12%;background:linear-gradient(90deg,#d89a3e,#f6d58d);transition:width .5s}
 .feature-demo-status{position:absolute;left:10px;right:10px;bottom:7px;text-align:center;color:#f4d18d;font-size:7px;font-weight:950;letter-spacing:1.2px;text-shadow:0 2px 7px #000}
 @media(max-width:600px){.feature-demo{padding:8px 9px;gap:7px}.lion-demo-scene{width:min(100%,390px);height:calc(100% - 30px)}.feature-demo-caption{font-size:7px}.feature-demo-status{font-size:7px;bottom:5px}}
+
+/* Actual game-mechanic previews for all three featured games. */
+.feature-demo{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:10px;background:radial-gradient(ellipse at 50% 40%,#263b55,#0b1422 78%)}
+.feature-demo-caption{font-size:8px;letter-spacing:1.4px;font-weight:950;color:#f0c777;text-align:center}
+.feature-demo-progress{height:3px;background:#ffffff22;border-radius:4px;overflow:hidden}
+.feature-demo-progress span{display:block;height:100%;width:5%;background:linear-gradient(90deg,#d89a3e,#f6d58d);transition:width .5s}
+.lion-demo-scene{position:relative;width:min(100%,340px);height:calc(100% - 26px);min-height:125px;margin:auto;overflow:hidden;border-radius:9px;background:#07111e}
+.lion-demo-whole{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.lion-demo-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:3px;padding:3px;opacity:0;transition:opacity .45s}
+.lion-demo-scene.is-split .lion-demo-whole{opacity:0}
+.lion-demo-scene.is-split .lion-demo-grid{opacity:1}
+.lion-demo-tile{border:1px solid #ffffffa0;border-radius:3px;background-repeat:no-repeat;box-shadow:0 3px 8px #0008}
+.lion-demo-tile.empty{background:#08111d!important;border:1px dashed #b8c6d8}
+.rotation-demo{display:flex;flex-direction:column;justify-content:center;gap:7px;min-height:0;flex:1}
+.rotation-photo-grid{width:min(100%,260px);aspect-ratio:1;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:4px;border-radius:9px;background:#08111e}
+.rotation-photo-tile{border:1px solid #ffffff55;border-radius:4px;background-repeat:no-repeat;transition:transform .5s ease;box-shadow:0 3px 8px #0008}
+.rotation-photo-tile.turned{transform:rotate(90deg) scale(.83);border:2px solid #f0c777;filter:brightness(1.25)}
+.rotation-demo-hint{text-align:center;font-size:7px;letter-spacing:1.3px;color:#eac477;font-weight:900}
+.shape-demo{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:9px}
+.shape-demo-pattern{width:min(100%,230px);aspect-ratio:1;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:5px;background:#08111e;border-radius:9px}
+.shape-demo-pattern span,.shape-demo-choices span{display:grid;place-items:center;border:1px solid #ffffff28;border-radius:5px;background:linear-gradient(145deg,#263a55,#101a2a);color:#efc36e;font-size:clamp(18px,4vw,31px);text-shadow:0 4px 9px #0009}
+.shape-demo-pattern span:nth-child(3n+2){color:#7dc8c1}.shape-demo-pattern span:nth-child(3n){color:#d78d78}
+.shape-demo-pattern .missing{border:1px dashed #efc36e;color:#efc36e}
+.shape-demo-pattern .missing.solved{background:#183d39;color:#8be0b5;border-color:#8be0b5}
+.shape-demo-choices{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:min(100%,230px);margin:auto}
+.shape-demo-choices span{aspect-ratio:1;font-size:22px}
+.shape-demo-choices span.chosen{border:2px solid #f0c777;background:#35465b;transform:scale(.94)}
+@media(max-width:600px){.feature-demo{padding:8px;gap:6px}.lion-demo-scene{width:100%;height:calc(100% - 24px)}.rotation-photo-grid{width:min(100%,225px)}.shape-demo-pattern{width:min(100%,205px)}}
 </style></head><body><main>
 <header class="top"><div class="brand"><i>✦</i>PUZZLE WORLD</div><div class="top-note">PUZZLE COLLECTION</div></header>
 <section id="homeView" class="view active">
@@ -703,4 +731,4 @@ body.sliding-immersive #slidingView{background:transparent}
 </section>
 </main>
 <div class="overlay hidden" id="complete"><div class="modal"><div class="eyebrow" id="modalEyebrow">SLIDING WORLDS · COMPLETE</div><img id="resultImage" class="result-picture hidden" alt="Your completed sliding puzzle"><h2 id="modalTitle">Picture restored!</h2><p id="resultText">You restored the picture.</p><button class="primary" id="modalAction">Next picture</button></div></div>
-<script src="./play.js?v=featured-demo-visible-20261214d"></script></body></html>
+<script src="./play.js?v=real-gameplay-previews-20261214e"></script></body></html>
