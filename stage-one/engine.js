@@ -1,6 +1,6 @@
 // Echo Water — Orchard waterworks. One connected, port-matched network.
 export const DIRS=["N","E","S","W"];
-export const DELTA={N:[-1,0],E:[0,1],S:[1,0],W:[-1,0]};
+export const DELTA={N:[-1,0],E:[0,1],S:[1,0],W:[0,-1]};
 export const OPPOSITE={N:"S",E:"W",S:"N",W:"E"};
 const SHAPES={straight:["E","W"],elbow:["N","E"],tee:["N","E","W"],cross:["N","E","S","W"]};
 const key=(r,c)=>r+","+c;
@@ -32,10 +32,11 @@ function walkNetwork(s){
   const p=q.shift(),k=key(p.r,p.c);if(seen.has(k))continue;seen.add(k);
   const isTank=p.r===3&&p.c===3;
   if(isTank)cisternReached=true;
-  const cell=isTank?{shape:"cross",rotation:0,id:"cistern"}:cellAt(s,p.r,p.c);
+  const cell=isTank?{shape:"selector",rotation:0,id:"cistern"}:cellAt(s,p.r,p.c);
   if(!cell||cell.shape==="block"||cell.shape==="drain")continue;
   wet.add(cell.id);
-  for(const d of ports(cell.shape,cell.rotation)){
+  const outgoing=isTank?(s.sluiceOpen?["W",s.selector==="north"?"N":"S"]:["W"]):ports(cell.shape,cell.rotation);
+  for(const d of outgoing){
    const [dr,dc]=DELTA[d],nr=p.r+dr,nc=p.c+dc;
    if(nr<0||nc<0||nr>=7||nc>=7)continue;
    const nextTank=nr===3&&nc===3;
