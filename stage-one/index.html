@@ -271,7 +271,8 @@ body.rebuilding .game-controls{justify-content:flex-start;margin-top:8px}
 body.rebuilding .hud{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 body.rebuilding .arena{margin-top:8px}
 body.rebuilding .message{margin-top:10px}
-body.rebuilding .board.restored{gap:0!important}
+body.rebuilding .board.restored{gap:0!important;animation:rebuildReveal .75s ease-out both;filter:drop-shadow(0 0 18px #e6bd7040)}
+@keyframes rebuildReveal{0%{opacity:.72;transform:scale(.985);filter:brightness(1.5)}65%{opacity:1;transform:scale(1.008)}100%{opacity:1;transform:scale(1);filter:drop-shadow(0 0 18px #e6bd7040)}}
 </style></head><body><main>
 <header class="top"><div class="brand"><i>✦</i>PUZZLE WORLD</div><div class="top-note">PUZZLE COLLECTION</div></header>
 <section id="homeView" class="view active">
