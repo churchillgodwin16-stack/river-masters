@@ -153,3 +153,9 @@ Use restrained, polished animation. Avoid generic blinking lights, exaggerated p
 ## Release rule
 
 Keep the existing game and 3D experiment intact while the redesign is developed on its own branch. Do not replace the live main game with a concept mock-up. Do not announce completion based only on a successful GitHub Pages deployment or JavaScript syntax check. The user must be able to play the stage and experience the mechanics.
+
+## Interlocking fragment geometry and independent move limit
+
+The picture-reconstruction board now uses deterministic interlocking jigsaw outlines rather than rectangular crops. Each interior edge is generated from a shared grid-boundary seed so neighbouring pieces receive complementary tabs and sockets. The five animal stages vary tab depth and width as the grid becomes more demanding. Tray fragments and empty board positions use the same geometry, while the photograph itself remains clipped to the piece silhouette.
+
+Every attempted placement consumes one move, whether the selected fragment is correct or misplaced. Returning a placed fragment also consumes one move. The countdown timer and move budget are independent loss conditions: reaching zero on either ends the attempt. Completing the final correct placement wins the stage, including when that placement uses the final available move.
