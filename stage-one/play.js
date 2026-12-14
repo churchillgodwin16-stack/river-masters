@@ -1,23 +1,23 @@
 const $=id=>document.getElementById(id);
 
 const SLIDE_STAGES=[
- {id:1,name:"The King",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Lion_front_view_portrait.jpg?width=1600",time:240,moves:80},
- {id:2,name:"Marble Palace",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Taj_Mahal_in_March_2004.jpg?width=1600",time:240,moves:80},
- {id:3,name:"Woman Portrait",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Girl_with_a_Pearl_Earring.jpg?width=1600",time:120,moves:80},
- {id:4,name:"Chess Room",image:"https://commons.wikimedia.org/wiki/Special:FilePath/ChessSet.jpg?width=1600",time:120,moves:80},
- {id:5,name:"City at Night",image:"https://commons.wikimedia.org/wiki/Special:FilePath/New_York_City_at_night_HDR.jpg?width=1600",time:120,moves:80},
- {id:6,name:"Ocean Waves",image:"https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1600",time:150,moves:95},
- {id:7,name:"Mountain Summit",image:"https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1600",time:150,moves:95},
- {id:8,name:"Green Valley",image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1600",time:150,moves:95},
- {id:9,name:"Modern House",image:"https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=1600",time:150,moves:95},
- {id:10,name:"Woman in Light",image:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=1600",time:150,moves:95},
- {id:11,name:"Waterfall",image:"https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?w=1600",time:180,moves:110},
- {id:12,name:"Deep Forest",image:"https://images.unsplash.com/photo-1448375240586-882707db888b?w=1600",time:180,moves:110},
- {id:13,name:"Flower Garden",image:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1600",time:180,moves:110},
- {id:14,name:"Desert Dunes",image:"https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=1600",time:180,moves:110},
- {id:15,name:"City Bridge",image:"https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1600",time:180,moves:110},
- {id:16,name:"Sailing Boat",image:"https://images.unsplash.com/photo-1500534623283-312aade485b7?w=1600",time:180,moves:110},
- {id:17,name:"Snow Peaks",image:"https://images.unsplash.com/photo-1454496522488-7a8e488e8606?w=1600",time:180,moves:110}
+ {id:1,name:"The King",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Lion_front_view_portrait.jpg?width=1600",time:300,moves:100},
+ {id:2,name:"Marble Palace",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Taj_Mahal_in_March_2004.jpg?width=1600",time:300,moves:100},
+ {id:3,name:"Woman Portrait",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Girl_with_a_Pearl_Earring.jpg?width=1600",time:300,moves:100},
+ {id:4,name:"Chess Room",image:"https://commons.wikimedia.org/wiki/Special:FilePath/ChessSet.jpg?width=1600",time:300,moves:100},
+ {id:5,name:"City at Night",image:"https://commons.wikimedia.org/wiki/Special:FilePath/New_York_City_at_night_HDR.jpg?width=1600",time:300,moves:100},
+ {id:6,name:"Ocean Waves",image:"https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1600",time:300,moves:100},
+ {id:7,name:"Mountain Summit",image:"https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1600",time:300,moves:100},
+ {id:8,name:"Green Valley",image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1600",time:300,moves:100},
+ {id:9,name:"Modern House",image:"https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=1600",time:300,moves:100},
+ {id:10,name:"Woman in Light",image:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=1600",time:300,moves:100},
+ {id:11,name:"Waterfall",image:"https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?w=1600",time:300,moves:100},
+ {id:12,name:"Deep Forest",image:"https://images.unsplash.com/photo-1448375240586-882707db888b?w=1600",time:300,moves:100},
+ {id:13,name:"Flower Garden",image:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1600",time:300,moves:100},
+ {id:14,name:"Desert Dunes",image:"https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=1600",time:300,moves:100},
+ {id:15,name:"City Bridge",image:"https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1600",time:300,moves:100},
+ {id:16,name:"Sailing Boat",image:"https://images.unsplash.com/photo-1500534623283-312aade485b7?w=1600",time:300,moves:100},
+ {id:17,name:"Snow Peaks",image:"https://images.unsplash.com/photo-1454496522488-7a8e488e8606?w=1600",time:300,moves:100}
 ];
 
 let slideIndex=0,slideTiles=[],slideMoves=0,slideSeconds=0,slideClock=null,slideActive=false,slideImage="";
