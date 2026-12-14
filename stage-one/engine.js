@@ -1,9 +1,9 @@
 export const STAGES=[
  {id:1,name:"THE KING",animal:"Lion",rows:4,cols:4,previewSeconds:8,timeLimitSeconds:150,moveLimit:26},
- {id:2,name:"STRIPED SHADOW",animal:"Tiger",rows:4,cols:5,previewSeconds:7,timeLimitSeconds:180,moveLimit:32},
- {id:3,name:"GENTLE GIANT",animal:"Elephant",rows:5,cols:5,previewSeconds:6,timeLimitSeconds:210,moveLimit:40},
- {id:4,name:"NIGHT WATCH",animal:"Owl",rows:5,cols:6,previewSeconds:5,timeLimitSeconds:240,moveLimit:48},
- {id:5,name:"ARCTIC EYES",animal:"Wolf",rows:6,cols:6,previewSeconds:4,timeLimitSeconds:270,moveLimit:58}
+ {id:2,name:"MARBLE PALACE",animal:"Palace",rows:4,cols:5,previewSeconds:7,timeLimitSeconds:180,moveLimit:32},
+ {id:3,name:"PORTRAIT STUDY",animal:"Portrait",rows:5,cols:5,previewSeconds:6,timeLimitSeconds:210,moveLimit:40},
+ {id:4,name:"THE CHESS ROOM",animal:"Chess",rows:5,cols:6,previewSeconds:5,timeLimitSeconds:240,moveLimit:48},
+ {id:5,name:"CITY AT NIGHT",animal:"City",rows:6,cols:6,previewSeconds:4,timeLimitSeconds:270,moveLimit:58}
 ];
 export const STAGE_ONE=STAGES[0];
 export function createState(stage=STAGE_ONE){const count=stage.rows*stage.cols;return {stage,board:Array(count).fill(null),tray:shuffle(Array.from({length:count},(_,i)=>i)),selected:null,moves:0,started:false,complete:false,seconds:0};}
