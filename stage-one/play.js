@@ -49,7 +49,6 @@ function openSliding(index){
  slideMoves=stage.moves;slideSeconds=stage.time;
  $("slideTitle").textContent=stage.name.toUpperCase();
  $("slideStage").textContent=String(stage.id).padStart(2,"0");
- $("slidePhoto").src=stage.image;$("slidePhoto").alt=stage.name+" sliding puzzle picture";
  $("slideTime").textContent=fmt(slideSeconds);$("slideMoves").textContent=slideMoves;
  $("slideBest").textContent=getBest(stage.id);
  $("slideBoard").style.gridTemplateColumns="repeat(3,minmax(0,1fr))";
