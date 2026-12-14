@@ -455,6 +455,23 @@ body.reviewing .game-controls .secondary{background:linear-gradient(145deg,#f7f9
 .modal{max-height:calc(100dvh - 40px);overflow-y:auto}
 @media(max-width:600px){.result-picture{max-height:230px}.modal{padding:22px}}
 
+
+/* Sliding Worlds idle board: show all nine picture cells before play starts. */
+#slidingView .sliding-intro.slide-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:13px 0 8px;padding:0 2px}
+#slidingView .slide-controls strong{font-size:11px;letter-spacing:2px;color:#e9edf5}
+#slidingView .slide-controls button{min-width:116px;margin:0;padding:12px 20px}
+#slidingView .slide-board{margin:8px auto 12px}
+#slidingView .slide-tile.preview-tile{cursor:default;box-shadow:0 4px 11px #0005}
+#slidingView .slide-tile.preview-tile:disabled{opacity:1;filter:none}
+#slidingView .slide-empty{background:transparent;border:0;box-shadow:none}
+#slidingView .gallery-hint:empty{display:none}
+@media(max-width:600px){
+ #slidingView .sliding-intro.slide-controls{margin:10px 0 7px}
+ #slidingView .slide-controls strong{font-size:10px}
+ #slidingView .slide-controls button{min-width:105px;padding:11px 17px}
+ #slidingView .slide-board{width:min(100%,480px);margin:7px auto 10px}
+}
+
 </style></head><body><main>
 <header class="top"><div class="brand"><i>✦</i>PUZZLE WORLD</div><div class="top-note">PUZZLE COLLECTION</div></header>
 <section id="homeView" class="view active">
@@ -475,10 +492,10 @@ body.reviewing .game-controls .secondary{background:linear-gradient(145deg,#f7f9
 </section>
 <section id="slidingView" class="view">
 <div class="play-top"><div><div class="eyebrow">PUZZLE WORLD · SLIDING</div><div class="play-title" id="slideTitle">SLIDING WORLDS</div></div><button class="back" id="slideExit">ALL GAMES ×</button></div>
-<div class="hud"><div class="stat"><span>TIME LEFT</span><strong id="slideTime">02:00</strong></div><div class="stat"><span>MOVES LEFT</span><strong id="slideMoves">80</strong></div><div class="stat"><span>STAGE</span><strong id="slideStage">01</strong></div><div class="stat"><span>BEST</span><strong id="slideBest">—</strong></div></div>
-<div class="slide-picker-head"><strong>CHOOSE YOUR PICTURE</strong><span>17 WORLDS · SWIPE ↔</span></div><div class="gallery-shell"><div class="gallery" id="slideStages" aria-label="Choose from 17 Sliding Worlds pictures"></div></div><div class="sliding-intro"><img id="slidePhoto" alt="Wildlife puzzle picture"><div><strong>Slide. Think. Restore.</strong><p>Move a tile beside the empty space. Restore the picture.</p><button class="primary" id="slideStart">Start puzzle</button><button class="secondary" id="slideShuffle">New shuffle</button></div></div>
+<div class="hud"><div class="stat"><span>TIME LEFT</span><strong id="slideTime">04:00</strong></div><div class="stat"><span>MOVES LEFT</span><strong id="slideMoves">80</strong></div><div class="stat"><span>STAGE</span><strong id="slideStage">01</strong></div><div class="stat"><span>BEST</span><strong id="slideBest">—</strong></div></div>
+<div class="slide-picker-head"><strong>CHOOSE YOUR PICTURE</strong><span>17 WORLDS · SWIPE ↔</span></div><div class="gallery-shell"><div class="gallery" id="slideStages" aria-label="Choose from 17 Sliding Worlds pictures"></div></div><div class="sliding-intro slide-controls"><strong id="slidePrompt">SLIDE THE TILES</strong><button class="primary" id="slideStart">START</button></div>
 <div class="slide-board" id="slideBoard" aria-label="Sliding picture puzzle"></div>
-<div class="gallery-hint" id="slideMessage">Tap a tile next to the empty space.</div>
+<div class="gallery-hint" id="slideMessage" aria-live="polite"></div>
 </section>
 </main>
 <div class="overlay hidden" id="complete"><div class="modal"><div class="eyebrow" id="modalEyebrow">SLIDING WORLDS · COMPLETE</div><img id="resultImage" class="result-picture hidden" alt="Your completed sliding puzzle"><h2 id="modalTitle">Picture restored!</h2><p id="resultText">You restored the picture.</p><button class="primary" id="modalAction">Next picture</button></div></div>
