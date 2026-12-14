@@ -16,7 +16,7 @@ function showSafeWaterFallback(reason){
   stick.addEventListener('pointermove',e=>{if(drag)move(e);});
   function release(){drag=false;steer=0;knob.style.transform='translate(0,0)';}
   stick.addEventListener('pointerup',release);stick.addEventListener('pointercancel',release);
-  function hold(id,down,up){const el=document.getElementById(id);el.addEventListener('pointerdown',e=>{e.preventDefault();if(el.setPointerCapture)el.setPointerCapture(e.pointerId);el.classList.add('is-held');down();});const release=e=>{if(e)e.preventDefault();el.classList.remove('is-held');up();};el.addEventListener('pointerup',release);el.addEventListener('pointercancel',release);el.addEventListener('contextmenu',e=>e.preventDefault());}
+  function hold(id,down,up){const el=document.getElementById(id);el.addEventListener('pointerdown',e=>{e.preventDefault();if(el.setPointerCapture)el.setPointerCapture(e.pointerId);el.classList.add('is-held');down();});const release=e=>{if(e)e.preventDefault();el.classList.remove('is-held');up();};el.addEventListener('pointerup',release);el.addEventListener('pointercancel',release);el.addEventListener('lostpointercapture',release);el.addEventListener('contextmenu',e=>e.preventDefault());}
   hold('throttle',()=>throttle=1,()=>throttle=0);hold('brake',()=>brake=true,()=>brake=false);hold('boost',()=>boost=true,()=>boost=false);
   addEventListener('keydown',e=>{if(e.key==='ArrowUp')throttle=1;if(e.key==='ArrowLeft')steer=-1;if(e.key==='ArrowRight')steer=1;if(e.key==='ArrowDown')brake=true;});
   addEventListener('keyup',e=>{if(e.key==='ArrowUp')throttle=0;if(['ArrowLeft','ArrowRight'].includes(e.key))steer=0;if(e.key==='ArrowDown')brake=false;});
@@ -52,7 +52,7 @@ try {
 const canvas=document.getElementById('game'), mini=document.getElementById('minimap'), mctx=mini.getContext('2d');
 const engine=new BABYLON.Engine(canvas,true,{preserveDrawingBuffer:false,stencil:true,antialias:true});
 const scene=new BABYLON.Scene(engine); scene.clearColor=new BABYLON.Color4(.48,.72,.82,1); scene.fogMode=BABYLON.Scene.FOGMODE_EXP2;scene.fogDensity=.0018;scene.fogColor=new BABYLON.Color3(.48,.72,.82);
-const camera=new BABYLON.FollowCamera('chase',new BABYLON.Vector3(0,7,-14),scene);camera.radius=16;camera.heightOffset=5;camera.rotationOffset=180;camera.cameraAcceleration=.045;camera.maxCameraSpeed=18;camera.attachControl(canvas,true);scene.activeCamera=camera;
+const camera=new BABYLON.FollowCamera('chase',new BABYLON.Vector3(0,7,-14),scene);camera.radius=13;camera.heightOffset=4.2;camera.rotationOffset=180;camera.cameraAcceleration=.12;camera.maxCameraSpeed=10;camera.attachControl(canvas,true);scene.activeCamera=camera;
 const hemi=new BABYLON.HemisphericLight('sky',new BABYLON.Vector3(0,1,0),scene);hemi.intensity=.85;
 const sun=new BABYLON.DirectionalLight('sun',new BABYLON.Vector3(-.4,-1,.3),scene);sun.position=new BABYLON.Vector3(40,70,-30);sun.intensity=1.1;
 const waterMat=new BABYLON.StandardMaterial('water',scene);waterMat.diffuseColor=new BABYLON.Color3(.025,.32,.48);waterMat.specularColor=new BABYLON.Color3(.75,.9,1);waterMat.specularPower=100;waterMat.emissiveColor=new BABYLON.Color3(.005,.075,.12);
@@ -64,14 +64,14 @@ const earthMat=new BABYLON.StandardMaterial('river-valley-material',scene);
 earthMat.diffuseColor=new BABYLON.Color3(.19,.29,.18);
 earthMat.specularColor=new BABYLON.Color3(.04,.06,.04);
 terrain.material=earthMat;
-function riverCenterX(z){return Math.sin(z*.0038)*92+Math.sin(z*.0105)*22;}
+function riverCenterX(z){return Math.sin(z*.00115)*24+Math.sin(z*.0032)*5;}
 const leftBank=[],rightBank=[],leftShore=[],rightShore=[];
 for(let z=-1200;z<=1200;z+=12){
  const x=riverCenterX(z),bend=Math.cos(z*.0038)*.35+Math.cos(z*.0105)*.23;
- leftBank.push(new BABYLON.Vector3(x-58-bend*7,-.25,z));
- rightBank.push(new BABYLON.Vector3(x+58-bend*7,-.25,z));
- leftShore.push(new BABYLON.Vector3(x-67-bend*9,1.2,z));
- rightShore.push(new BABYLON.Vector3(x+67-bend*9,1.2,z));
+ leftBank.push(new BABYLON.Vector3(x-24-bend*2,-.25,z));
+ rightBank.push(new BABYLON.Vector3(x+24-bend*2,-.25,z));
+ leftShore.push(new BABYLON.Vector3(x-31-bend*3,1.2,z));
+ rightShore.push(new BABYLON.Vector3(x+31-bend*3,1.2,z));
 }
 const river=BABYLON.MeshBuilder.CreateRibbon('winding-river',{pathArray:[leftBank,rightBank],sideOrientation:BABYLON.Mesh.DOUBLESIDE},scene);
 river.material=waterMat;
@@ -84,7 +84,7 @@ const bankR=BABYLON.MeshBuilder.CreateRibbon('right-raised-bank',{pathArray:[rig
 for(let z=-1100;z<=1100;z+=48){
  const cx=riverCenterX(z);
  for(const side of [-1,1]){
-  const tx=cx+side*(83+Math.sin(z*.04)*8),tz=z+Math.sin(z*.07+side)*13;
+  const tx=cx+side*(40+Math.sin(z*.018)*2),tz=z+Math.sin(z*.07+side)*13;
   const trunk=BABYLON.MeshBuilder.CreateCylinder('river-tree-trunk',{height:5,diameter:.8,tessellation:7},scene);
   trunk.position.set(tx,1.7,tz);
   const bark=new BABYLON.StandardMaterial('bark-'+z+'-'+side,scene);bark.diffuseColor=new BABYLON.Color3(.25,.15,.08);trunk.material=bark;
@@ -114,7 +114,7 @@ const seatMat=new BABYLON.StandardMaterial('seat-leather',scene);seatMat.diffuse
 const parts=[hull,deck];
 function addBox(name,w,h,d,x,y,z,mat){const q=BABYLON.MeshBuilder.CreateBox(name,{width:w,height:h,depth:d},scene);q.position.set(x,y,z);q.material=mat;parts.push(q);return q;}
 function addCylinder(name,diam,height,x,y,z,mat){const q=BABYLON.MeshBuilder.CreateCylinder(name,{diameter:diam,height,tessellation:16},scene);q.position.set(x,y,z);q.material=mat;parts.push(q);return q;}
-deck.position.set(0,1.02,-.25);
+deck.position.set(0,.96,-.25);deck.scaling.set(0.88,1,0.86);
 addBox('cockpit-floor',1.48,.13,1.72,0,1.17,-.72,seatMat);
 addBox('port-seat-cushion',.58,.18,.72,-.39,1.48,-.72,seatMat);
 addBox('starboard-seat-cushion',.58,.18,.72,.39,1.48,-.72,seatMat);
@@ -144,7 +144,7 @@ document.getElementById('soundBtn').onclick=()=>{soundOn=!soundOn;document.getEl
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.getElementById('modeLabel').textContent=mode;document.getElementById('startScreen').style.display='none';startAudio();toast(mode==='MARATHON'?'Marathon voyage started':'Your voyage has begun');});
 const stick=document.getElementById('stick'),knob=stick.querySelector('.stick-knob');let dragging=false;
 function moveStick(e){const r=stick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=(e.clientX-cx),dy=(e.clientY-cy),lim=30,l=Math.hypot(dx,dy);if(l>lim){dx=dx/l*lim;dy=dy/l*lim;}knob.style.transform='translate('+dx+'px,'+dy+'px)';steer=Math.max(-1,Math.min(1,dx/lim))*.62;}
-stick.addEventListener('pointerdown',e=>{dragging=true;stick.setPointerCapture(e.pointerId);moveStick(e);});stick.addEventListener('pointermove',e=>{if(dragging)moveStick(e);});function release(){dragging=false;steer=0;knob.style.transform='translate(0,0)';}stick.addEventListener('pointerup',release);stick.addEventListener('pointercancel',release);
+stick.addEventListener('pointerdown',e=>{dragging=true;stick.setPointerCapture(e.pointerId);moveStick(e);});stick.addEventListener('pointermove',e=>{if(dragging)moveStick(e);});function release(){dragging=false;steer=0;knob.style.transform='translate(0,0)';}stick.addEventListener('pointerup',release);stick.addEventListener('pointercancel',release);stick.addEventListener('lostpointercapture',release);
 const th=document.getElementById('throttle'),br=document.getElementById('brake'),bo=document.getElementById('boost');
 function hold(el,down,up){el.addEventListener('pointerdown',e=>{e.preventDefault();if(el.setPointerCapture)el.setPointerCapture(e.pointerId);down();});const release=e=>{if(e)e.preventDefault();up();};el.addEventListener('pointerup',release);el.addEventListener('pointercancel',release);el.addEventListener('contextmenu',e=>e.preventDefault());}
 hold(th,()=>throttle=1,()=>throttle=0);hold(br,()=>braking=true,()=>braking=false);hold(bo,()=>boosting=true,()=>boosting=false);
@@ -153,15 +153,15 @@ const wakeMat=new BABYLON.StandardMaterial('wake',scene);wakeMat.diffuseColor=ne
 let waveTime=0;
 scene.onBeforeRenderObservable.add(()=>{
  const dt=Math.min(engine.getDeltaTime()/1000,.04);elapsed+=dt;waveTime+=dt;
- const accel=throttle*(boosting?62:42);speed+=accel*dt;speed-=(braking?48:2.8)*dt;speed=Math.max(0,Math.min(speed,boosting?92:72));
- const turnFactor=.42+speed/95;player.rotation.y+=steer*turnFactor*dt*1.05;
- const nextX=player.position.x+Math.sin(player.rotation.y)*speed*dt*.62;
- const nextZ=player.position.z+Math.cos(player.rotation.y)*speed*dt*.62;
+ const accel=throttle*(boosting?38:26);speed+=accel*dt;if(braking)speed-=34*dt;else if(!throttle)speed-=Math.sign(speed)*Math.min(Math.abs(speed),4*dt);speed=Math.max(-16,Math.min(speed,boosting?52:42));
+ const turnFactor=.34+Math.abs(speed)/110;player.rotation.y+=steer*turnFactor*dt*1.15*(speed<0?-1:1);
+ const nextX=player.position.x+Math.sin(player.rotation.y)*speed*dt*.58;
+ const nextZ=player.position.z+Math.cos(player.rotation.y)*speed*dt*.58;
  const riverCenter=riverCenterX(nextZ),edge=Math.abs(nextX-riverCenter);
- if(edge>49){speed=Math.min(speed,Math.max(0,18-(edge-49)*2));player.rotation.y=Math.atan2(riverCenter-nextX,1);player.position.x=riverCenter+Math.sign(nextX-riverCenter)*49;if(!player._bankHit||elapsed-player._bankHit>1.5){toast('RIVER BANK — TURN BACK');player._bankHit=elapsed;}}
+ if(edge>19){speed=0;player.rotation.y=Math.atan2(riverCenter-nextX,1);player.position.x=riverCenter+Math.sign(nextX-riverCenter)*19;if(!player._bankHit||elapsed-player._bankHit>1.5){toast('RIVER BANK — TURN BACK');player._bankHit=elapsed;}}
  else{player.position.x=nextX;player.position.z=nextZ;}
  player.position.y=Math.sin(waveTime*2.2+player.position.z*.025)*.10;player.rotation.z=-steer*Math.min(speed/80,.45)*.10;player.rotation.x=Math.sin(waveTime*1.7)*.018;
- distance+=speed*dt/3600;document.getElementById('speed').textContent=Math.round(speed*1.85);document.getElementById('distance').textContent=distance.toFixed(2);
+ distance+=speed*dt/3600;document.getElementById('speed').textContent=Math.round(Math.abs(speed)*2.05);document.getElementById('distance').textContent=distance.toFixed(2);
  const rivalSpeed=25+Math.sin(elapsed*.35)*3;rival.position.z+=rivalSpeed*dt*.42;rival.position.x=7+Math.sin(elapsed*.12)*5;rival.rotation.y=Math.sin(elapsed*.12)*.13;
  const gap=Math.round((rival.position.z-player.position.z)*2.4);document.getElementById('rivalLabel').textContent=gap>=0?'RIVAL '+gap+' m AHEAD':'RIVAL '+Math.abs(gap)+' m BEHIND';
 
@@ -173,8 +173,8 @@ function drawMap(){
  mctx.fillStyle='#20372d';mctx.fillRect(0,0,240,160);
  mctx.lineCap='round';mctx.lineJoin='round';
  function riverPath(offset=0){mctx.beginPath();for(let z=player.position.z+260;z>=player.position.z-105;z-=8){const x=120+(riverCenterX(z)-player.position.x)*.43+offset;const y=130-(z-player.position.z)*.34;if(z===player.position.z+260)mctx.moveTo(x,y);else mctx.lineTo(x,y);}}
- riverPath();mctx.strokeStyle='#8c9870';mctx.lineWidth=61;mctx.stroke();
- riverPath();mctx.strokeStyle='#167b9a';mctx.lineWidth=53;mctx.stroke();
+ riverPath();mctx.strokeStyle='#8c9870';mctx.lineWidth=27;mctx.stroke();
+ riverPath();mctx.strokeStyle='#167b9a';mctx.lineWidth=23;mctx.stroke();
  riverPath();mctx.strokeStyle='rgba(155,225,235,.24)';mctx.lineWidth=1.5;mctx.stroke();
  const ry=130-(rival.position.z-player.position.z)*.34,rx=120+(rival.position.x-player.position.x)*.43;
  mctx.fillStyle='#ff765f';mctx.beginPath();mctx.arc(rx,ry,4,0,Math.PI*2);mctx.fill();
