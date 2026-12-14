@@ -22,11 +22,16 @@ const SLIDE_STAGES=[
 
 let slideIndex=0,slideTiles=[],slideMoves=0,slideSeconds=0,slideClock=null,slideActive=false,slideImage="";
 const SLIDE_SIZE=3;
-const SLIDE_OPEN_STAGES=2;
+/* All 17 Sliding Worlds pictures are open during the full-category review. */
+const SLIDE_OPEN_STAGES=SLIDE_STAGES.length;
 const SLIDE_PROGRESS_KEY="puzo-sliding-unlocked-through-v1";
 function getUnlockedThrough(){
- try{return Math.max(SLIDE_OPEN_STAGES,Math.min(SLIDE_STAGES.length,Number(localStorage.getItem(SLIDE_PROGRESS_KEY))||SLIDE_OPEN_STAGES));}
- catch{return SLIDE_OPEN_STAGES;}
+ try{
+  const saved=Math.min(SLIDE_STAGES.length,Number(localStorage.getItem(SLIDE_PROGRESS_KEY))||0);
+  const unlocked=Math.max(SLIDE_OPEN_STAGES,saved);
+  localStorage.setItem(SLIDE_PROGRESS_KEY,String(unlocked));
+  return unlocked;
+ }catch{return SLIDE_OPEN_STAGES;}
 }
 function unlockNextSlideStage(completedIndex){
  const unlocked=getUnlockedThrough();
@@ -137,7 +142,8 @@ function startSliding(){
  document.body.classList.add("sliding-immersive");
  createSlideArrangement();const stage=SLIDE_STAGES[slideIndex];
  slideMoves=stage.moves;slideSeconds=stage.time;slideActive=true;
- $("slideStart").textContent="RESTART";
+ $("slideStart").textContent="PICTURES";
+ $("slideStart").setAttribute("aria-label","Return to picture selection");
  $("slideMessage").textContent="";
  renderSlideBoard();$("slideMoves").textContent=slideMoves;$("slideTime").textContent=fmt(slideSeconds);
  stopSlideClock();
@@ -188,7 +194,14 @@ gameRail.addEventListener("click",event=>{
 $("featuredGame").addEventListener("click",()=>launchGame("sliding"));
 $("slideExit").addEventListener("click",()=>{document.body.classList.remove("sliding-immersive");stopSlideClock();slideActive=false;$("complete").classList.add("hidden");showView("homeView");});
 $("slideStart").addEventListener("click",()=>{
- if(slideActive){stopSlideClock();slideActive=false;}
+ if(slideActive){
+  /* Leave the current puzzle and return to the picture-category rail. */
+  document.body.classList.remove("sliding-immersive");
+  stopSlideClock();slideActive=false;
+  $("complete").classList.add("hidden");
+  openSliding(slideIndex);
+  return;
+ }
  startSliding();
 });
 $("modalAction").addEventListener("click",()=>{});
