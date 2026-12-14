@@ -4,23 +4,23 @@ const $=id=>document.getElementById(id);
 const gallery=$("gallery"),board=$("board"),tray=$("tray"),message=$("message");
 const PHOTO_FILES={Lion:"Lion_front_view_portrait.jpg",Palace:"Taj_Mahal_in_March_2004.jpg",Portrait:"Girl_with_a_Pearl_Earring.jpg",Chess:"ChessSet.jpg",City:"New_York_City_at_night_HDR.jpg"};
 const REBUILD_IMAGES=[
-{name:"Lion",url:"https://commons.wikimedia.org/wiki/Special:FilePath/Lion_front_view_portrait.jpg?width=1600",difficulty:"CHALLENGING",rows:5,cols:5,time:210,moves:42,study:7},
-{name:"Marble Palace",url:"https://commons.wikimedia.org/wiki/Special:FilePath/Taj_Mahal_in_March_2004.jpg?width=1600",difficulty:"EXPERT",rows:6,cols:6,time:270,moves:58,study:5},
-{name:"Woman Portrait",url:"https://commons.wikimedia.org/wiki/Special:FilePath/Girl_with_a_Pearl_Earring.jpg?width=1600",difficulty:"CHALLENGING",rows:5,cols:5,time:210,moves:42,study:6},
-{name:"Chess Room",url:"https://commons.wikimedia.org/wiki/Special:FilePath/ChessSet.jpg?width=1600",difficulty:"EXPERT",rows:6,cols:6,time:270,moves:58,study:5},
-{name:"City at Night",url:"https://commons.wikimedia.org/wiki/Special:FilePath/New_York_City_at_night_HDR.jpg?width=1600",difficulty:"EXPERT",rows:6,cols:6,time:270,moves:58,study:5},
-{name:"Ocean Waves",url:"https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1600",difficulty:"CHALLENGING",rows:5,cols:5,time:210,moves:42,study:6},
-{name:"Mountain Summit",url:"https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1600",difficulty:"EXPERT",rows:6,cols:6,time:270,moves:58,study:5},
-{name:"Green Valley",url:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1600",difficulty:"CHALLENGING",rows:5,cols:5,time:210,moves:42,study:6},
-{name:"Modern House",url:"https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=1600",difficulty:"EXPERT",rows:6,cols:6,time:300,moves:56,study:5},
-{name:"Woman in Light",url:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=1600",difficulty:"EXPERT",rows:6,cols:6,time:270,moves:58,study:5},
-{name:"Waterfall",url:"https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?w=1600",difficulty:"CHALLENGING",rows:5,cols:5,time:210,moves:42,study:6},
-{name:"Deep Forest",url:"https://images.unsplash.com/photo-1448375240586-882707db888b?w=1600",difficulty:"EXPERT",rows:6,cols:6,time:270,moves:58,study:5},
-{name:"Flower Garden",url:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1600",difficulty:"CHALLENGING",rows:5,cols:5,time:210,moves:42,study:6},
-{name:"Desert Dunes",url:"https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=1600",difficulty:"CHALLENGING",rows:5,cols:5,time:210,moves:42,study:6},
-{name:"City Bridge",url:"https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1600",difficulty:"EXPERT",rows:6,cols:6,time:270,moves:58,study:5},
-{name:"Sailing Boat",url:"https://images.unsplash.com/photo-1500534623283-312aade485b7?w=1600",difficulty:"CHALLENGING",rows:5,cols:5,time:210,moves:42,study:6},
-{name:"Snow Peaks",url:"https://images.unsplash.com/photo-1454496522488-7a8e488e8606?w=1600",difficulty:"EXPERT",rows:6,cols:6,time:270,moves:58,study:5}
+{name:"Lion",url:"https://commons.wikimedia.org/wiki/Special:FilePath/Lion_front_view_portrait.jpg?width=1600",difficulty:"BEGINNER",rows:3,cols:3,time:180,moves:18,study:9,scatter:35},
+{name:"Marble Palace",url:"https://commons.wikimedia.org/wiki/Special:FilePath/Taj_Mahal_in_March_2004.jpg?width=1600",difficulty:"EASY",rows:4,cols:4,time:210,moves:28,study:8,scatter:55},
+{name:"Woman Portrait",url:"https://commons.wikimedia.org/wiki/Special:FilePath/Girl_with_a_Pearl_Earring.jpg?width=1600",difficulty:"EASY",rows:4,cols:4,time:210,moves:28,study:8,scatter:70},
+{name:"Chess Room",url:"https://commons.wikimedia.org/wiki/Special:FilePath/ChessSet.jpg?width=1600",difficulty:"MEDIUM",rows:4,cols:5,time:240,moves:34,study:7,scatter:85},
+{name:"City at Night",url:"https://commons.wikimedia.org/wiki/Special:FilePath/New_York_City_at_night_HDR.jpg?width=1600",difficulty:"MEDIUM",rows:5,cols:5,time:270,moves:42,study:7,scatter:100},
+{name:"Ocean Waves",url:"https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1600",difficulty:"MEDIUM",rows:5,cols:5,time:270,moves:42,study:7,scatter:115},
+{name:"Mountain Summit",url:"https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1600",difficulty:"CHALLENGING",rows:5,cols:5,time:270,moves:42,study:6,scatter:125},
+{name:"Green Valley",url:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1600",difficulty:"CHALLENGING",rows:5,cols:5,time:270,moves:42,study:6,scatter:140},
+{name:"Modern House",url:"https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=1600",difficulty:"EXPERT",rows:6,cols:6,time:330,moves:58,study:7,scatter:165},
+{name:"Woman in Light",url:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=1600",difficulty:"CHALLENGING",rows:5,cols:6,time:300,moves:48,study:6,scatter:150},
+{name:"Waterfall",url:"https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?w=1600",difficulty:"CHALLENGING",rows:5,cols:5,time:285,moves:44,study:6,scatter:135},
+{name:"Deep Forest",url:"https://images.unsplash.com/photo-1448375240586-882707db888b?w=1600",difficulty:"EXPERT",rows:6,cols:6,time:330,moves:58,study:6,scatter:170},
+{name:"Flower Garden",url:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1600",difficulty:"MEDIUM",rows:4,cols:5,time:250,moves:36,study:7,scatter:95},
+{name:"Desert Dunes",url:"https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=1600",difficulty:"CHALLENGING",rows:5,cols:5,time:285,moves:44,study:6,scatter:145},
+{name:"City Bridge",url:"https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1600",difficulty:"EXPERT",rows:6,cols:6,time:330,moves:58,study:5,scatter:180},
+{name:"Sailing Boat",url:"https://images.unsplash.com/photo-1500534623283-312aade485b7?w=1600",difficulty:"MEDIUM",rows:4,cols:5,time:250,moves:36,study:7,scatter:105},
+{name:"Snow Peaks",url:"https://images.unsplash.com/photo-1454496522488-7a8e488e8606?w=1600",difficulty:"EXPERT",rows:6,cols:6,time:330,moves:58,study:5,scatter:190}
 ];
 let selectedRebuildImage=REBUILD_IMAGES[0];
 const PROGRESS_KEY="echo-water-unlocked-stage-v1";
@@ -303,7 +303,7 @@ function render(){
  state.tray.forEach(id=>{
   const b=document.createElement("button");b.className="piece"+(state.selected===id?" selected":"");
   b.setAttribute("aria-label","Select picture fragment");b.innerHTML=art(id);b.disabled=!activeGame;
-  b.addEventListener("click",()=>{if(!activeGame)return;const emptySlot=state.board.findIndex(value=>value===null);if(emptySlot<0)return;selectPiece(state,id);const result=placePiece(state,emptySlot);if(result.ok){movesLeft--;if(result.correct){playMatchSound();message.textContent=result.complete?"Every fragment is home. The photograph is restored.":"Fragment placed in position "+(emptySlot+1)+". Choose the next fragment.";}else{errors++;seconds=Math.max(0,seconds-5);message.textContent="That fragment may not belong here. It is in position "+(emptySlot+1)+". Tap it on the board to return it, or keep building.";}afterMove();}else render();});
+  b.addEventListener("click",()=>{if(!activeGame)return;const emptySlot=state.board.findIndex(value=>value===null);if(emptySlot<0)return;selectPiece(state,id);const result=placePiece(state,emptySlot);if(result.ok){movesLeft--;if(result.correct){playMatchSound();message.textContent=result.complete?"Every fragment is home. The photograph is restored.":"Fragment placed in position "+(emptySlot+1)+". Choose the next fragment.";}else{errors++;seconds=Math.max(0,seconds-5);message.textContent="That fragment is misplaced. The board is filling; you can still return it before the final position.";}afterMove();}else render();});
   tray.append(b);
  });
  renderHud();
@@ -311,6 +311,7 @@ function render(){
 function afterMove(){
  render();
  if(state.complete){finish(true,"complete");return;}
+ if(state.board.every(value=>value!==null)){finish(false,"board");return;}
  if(movesLeft<=0){finish(false,"moves");return;}
  if(seconds<=0){finish(false,"time");}
 }
@@ -328,9 +329,9 @@ function finish(won,reason){
   $("modalAction").textContent="Choose another picture";
   $("modalAction").onclick=()=>{ $("complete").classList.add("hidden");openGame(); };
  }else{
-  const reasonText=reason==="moves"?"You ran out of moves, even though time remained.": "Time ran out before the picture was rebuilt.";
+  const reasonText=reason==="board"?"Every space on the board was filled, but some fragments were in the wrong positions.":reason==="moves"?"You ran out of moves, even though time remained.":"Time ran out before the picture was rebuilt.";
   $("modalEyebrow").textContent=selectedRebuildImage.difficulty+" · "+selectedRebuildImage.name.toUpperCase();
-  $("modalTitle").textContent=reason==="moves"?"No moves remaining.":"Time is up.";
+  $("modalTitle").textContent=reason==="board"?"Board filled — not yet correct":reason==="moves"?"No moves remaining.":"Time is up.";
   $("resultText").textContent=reasonText+" "+selectedRebuildImage.name+" is still waiting to be rebuilt. Your "+state.moves+" moves and "+fmt(seconds)+" remaining time are recorded for this attempt. Retry it or choose another picture." ;
   $("modalAction").textContent="Retry this picture";
   $("modalAction").onclick=()=>openGame();
@@ -352,7 +353,7 @@ function begin(){
   layer.className="shatter-layer";layer.style.gridTemplateColumns="repeat("+state.stage.cols+",1fr)";layer.style.gridTemplateRows="repeat("+state.stage.rows+",1fr)";
   for(let id=0;id<state.stage.rows*state.stage.cols;id++){
    const shard=document.createElement("div");shard.className="shard";shard.innerHTML=art(id);
-   shard.style.setProperty("--dx",(Math.random()*210-105)+"px");shard.style.setProperty("--dy",(Math.random()*210-105)+"px");shard.style.setProperty("--turn",(Math.random()*90-45)+"deg");shard.style.animationDelay=(Math.random()*120)+"ms";layer.append(shard);
+   const spread=selectedRebuildImage.scatter||100;shard.style.setProperty("--dx",(Math.random()*spread*2-spread)+"px");shard.style.setProperty("--dy",(Math.random()*spread*2-spread)+"px");shard.style.setProperty("--turn",(Math.random()*Math.min(150,spread)-Math.min(150,spread)/2)+"deg");shard.style.animationDelay=(Math.random()*120)+"ms";layer.append(shard);
   }
   frame.append(layer);
   setTimeout(()=>{
