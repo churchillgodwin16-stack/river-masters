@@ -712,6 +712,11 @@ body.sliding-immersive #slidingView{background:transparent}
 .shape-demo-choices span{aspect-ratio:1;font-size:22px}
 .shape-demo-choices span.chosen{border:2px solid #f0c777;background:#35465b;transform:scale(.94)}
 @media(max-width:600px){.feature-demo{padding:8px;gap:6px}.lion-demo-scene{width:100%;height:calc(100% - 24px)}.rotation-photo-grid{width:min(100%,225px)}.shape-demo-pattern{width:min(100%,205px)}}
+
+#slidingView .collection-select-wrap{display:flex;align-items:center;gap:9px;margin:12px 1px 3px;color:#dbe5f1}
+#slidingView .collection-select-wrap label{font-size:9px;letter-spacing:1.5px;font-weight:950}
+#slideCollectionSelect{min-width:0;max-width:190px;border:1px solid #ffffff45;border-radius:20px;padding:8px 30px 8px 12px;background:#17283d;color:#fff;font:800 11px system-ui;outline:none}
+#slideCollectionSelect option{background:#17283d;color:#fff}
 </style></head><body><main>
 <header class="top"><div class="brand"><i>✦</i>PUZZLE WORLD</div><div class="top-note">PUZZLE COLLECTION</div></header>
 <section id="homeView" class="view active">
@@ -733,10 +738,10 @@ body.sliding-immersive #slidingView{background:transparent}
 <section id="slidingView" class="view">
 <div class="play-top"><div><div class="eyebrow">PUZZLE WORLD · SLIDING</div><div class="play-title" id="slideTitle">SLIDING WORLDS</div></div><button class="back" id="slideExit">ALL GAMES ×</button></div>
 <div class="hud"><div class="stat"><span>TIME LEFT</span><strong id="slideTime">04:00</strong></div><div class="stat"><span>MOVES LEFT</span><strong id="slideMoves">80</strong></div><div class="stat"><span>STAGE</span><strong id="slideStage">01</strong></div><div class="stat"><span>BEST</span><strong id="slideBest">—</strong></div></div>
-<div class="slide-picker-head"><strong>CHOOSE YOUR PICTURE</strong><span>17 WORLDS · SWIPE ↔</span></div><div class="gallery-shell"><div class="gallery" id="slideStages" aria-label="Choose from 17 Sliding Worlds pictures"></div></div><div class="sliding-intro slide-controls"><strong id="slidePrompt">MATCH THE PICTURE</strong><img id="slideReference" class="slide-reference" alt="Reference picture"><button class="primary" id="slideStart">START</button></div>
+<div class="collection-select-wrap"><label for="slideCollectionSelect">CHOOSE COLLECTION</label><select id="slideCollectionSelect" aria-label="Choose Sliding Worlds collection"><option value="adults">Adults</option><option value="animals" selected>Animals</option><option value="alphabets">Alphabets</option><option value="numbers">Numbers</option><option value="fruits">Fruits</option></select></div><div class="slide-picker-head"><strong id="slidePickerTitle">CHOOSE ANIMALS STAGE</strong><span id="slidePickerCount">17 STAGES · SWIPE ↔</span></div><div class="gallery-shell"><div class="gallery" id="slideStages" aria-label="Choose from 17 Sliding Worlds pictures"></div></div><div class="sliding-intro slide-controls"><strong id="slidePrompt">MATCH THE PICTURE</strong><img id="slideReference" class="slide-reference" alt="Reference picture"><button class="primary" id="slideStart">START</button></div>
 <div class="slide-board" id="slideBoard" aria-label="Sliding picture puzzle"></div>
 <div class="gallery-hint" id="slideMessage" aria-live="polite"></div>
 </section>
 </main>
 <div class="overlay hidden" id="complete"><div class="modal"><div class="eyebrow" id="modalEyebrow">SLIDING WORLDS · COMPLETE</div><img id="resultImage" class="result-picture hidden" alt="Your completed sliding puzzle"><h2 id="modalTitle">Picture restored!</h2><p id="resultText">You restored the picture.</p><button class="primary" id="modalAction">Next picture</button></div></div>
-<script src="./play.js?v=wildlife-gallery-steady-20261215f"></script></body></html>
+<script src="./play.js?v=collections-foundation-20261215a"></script></body></html>
