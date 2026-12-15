@@ -63,9 +63,19 @@ main{width:min(560px,100%);margin:auto}
 .hidden{display:none!important}
 @media(max-width:390px){body{padding-left:9px;padding-right:9px}.arena{padding:11px 7px 9px}.board{gap:2px;padding:5px}.below{grid-template-columns:minmax(0,1fr) 94px;gap:7px}.controls{gap:5px}.controls button{padding:10px 4px}.side{padding:7px}.stat{padding:7px 3px}.stat strong{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+
+.game-reaction-layer{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden}
+.game-reaction-toast{position:absolute;left:50%;top:36%;transform:translate(-50%,-8px) scale(.88);padding:10px 17px;border:1px solid #ffffff55;border-radius:999px;background:linear-gradient(120deg,#142b48ed,#472b65ed);color:#fff;font:900 12px/1.2 system-ui,sans-serif;letter-spacing:.16em;text-align:center;box-shadow:0 0 26px #52d9ff66,0 8px 30px #0008;opacity:0;animation:gameToast 1.05s ease-out forwards;white-space:nowrap}
+.game-reaction-toast.good{background:linear-gradient(120deg,#123e49ed,#245b75ed);box-shadow:0 0 28px #48e5d488,0 8px 30px #0008}.game-reaction-toast.warn{background:linear-gradient(120deg,#552b3ded,#793b47ed);box-shadow:0 0 24px #ff718866,0 8px 30px #0008}
+.game-reaction-spark{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--spark,#8df6ff);box-shadow:0 0 8px 3px var(--spark,#8df6ff);left:var(--x);top:var(--y);animation:gameSpark .7s ease-out forwards}
+@keyframes gameToast{0%{opacity:0;transform:translate(-50%,8px) scale(.82)}16%,72%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-14px) scale(.96)}}
+@keyframes gameSpark{0%{opacity:0;transform:translate(0,0) scale(.5)}18%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(0)}}
+.game-react-shake{animation:gameReactShake .22s ease}@keyframes gameReactShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@media(prefers-reduced-motion:reduce){.game-reaction-toast,.game-reaction-spark,.game-react-shake{animation-duration:.01ms!important}}
+body{transition:background 1s ease}body[data-stage="2"]{background:radial-gradient(ellipse at 50% 18%,#164a66 0,#15233d 48%,#090e20 100%)}body[data-stage="3"]{background:radial-gradient(ellipse at 50% 18%,#53305e 0,#251d49 48%,#090e20 100%)}body[data-stage="4"]{background:radial-gradient(ellipse at 50% 18%,#5b3a24 0,#25223f 48%,#090e20 100%)}body[data-stage="5"]{background:radial-gradient(ellipse at 50% 18%,#145c58 0,#172b48 48%,#080e20 100%)}body[data-stage="6"]{background:radial-gradient(ellipse at 50% 18%,#5b2455 0,#28204c 48%,#080e20 100%)}body[data-stage="7"]{background:radial-gradient(ellipse at 50% 18%,#344e87 0,#1c2547 48%,#080e20 100%)}
 </style>
 </head>
-<body>
+<body><div class="game-reaction-layer" id="reactionLayer" aria-hidden="true"></div>
 <main>
 <header class="top"><div class="brand">✦ PUZZLE WORLD</div><a class="back" href="./index.html">← ALL GAMES</a></header>
 <section class="head"><div class="eyebrow">SPATIAL REASONING · SHAPE PLACEMENT</div><h1>FALLING BLOCKS PUZZLE</h1><p>Move and rotate sparkling gem blocks. Complete full horizontal lines before the stack reaches the top.</p></section>
@@ -112,6 +122,7 @@ function random(){if(!bag.length)bag=shuffledBag();const s=bag.pop();return {id:
 function rotate(shape){return shape[0].map((_,i)=>shape.map(row=>row[i]).reverse())}
 function valid(piece,dx=0,dy=0,shape=piece.shape){return shape.every((row,y)=>row.every((v,x)=>!v||(piece.x+x+dx>=0&&piece.x+x+dx<W&&piece.y+y+dy<H&&(piece.y+y+dy<0||!board[piece.y+y+dy][piece.x+x+dx]))))}
 function makeGem(color){const g=document.createElement("span");g.className="gem "+color;return g}
+function react(label,intensity=1,tone=620){const layer=$("reactionLayer");if(!layer)return;const toast=document.createElement("div");toast.className="game-reaction-toast good";toast.textContent=label;layer.append(toast);for(let i=0;i<Math.min(18,5+intensity*4);i++){const spark=document.createElement("i");spark.className="game-reaction-spark";spark.style.setProperty("--x",(50+(Math.random()-.5)*22)+"vw");spark.style.setProperty("--y",(36+(Math.random()-.5)*12)+"vh");spark.style.setProperty("--dx",((Math.random()-.5)*150)+"px");spark.style.setProperty("--dy",(-25-Math.random()*110)+"px");spark.style.setProperty("--spark",["#8df6ff","#ffe18b","#ff78d2","#9cff9a"][i%4]);layer.append(spark);setTimeout(()=>spark.remove(),760)}setTimeout(()=>toast.remove(),1100);try{if(navigator.vibrate)navigator.vibrate(intensity>2?[24,25,35]:18)}catch{}try{const A=window.AudioContext||window.webkitAudioContext;if(A){const c=react.audio||(react.audio=new A());c.resume();[0,0.07,0.14].slice(0,intensity>1?3:1).forEach((d,i)=>{const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=tone*(1+i*.22);g.gain.setValueAtTime(.0001,c.currentTime+d);g.gain.exponentialRampToValueAtTime(.045/(i+1),c.currentTime+d+.012);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+d+.13);o.connect(g);g.connect(c.destination);o.start(c.currentTime+d);o.stop(c.currentTime+d+.14)})}}catch{}}
 function spawn(){active={...next,x:Math.floor((W-next.shape[0].length)/2),y:0};next=random();drawNext();if(!valid(active))end()}
 function drawNext(){const el=$("next");el.innerHTML="";for(let y=0;y<4;y++)for(let x=0;x<4;x++){const slot=document.createElement("i");const hit=y<next.shape.length&&x<next.shape[y].length&&next.shape[y][x];if(hit){slot.className="on";slot.append(makeGem(next.color))}el.append(slot)}}
 function draw(){
@@ -128,15 +139,15 @@ function draw(){
 function lock(){
  active.shape.forEach((row,y)=>row.forEach((v,x)=>{if(v&&active.y+y>=0)board[active.y+y][active.x+x]=active.color}));
  const kept=board.filter(row=>row.some(v=>!v)),cleared=H-kept.length;
- if(cleared){board=Array.from({length:cleared},()=>Array(W).fill(null)).concat(kept);lines+=cleared;score+=([0,100,300,500,800][cleared]||800)*level;const nextLevel=1+Math.floor(lines/3);if(nextLevel>level){level=nextLevel;$("message").textContent="STAGE "+level+" UNLOCKED · THE GEMS ARE FALLING FASTER!"}else $("message").textContent=cleared+" GEM LINE"+(cleared===1?"":"S")+" CLEARED · WELL PLANNED!";dropEvery=Math.max(115,850-(level-1)*85);saveBest()}
+ if(cleared){board=Array.from({length:cleared},()=>Array(W).fill(null)).concat(kept);lines+=cleared;score+=([0,100,300,500,800][cleared]||800)*level;react(cleared===1?"LINE CLEARED":cleared+" LINES CLEARED",cleared,560+cleared*90);const nextLevel=1+Math.floor(lines/3);if(nextLevel>level){level=nextLevel;document.body.dataset.stage=String(Math.min(level,7));$("message").textContent="STAGE "+level+" UNLOCKED · THE GEMS ARE FALLING FASTER!";react("STAGE "+level+" · CRYSTAL SHIFT",3,760)}else $("message").textContent=cleared+" GEM LINE"+(cleared===1?"":"S")+" CLEARED · WELL PLANNED!";dropEvery=Math.max(115,850-(level-1)*85);saveBest()}
  spawn();draw();
 }
 function step(){if(!playing||paused)return;if(valid(active,0,1))active.y++;else lock();draw()}
 function loop(now){if(!playing||paused)return;if(!last)last=now;if(now-last>=dropEvery){step();last=now}if(playing&&!paused)clock=requestAnimationFrame(loop)}
 function start(){
- cancelAnimationFrame(clock);board=Array.from({length:H},()=>Array(W).fill(null));score=0;lines=0;level=1;dropEvery=850;playing=true;paused=false;last=0;bag=[];next=random();spawn();draw();$("message").textContent="Match the gems into complete horizontal lines.";$("pause").textContent="Ⅱ";clock=requestAnimationFrame(loop)
+ cancelAnimationFrame(clock);document.body.dataset.stage="1";board=Array.from({length:H},()=>Array(W).fill(null));score=0;lines=0;level=1;dropEvery=850;playing=true;paused=false;last=0;bag=[];next=random();spawn();draw();$("message").textContent="Match the gems into complete horizontal lines.";react("GEM FIELD READY",1,520);$("pause").textContent="Ⅱ";clock=requestAnimationFrame(loop)
 }
-function end(){playing=false;cancelAnimationFrame(clock);saveBest();$("result").textContent="You scored "+score+" points and cleared "+lines+" lines. Your best score is "+best()+". Try again and plan your next shapes.";$("over").classList.remove("hidden")}
+function end(){if(!playing)return;playing=false;cancelAnimationFrame(clock);react("GAME OVER",3,260);saveBest();$("result").textContent="You scored "+score+" points and cleared "+lines+" lines. Your best score is "+best()+". Try again and plan your next shapes.";$("over").classList.remove("hidden")}
 function move(dx,dy=0){if(!playing||paused)return;if(valid(active,dx,dy)){active.x+=dx;active.y+=dy;draw()}else if(dy)lock()}
 function turn(){if(!playing||paused)return;const shape=rotate(active.shape);for(const kick of [0,-1,1,-2,2])if(valid(active,kick,0,shape)){active.x+=kick;active.shape=shape;draw();return}}
 function hardDrop(){if(!playing||paused)return;let distance=0;while(valid(active,0,1)){active.y++;distance++}score+=distance*2;lock()}
