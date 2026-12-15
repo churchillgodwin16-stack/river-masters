@@ -187,7 +187,7 @@ lock=function(){
  const cleared=lines-previousLines;
  if(cleared>0){
   const reward=cleared===1?12:cleared===2?32:cleared===3?65:110;
-  PuzoRewards.award("falling","line_clear",reward,cleared>=4?"FOUR-LINE CRYSTAL BLAST":cleared===3?"TRIPLE LINE BURST":cleared===2?"DOUBLE GEM CLEAR":"LINE CLEARED","+"+reward+" REWARD POINTS");
+  PuzoRewards.dailyProgress("falling",cleared);PuzoRewards.award("falling","line_clear",reward,cleared>=4?"FOUR-LINE CRYSTAL BLAST":cleared===3?"TRIPLE LINE BURST":cleared===2?"DOUBLE GEM CLEAR":"LINE CLEARED","+"+reward+" REWARD POINTS");
   PuzoRewards.record("falling","highest-score",score,"max");
  }
  if(level>previousLevel){
