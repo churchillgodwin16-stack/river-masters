@@ -749,6 +749,24 @@ body.sliding-immersive #slidingView{background:transparent}
 .falling-mini span.falling-piece{animation:fallingJewelGlow .55s ease-in-out infinite alternate}
 @keyframes fallingJewelGlow{from{filter:brightness(1);transform:scale(.98)}to{filter:brightness(1.3);transform:scale(1.02)}}
 .word-mini{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;width:min(88%,340px);margin:auto;padding:12px;border:1px solid #d8dce3;border-radius:12px;background:#fff;box-shadow:0 12px 30px #0005}.word-mini span{display:grid;place-items:center;aspect-ratio:1;background:#fff;color:#202633;border-radius:4px;font:900 clamp(13px,3vw,20px) ui-monospace,monospace}.word-mini span.found{background:#ff8fa8;color:#182238;box-shadow:0 0 8px #ff8fa8aa}.word-mini span:nth-child(5n).found{background:#72dcca}.word-mini span:nth-child(7n).found{background:#92b9ff}
+
+/* Reference-led game artwork: Falling Block is shown as a complete jewel puzzle, not a generic grid. */
+.falling-art{grid-template-rows:repeat(6,minmax(0,1fr))!important;padding:26px 11px 10px!important;gap:3px!important;background:radial-gradient(ellipse at 50% 45%,#493252,#24172f 62%,#120d1b)!important}
+.falling-art:after{content:"FALLING BLOCKS PUZZLE";position:absolute;z-index:4;top:5px;left:0;right:0;text-align:center;color:#fff1c9;font-size:clamp(7px,1.8vw,10px);font-weight:1000;letter-spacing:1.1px;text-shadow:0 2px 0 #8d431d,0 3px 7px #000}
+.falling-art i{border-radius:5px!important}
+.falling-art i.gem{animation:fallingCardShimmer 1.6s ease-in-out infinite alternate}
+@keyframes fallingCardShimmer{from{filter:brightness(.96)}to{filter:brightness(1.22)}}
+.jigsaw-art{overflow:hidden;border-radius:13px;background:#152033}
+.jigsaw-art img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.12) contrast(1.03)}
+.jigsaw-art svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 2px 3px #000b)}
+.jigsaw-card-stamp{position:absolute;left:8px;bottom:7px;padding:4px 7px;border-radius:5px;background:#08111dcc;border:1px solid #fff7;color:#ffe4a7;font-size:7px;font-weight:1000;letter-spacing:1.2px}
+.falling-scene{display:flex!important;flex-direction:column;justify-content:center;gap:7px;min-height:100%;padding:12px 10px 15px!important;background:radial-gradient(ellipse at 50% 42%,#4b315d 0,#261a38 58%,#120e20 100%)!important}
+.falling-demo-title{position:relative;z-index:2;color:#fff1c9;font-size:clamp(11px,2.4vw,16px);font-weight:1000;letter-spacing:1px;text-align:center;text-shadow:0 2px 0 #8d431d,0 4px 9px #000,0 0 16px #ffbd4c88}
+.falling-mini{width:min(91%,340px)!important;aspect-ratio:10/7!important;grid-template-rows:repeat(7,minmax(0,1fr))!important}
+.jigsaw-mini{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:5px;width:min(76%,270px);aspect-ratio:1;margin:3px auto 10px;padding:7px;border:1px solid #e7c477aa;border-radius:12px;background:linear-gradient(145deg,#30223d,#15101f);box-shadow:0 13px 28px #000a,0 0 20px #e7bd6555}
+.jigsaw-mini span{display:block;min-width:0;min-height:0;border:2px solid #fff1c9;border-radius:7px;background-repeat:no-repeat;box-shadow:inset 0 1px 4px #fff8,0 3px 7px #0009;opacity:.42;transform:scale(.91);transition:opacity .35s,transform .35s,filter .35s}
+.jigsaw-mini span.placed{opacity:1;transform:scale(1);filter:brightness(1.12);border-color:#f7d88d;box-shadow:inset 0 1px 5px #fff9,0 0 12px #eac36c99,0 3px 7px #0009}
+@media(max-width:600px){.jigsaw-mini{width:min(75%,245px);gap:4px}.falling-demo-title{font-size:12px}}
 </style></head><body><main>
 <header class="top"><div class="brand"><i>✦</i>PUZZLE WORLD</div><div class="top-note">PUZZLE COLLECTION</div></header>
 <section id="homeView" class="view active">
@@ -758,7 +776,7 @@ body.sliding-immersive #slidingView{background:transparent}
 <button class="game-card game-card-live" data-game="falling"><span class="game-card-art falling-art" aria-label="Purple falling-block board with glowing jewel shapes"><i></i></span><strong>Falling Block Puzzle</strong><small>Move and rotate sparkling jewel shapes to complete lines.</small><span class="card-play">PLAY&nbsp; →</span></button>
 <button class="game-card" data-game="sliding"><span class="game-card-art photo-art"><img src="https://www.sony.eu/alphauniverse/assets/2020/11/petar-sabol-sony-alpha-7RM4-close-up-of-a-kingfisher-with-an-orange-breast-and-piercing-black-eyes-scaled.jpg" alt=""></span><strong>Sliding Puzzle</strong><small>Slide picture tiles into the correct order. Explore five picture collections.</small><span class="card-play">PLAY&nbsp; →</span></button>
 <button class="game-card" data-game="word"><span class="game-card-art word-art"><span>W O R D S</span><span>E A R C H</span><span>A P P L E</span><span>M A N G O</span></span><strong>Word Search Puzzle</strong><small>Trace hidden words across, down and diagonally.</small><span class="card-play">PLAY&nbsp; →</span></button>
-<button class="game-card" data-game="jigsaw"><span class="game-card-art photo-art"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tiger_close_up.jpg?width=1800" alt=""></span><strong>Jigsaw Puzzle</strong><small>Fit interlocking picture pieces into their matching shapes.</small><span class="card-play">PLAY&nbsp; →</span></button>
+<button class="game-card" data-game="jigsaw"><span class="game-card-art jigsaw-art"><img src="https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=1200&q=90" alt=""><svg viewBox="0 0 300 170" preserveAspectRatio="none" aria-hidden="true"><path d="M0 56H78 C78 38 103 38 103 56 H197 C197 38 222 38 222 56 H300 M0 113H78 C78 131 103 131 103 113 H197 C197 131 222 131 222 113 H300 M100 0V37 C82 37 82 62 100 62 V108 C82 108 82 133 100 133 V170 M200 0V37 C218 37 218 62 200 62 V108 C218 108 218 133 200 133 V170" fill="none" stroke="#fff8d9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="jigsaw-card-stamp">PICTURE ASSEMBLY</span></span><strong>Jigsaw Puzzle</strong><small>Fit interlocking picture pieces into their matching shapes.</small><span class="card-play">PLAY&nbsp; →</span></button>
 </div></div>
 <section class="feature-section" aria-label="Featured game">
 <div class="eyebrow">FEATURED GAME</div>
