@@ -1,3 +1,5 @@
+function showView(id){document.querySelectorAll(".view").forEach(view=>view.classList.toggle("active",view.id===id));window.scrollTo({top:0,behavior:"instant"});}
+function fmt(value){const n=Math.max(0,Number(value)||0);return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");}
 const $=id=>document.getElementById(id);
 let featuredTimer=null,featuredIndex=0,featuredFrame=0,featuredCollectionIndex=0;
 
@@ -195,10 +197,10 @@ showView("homeView");
 /* The Explore feature runs a complete, readable gameplay sample for each of the three games.
    It advances only after the current game's instruction and action sequence has finished. */
 const FEATURED_GAMES=[
+ {key:"falling",name:"Falling Block Puzzle",kicker:"GAMEPLAY SAMPLE · JEWEL BLOCKS",description:"Move and rotate glowing jewel shapes as they fall. Complete full lines and keep the board clear.",steps:["WATCH THE NEXT JEWEL SHAPE","MOVE AND ROTATE IT","CLEAR A COMPLETE LINE"]},
  {key:"sliding",name:"Sliding Puzzle",kicker:"GAMEPLAY SAMPLE · SLIDING PUZZLE",description:"Move neighbouring picture tiles into the empty space and rebuild the complete picture.",steps:["SLIDE A NEIGHBOURING TILE","THE EMPTY SPACE GUIDES EACH MOVE","RESTORE THE COMPLETE PICTURE"]},
- {key:"jigsaw",name:"Jigsaw Puzzle",kicker:"GAMEPLAY SAMPLE · PICTURE ASSEMBLY",description:"Pick up loose picture pieces and place each one where it belongs until the full image is restored.",steps:["PICK UP A LOOSE PIECE","MATCH IT TO ITS PLACE","ASSEMBLE THE FULL PICTURE"]},
- {key:"word",name:"Word Search Puzzle",kicker:"GAMEPLAY SAMPLE · WORD DISCOVERY",description:"Search a letter grid for hidden words placed horizontally, vertically and diagonally.",steps:["SCAN THE LETTER GRID","TRACE A HIDDEN WORD","FIND EVERY WORD IN THE LIST"]},
- {key:"falling",name:"Falling Block Puzzle",kicker:"GAMEPLAY SAMPLE · FALLING SHAPES",description:"Move and rotate falling shapes to complete horizontal lines before the stack reaches the top.",steps:["WATCH THE NEXT SHAPE","MOVE AND ROTATE IT","COMPLETE A HORIZONTAL LINE"]}
+ {key:"jigsaw",name:"Jigsaw Puzzle",kicker:"GAMEPLAY SAMPLE · PICTURE ASSEMBLY",description:"Pick up loose picture pieces and fit their interlocking edges into matching spaces.",steps:["PICK UP A SHAPED PIECE","MATCH ITS EDGES TO THE BOARD","ASSEMBLE THE FULL PICTURE"]},
+ {key:"word",name:"Word Search Puzzle",kicker:"GAMEPLAY SAMPLE · WORD DISCOVERY",description:"Trace hidden words with your finger across, down and diagonally. Found words stay highlighted.",steps:["SCAN THE LETTER GRID","TRACE A HIDDEN WORD","FIND EVERY WORD IN THE LIST"]}
 ];
 function renderFeaturedDemo(){
  const game=FEATURED_GAMES[featuredIndex],root=$("featureDemo");
