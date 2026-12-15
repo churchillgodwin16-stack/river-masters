@@ -192,7 +192,7 @@ function finishSliding(won,reason){
  }
 }
 
-/* The Explore feature runs a complete, readable gameplay sample for each of the three games.
+/* The Explore feature rotates a complete, readable gameplay sample across all four core games.
    It advances only after the current game's instruction and action sequence has finished. */
 const FEATURED_GAMES=[
  {key:"falling",name:"Falling Block Puzzle",kicker:"GAMEPLAY SAMPLE · JEWEL BLOCKS",description:"Move and rotate glowing jewel shapes as they fall. Complete full lines and keep the board clear.",steps:["WATCH THE NEXT JEWEL SHAPE","MOVE AND ROTATE IT","CLEAR A COMPLETE LINE"]},
