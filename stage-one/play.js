@@ -96,8 +96,9 @@ function createSlideArrangement(){
  // Every stage keeps the same eight picture tiles and one empty space.
  // Stage 1 is a gentle first success: only four legal slides, with ten minutes to learn.
  // Later pictures increase gradually. No reverse move is allowed immediately.
- const scrambleSteps=4+slideIndex*2;
- const minimumDisplaced=Math.min(7,2+Math.floor(slideIndex/2));
+ const stageNumber=ACTIVE_SLIDE_STAGES[slideIndex].id;
+ const scrambleSteps=4+(stageNumber-1)*2;
+ const minimumDisplaced=Math.min(7,2+Math.floor((stageNumber-1)/2));
  let best=solved;
  for(let attempt=0;attempt<100;attempt++){
   const candidate=solved.slice();let blank=count-1,previous=-1;
