@@ -284,10 +284,17 @@ function renderFeaturedDemo(){
   function step(){tick++;cells.forEach((c,i)=>c.classList.toggle("found",i<Math.min(5,tick)));status.textContent=tick<5?"LOOK FOR WORDS ACROSS, DOWN OR DIAGONALLY":"WORD FOUND · KEEP SEARCHING";progress.style.width=(Math.min(5,tick)/5*100)+"%";if(tick>=7){clearInterval(featuredTimer);featuredTimer=setTimeout(nextFeatured,1200);}}
   step();featuredTimer=setInterval(step,700);
  }else if(game.key==="falling"){
-  root.innerHTML='<div class="feature-demo-caption">FALLING BLOCK · JEWEL BOARD</div><div class="falling-scene"><div class="falling-mini" id="fallingMini"></div></div><div class="feature-demo-progress"><span id="fallingProgress"></span></div>';
-  const mini=$("fallingMini"),progress=$("fallingProgress");let tick=0;for(let i=0;i<50;i++)mini.append(document.createElement("span"));
-  function step(){tick++;const cells=Array.from(mini.children);cells.forEach((c,i)=>c.classList.toggle("filled",([40,41,42,43,44,45,46,47,48,49].includes(i))||(tick>2&&[2,7,12,17].includes(i))));status.textContent=tick<4?"MOVE AND ROTATE THE FALLING SHAPE":"A COMPLETE LINE CLEARS THE BOARD";progress.style.width=(Math.min(6,tick)/6*100)+"%";if(tick>=7){clearInterval(featuredTimer);featuredTimer=setTimeout(nextFeatured,1200);}}
-  step();featuredTimer=setInterval(step,700);
+  root.innerHTML='<div class="feature-demo-caption">FALLING BLOCK · GLOWING JEWEL FIELD</div><div class="falling-scene"><div class="falling-mini" id="fallingMini"></div></div><div class="feature-demo-progress"><span id="fallingProgress"></span></div>';
+  const mini=$("fallingMini"),progress=$("fallingProgress"),cols=10,rows=7;let tick=0;
+  const cells=[];for(let i=0;i<cols*rows;i++){const cell=document.createElement("span");mini.append(cell);cells.push(cell)}
+  const settled=[[50,"red"],[51,"cyan"],[52,"cyan"],[53,"cyan"],[56,"purple"],[57,"purple"],[58,"purple"],[59,"purple"],[60,"red"],[61,"cyan"],[62,"green"],[63,"purple"],[66,"blue"],[67,"blue"],[68,"blue"],[69,"purple"]];
+  function draw(){
+   cells.forEach(c=>c.className="");settled.forEach(([i,color])=>{cells[i].className="gem "+color});
+   const row=Math.min(3,tick%5),shape=[[row,4],[row,5],[row+1,5],[row+2,5]];
+   shape.forEach(([r,c])=>{if(r<rows){const cell=cells[r*cols+c];cell.className="gem gold falling-piece"}});
+  }
+  function step(){tick++;draw();status.textContent=tick<5?"WATCH THE SPARKLING SHAPE FALL THROUGH THE PURPLE GRID":"FIT THE JEWELS TOGETHER AND COMPLETE A LINE";progress.style.width=(Math.min(6,tick)/6*100)+"%";if(tick>=7){clearInterval(featuredTimer);featuredTimer=setTimeout(nextFeatured,1200);}}
+  draw();step();featuredTimer=setInterval(step,700);
  }else if(game.key==="rotation"){
   root.innerHTML='<div class="feature-demo-caption">ROTATION LAB · STAGE 01</div><div class="rotation-demo" id="rotationDemo"><div class="rotation-photo-grid" id="rotationPhotoGrid"></div><div class="rotation-demo-hint">TAP A FRAGMENT · TURN 90°</div></div><div class="feature-demo-progress"><span id="rotationDemoProgress"></span></div>';
   const grid=$("rotationPhotoGrid"),progress=$("rotationDemoProgress");
@@ -318,8 +325,20 @@ function renderFeaturedDemo(){
  }
 }
 
-/* Game selection stays still. Players control the horizontal rail with a deliberate finger swipe. */
-function startGameRailMotion(){}
+/* The Explore game rail moves gently on its own, and pauses whenever a player touches or swipes it. */
+let gameRailMotionTimer=null,gameRailResumeTimer=null;
+function startGameRailMotion(){
+ const rail=document.getElementById("gameGallery");if(!rail)return;
+ const pause=()=>{clearInterval(gameRailMotionTimer);clearTimeout(gameRailResumeTimer)};
+ const resume=()=>{pause();gameRailResumeTimer=setTimeout(()=>{gameRailMotionTimer=setInterval(()=>{
+  const max=rail.scrollWidth-rail.clientWidth;if(max<=8)return;
+  const next=rail.scrollLeft+rail.clientWidth*.78;
+  rail.scrollTo({left:next>=max-8?0:next,behavior:"smooth"});
+ },5500)},4200)};
+ rail.addEventListener("pointerdown",pause);rail.addEventListener("pointerup",resume);rail.addEventListener("pointercancel",resume);
+ rail.addEventListener("touchstart",pause,{passive:true});rail.addEventListener("touchend",resume,{passive:true});
+ rail.addEventListener("mouseenter",pause);rail.addEventListener("mouseleave",resume);resume();
+}
 
 function nextFeatured(){featuredIndex=(featuredIndex+1)%FEATURED_GAMES.length;renderFeaturedDemo();}
 function launchGame(game){
@@ -353,5 +372,16 @@ $("slideStart").addEventListener("click",()=>{
 });
 $("modalAction").addEventListener("click",()=>{});
 $("complete").addEventListener("click",event=>{if(event.target.id==="complete")$("complete").classList.add("hidden");});
+function renderFallingCardArt(){
+ const art=document.querySelector(".falling-art");if(!art)return;
+ const cells=Array(60).fill("");
+ const put=(r,c,color)=>{if(r>=0&&r<6&&c>=0&&c<10)cells[r*10+c]=color};
+ [[0,3,"red"],[0,4,"cyan"],[0,5,"cyan"],[0,6,"cyan"],[0,8,"purple"],[0,9,"purple"],[1,0,"red"],[1,2,"cyan"],[1,3,"cyan"],[1,7,"purple"],[1,8,"purple"],[1,9,"purple"],[2,0,"red"],[2,2,"cyan"],[2,4,"green"],[2,6,"blue"],[2,7,"blue"],[2,8,"blue"],[2,9,"purple"],[3,0,"red"],[3,1,"green"],[3,2,"green"],[3,3,"green"],[3,4,"purple"],[3,6,"blue"],[3,7,"blue"],[3,8,"blue"],[3,9,"purple"]].forEach(([r,c,color])=>put(r,c,color));
+ [[1,4],[1,5],[2,5],[3,5]].forEach(([r,c])=>put(r,c,"gold"));
+ art.innerHTML="";
+ cells.forEach(color=>{const cell=document.createElement("i");if(color)cell.className="gem "+color;art.append(cell)});
+}
 renderFeaturedDemo();
+renderFallingCardArt();
+startGameRailMotion();
 showView("homeView");
