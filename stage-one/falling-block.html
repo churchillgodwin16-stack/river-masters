@@ -73,6 +73,15 @@ main{width:min(560px,100%);margin:auto}
 .game-react-shake{animation:gameReactShake .22s ease}@keyframes gameReactShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
 @media(prefers-reduced-motion:reduce){.game-reaction-toast,.game-reaction-spark,.game-react-shake{animation-duration:.01ms!important}}
 .board.line-burst{animation:gemLineBurst .34s ease-out;box-shadow:0 0 24px #8df6ffcc,0 0 52px #55caff88}@keyframes gemLineBurst{0%{filter:brightness(1)}35%{filter:brightness(1.85) saturate(1.7)}100%{filter:brightness(1)}}
+.arena.line-hit{animation:arenaLineHit .42s ease-out}
+@keyframes arenaLineHit{0%,100%{filter:brightness(1);transform:translateX(0)}22%{filter:brightness(1.45) saturate(1.5);transform:translateX(-2px)}48%{filter:brightness(1.75) saturate(1.7);transform:translateX(2px)}72%{filter:brightness(1.18);transform:translateX(-1px)}}
+.reaction-flash{position:fixed;inset:0;z-index:9998;pointer-events:none;background:radial-gradient(ellipse at 50% 52%,#9cf7ff55,transparent 58%);animation:reactionFlash .42s ease-out forwards}
+.reaction-flash.big{background:radial-gradient(ellipse at 50% 52%,#fff2a988,#ff72e044 32%,transparent 70%);animation-duration:.62s}
+@keyframes reactionFlash{0%{opacity:0}24%{opacity:1}100%{opacity:0}}
+.stage-banner{position:fixed;z-index:10000;left:50%;top:22%;transform:translate(-50%,-12px) scale(.86);padding:13px 20px;border:1px solid #fff0a9;border-radius:14px;background:linear-gradient(135deg,#173f63f5,#5a2d70f5,#9a5a22f5);color:#fff6cf;font:1000 14px/1.25 system-ui,sans-serif;letter-spacing:.14em;text-align:center;text-shadow:0 2px 8px #000;box-shadow:0 0 32px #7deaff99,0 12px 35px #0009;opacity:0;animation:stageBanner .95s ease-out forwards}
+@keyframes stageBanner{0%{opacity:0;transform:translate(-50%,12px) scale(.78)}18%,76%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-18px) scale(1.04)}}
+@media(prefers-reduced-motion:reduce){.arena.line-hit,.reaction-flash,.stage-banner{animation-duration:.01ms!important}}
+
 body{transition:background 1s ease}body[data-stage="2"]{background:radial-gradient(ellipse at 50% 18%,#164a66 0,#15233d 48%,#090e20 100%)}body[data-stage="3"]{background:radial-gradient(ellipse at 50% 18%,#53305e 0,#251d49 48%,#090e20 100%)}body[data-stage="4"]{background:radial-gradient(ellipse at 50% 18%,#5b3a24 0,#25223f 48%,#090e20 100%)}body[data-stage="5"]{background:radial-gradient(ellipse at 50% 18%,#145c58 0,#172b48 48%,#080e20 100%)}body[data-stage="6"]{background:radial-gradient(ellipse at 50% 18%,#5b2455 0,#28204c 48%,#080e20 100%)}body[data-stage="7"]{background:radial-gradient(ellipse at 50% 18%,#344e87 0,#1c2547 48%,#080e20 100%)}
 body[data-stage="2"] .gem{filter:hue-rotate(38deg) saturate(1.25) brightness(1.12)}
 body[data-stage="3"] .gem{filter:hue-rotate(105deg) saturate(1.35) brightness(1.14)}
@@ -121,7 +130,7 @@ const SHAPES=[
  {id:"S",color:"green",matrix:[[1,1,0],[0,1,1]]},
  {id:"Z",color:"red",matrix:[[0,1,1],[1,1,0]]}
 ];
-let board,active,next,score=0,lines=0,level=1,clock=null,playing=false,paused=false,dropEvery=850,last=0,bag=[];
+let board,active,next,score=0,lines=0,level=1,combo=0,clock=null,playing=false,paused=false,dropEvery=850,last=0,bag=[];
 function best(){try{return Number(localStorage.getItem(KEY)||0)}catch{return 0}}
 function saveBest(){if(score>best()){try{localStorage.setItem(KEY,String(score))}catch{} }$("best").textContent=best()}
 function shuffledBag(){const a=SHAPES.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -129,7 +138,9 @@ function random(){if(!bag.length)bag=shuffledBag();const s=bag.pop();return {id:
 function rotate(shape){return shape[0].map((_,i)=>shape.map(row=>row[i]).reverse())}
 function valid(piece,dx=0,dy=0,shape=piece.shape){return shape.every((row,y)=>row.every((v,x)=>!v||(piece.x+x+dx>=0&&piece.x+x+dx<W&&piece.y+y+dy<H&&(piece.y+y+dy<0||!board[piece.y+y+dy][piece.x+x+dx]))))}
 function makeGem(color){const g=document.createElement("span");g.className="gem "+color;return g}
-function react(label,intensity=1,tone=620){const layer=$("reactionLayer");if(!layer)return;const toast=document.createElement("div");toast.className="game-reaction-toast good";toast.textContent=label;layer.append(toast);if(label.includes("LINE")){$("board").classList.remove("line-burst");void $("board").offsetWidth;$("board").classList.add("line-burst");setTimeout(()=>$("board").classList.remove("line-burst"),380)}for(let i=0;i<Math.min(18,5+intensity*4);i++){const spark=document.createElement("i");spark.className="game-reaction-spark";spark.style.setProperty("--x",(50+(Math.random()-.5)*22)+"vw");spark.style.setProperty("--y",(36+(Math.random()-.5)*12)+"vh");spark.style.setProperty("--dx",((Math.random()-.5)*150)+"px");spark.style.setProperty("--dy",(-25-Math.random()*110)+"px");spark.style.setProperty("--spark",["#8df6ff","#ffe18b","#ff78d2","#9cff9a"][i%4]);layer.append(spark);setTimeout(()=>spark.remove(),760)}setTimeout(()=>toast.remove(),1100);try{if(navigator.vibrate)navigator.vibrate(intensity>2?[24,25,35]:18)}catch{}try{const A=window.AudioContext||window.webkitAudioContext;if(A){const c=react.audio||(react.audio=new A());c.resume();[0,0.07,0.14].slice(0,intensity>1?3:1).forEach((d,i)=>{const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=tone*(1+i*.22);g.gain.setValueAtTime(.0001,c.currentTime+d);g.gain.exponentialRampToValueAtTime(.045/(i+1),c.currentTime+d+.012);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+d+.13);o.connect(g);g.connect(c.destination);o.start(c.currentTime+d);o.stop(c.currentTime+d+.14)})}}catch{}}
+function react(label,intensity=1,tone=620){const layer=$("reactionLayer");if(!layer)return;const toast=document.createElement("div");toast.className="game-reaction-toast good";toast.textContent=label;layer.append(toast);
+ if(label.includes("CLEAR")){const flash=document.createElement("div");flash.className="reaction-flash"+(intensity>1?" big":"");document.body.append(flash);setTimeout(()=>flash.remove(),680);const arena=document.querySelector(".arena");arena.classList.remove("line-hit");void arena.offsetWidth;arena.classList.add("line-hit");setTimeout(()=>arena.classList.remove("line-hit"),460)}
+ if(label.includes("STAGE")){const banner=document.createElement("div");banner.className="stage-banner";banner.textContent=label;document.body.append(banner);setTimeout(()=>banner.remove(),1000)}if(label.includes("LINE")){$("board").classList.remove("line-burst");void $("board").offsetWidth;$("board").classList.add("line-burst");setTimeout(()=>$("board").classList.remove("line-burst"),380)}for(let i=0;i<Math.min(18,5+intensity*4);i++){const spark=document.createElement("i");spark.className="game-reaction-spark";spark.style.setProperty("--x",(50+(Math.random()-.5)*22)+"vw");spark.style.setProperty("--y",(36+(Math.random()-.5)*12)+"vh");spark.style.setProperty("--dx",((Math.random()-.5)*150)+"px");spark.style.setProperty("--dy",(-25-Math.random()*110)+"px");spark.style.setProperty("--spark",["#8df6ff","#ffe18b","#ff78d2","#9cff9a"][i%4]);layer.append(spark);setTimeout(()=>spark.remove(),760)}setTimeout(()=>toast.remove(),1100);try{if(navigator.vibrate)navigator.vibrate(intensity>2?[24,25,35]:18)}catch{}try{const A=window.AudioContext||window.webkitAudioContext;if(A){const c=react.audio||(react.audio=new A());c.resume();[0,0.07,0.14].slice(0,intensity>1?3:1).forEach((d,i)=>{const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=tone*(1+i*.22);g.gain.setValueAtTime(.0001,c.currentTime+d);g.gain.exponentialRampToValueAtTime(.045/(i+1),c.currentTime+d+.012);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+d+.13);o.connect(g);g.connect(c.destination);o.start(c.currentTime+d);o.stop(c.currentTime+d+.14)})}}catch{}}
 function spawn(){active={...next,x:Math.floor((W-next.shape[0].length)/2),y:0};next=random();drawNext();if(!valid(active))end()}
 function drawNext(){const el=$("next");el.innerHTML="";for(let y=0;y<4;y++)for(let x=0;x<4;x++){const slot=document.createElement("i");const hit=y<next.shape.length&&x<next.shape[y].length&&next.shape[y][x];if(hit){slot.className="on";slot.append(makeGem(next.color))}el.append(slot)}}
 function draw(){
@@ -146,15 +157,27 @@ function draw(){
 function lock(){
  active.shape.forEach((row,y)=>row.forEach((v,x)=>{if(v&&active.y+y>=0)board[active.y+y][active.x+x]=active.color}));
  const kept=board.filter(row=>row.some(v=>!v)),cleared=H-kept.length;
- if(cleared){board=Array.from({length:cleared},()=>Array(W).fill(null)).concat(kept);lines+=cleared;score+=([0,100,300,500,800][cleared]||800)*level;react(cleared===1?"LINE CLEARED":cleared+" LINES CLEARED",cleared,560+cleared*90);const nextLevel=1+Math.floor(lines/3);if(nextLevel>level){level=nextLevel;document.body.dataset.stage=String(Math.min(level,7));$("message").textContent="STAGE "+level+" UNLOCKED · THE GEMS ARE FALLING FASTER!";react("STAGE "+level+" · CRYSTAL SHIFT",3,760)}else $("message").textContent=cleared+" GEM LINE"+(cleared===1?"":"S")+" CLEARED · WELL PLANNED!";dropEvery=Math.max(115,850-(level-1)*85);saveBest()}
+ if(cleared){
+  board=Array.from({length:cleared},()=>Array(W).fill(null)).concat(kept);
+  lines+=cleared;combo++;
+  const base=([0,100,300,500,800][cleared]||800)*level;
+  const comboBonus=combo>1?(combo-1)*75*level:0;
+  score+=base+comboBonus;
+  const clearLabel=cleared>=4?"FOUR-LINE CRYSTAL BLAST!":cleared===3?"TRIPLE LINE BURST!":cleared===2?"DOUBLE GEM CLEAR!":"LINE CLEARED!";
+  react(clearLabel,cleared+(combo>1?1:0),560+cleared*100);
+  $("message").textContent=(combo>1?"✦ "+combo+" CLEAR STREAK · +"+comboBonus+" BONUS ✦  ":"")+cleared+" LINE"+(cleared===1?"":"S")+" CLEARED · +"+(base+comboBonus)+" POINTS";
+  const nextLevel=1+Math.floor(lines/3);
+  if(nextLevel>level){level=nextLevel;document.body.dataset.stage=String(Math.min(level,7));$("message").textContent="STAGE "+level+" UNLOCKED · CRYSTAL FIELD EVOLVED!";react("✦ STAGE "+level+" · CRYSTAL EVOLUTION ✦",3,760)}
+  dropEvery=Math.max(115,850-(level-1)*85);saveBest()
+ }else{combo=0}
  spawn();draw();
 }
 function step(){if(!playing||paused)return;if(valid(active,0,1))active.y++;else lock();draw()}
 function loop(now){if(!playing||paused)return;if(!last)last=now;if(now-last>=dropEvery){step();last=now}if(playing&&!paused)clock=requestAnimationFrame(loop)}
 function start(){
- cancelAnimationFrame(clock);document.body.dataset.stage="1";board=Array.from({length:H},()=>Array(W).fill(null));score=0;lines=0;level=1;dropEvery=850;playing=true;paused=false;last=0;bag=[];next=random();spawn();draw();$("message").textContent="Match the gems into complete horizontal lines.";react("GEM FIELD READY",1,520);$("pause").textContent="Ⅱ";clock=requestAnimationFrame(loop)
+ cancelAnimationFrame(clock);document.body.dataset.stage="1";board=Array.from({length:H},()=>Array(W).fill(null));score=0;lines=0;level=1;combo=0;dropEvery=850;playing=true;paused=false;last=0;bag=[];next=random();spawn();draw();$("message").textContent="Match the gems into complete horizontal lines.";react("GEM FIELD READY",1,520);$("pause").textContent="Ⅱ";clock=requestAnimationFrame(loop)
 }
-function end(){if(!playing)return;playing=false;cancelAnimationFrame(clock);react("GAME OVER",3,260);saveBest();$("result").textContent="You scored "+score+" points and cleared "+lines+" lines. Your best score is "+best()+". Try again and plan your next shapes.";$("over").classList.remove("hidden")}
+function end(){if(!playing)return;playing=false;cancelAnimationFrame(clock);react("GAME OVER",3,260);if(lines>=10)react("CRYSTAL MASTER · "+lines+" LINES",3,880);saveBest();$("result").textContent="You scored "+score+" points and cleared "+lines+" lines. Your best score is "+best()+". Try again and plan your next shapes.";$("over").classList.remove("hidden")}
 function move(dx,dy=0){if(!playing||paused)return;if(valid(active,dx,dy)){active.x+=dx;active.y+=dy;draw()}else if(dy)lock()}
 function turn(){if(!playing||paused)return;const shape=rotate(active.shape);for(const kick of [0,-1,1,-2,2])if(valid(active,kick,0,shape)){active.x+=kick;active.shape=shape;draw();return}}
 function hardDrop(){if(!playing||paused)return;let distance=0;while(valid(active,0,1)){active.y++;distance++}score+=distance*2;lock()}
