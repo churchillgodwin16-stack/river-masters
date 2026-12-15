@@ -65,7 +65,7 @@ h1{font-size:clamp(30px,6vw,45px);line-height:1;margin:7px 0 9px;letter-spacing:
 <body>
 <main>
 <header class="top"><div class="brand"><b>✦</b> PUZZLE WORLD</div><a class="back" href="./index.html">← ALL GAMES</a></header>
-<section class="head"><div><div class="eyebrow">CATEGORY 02 · ROTATION LAB</div><h1>Turn it. Restore it.</h1><p>Every picture is divided into fragments. Turn each fragment until the whole image is facing the right way.</p></div><div class="stage-name" id="stageName">STAGE 01</div></section>
+<section class="head"><div><div class="eyebrow">CATEGORY 05 · ROTATION LAB</div><h1>Turn it. Restore it.</h1><p>Every picture is divided into fragments. Turn each fragment until the whole image is facing the right way.</p></div><div class="stage-name" id="stageName">STAGE 01</div></section>
 <nav class="stagebar" id="stages" aria-label="Rotation Lab stages"></nav>
 <section class="brief">
 <div><div class="eyebrow" id="stageType">THE FIRST ALIGNMENT</div><h2 id="stageTitle">A picture in pieces</h2><p id="stageDescription">Study the complete picture. When you start, the fragments will turn in different directions. Bring every piece back upright.</p></div>
@@ -83,86 +83,27 @@ h1{font-size:clamp(30px,6vw,45px);line-height:1;margin:7px 0 9px;letter-spacing:
 <div class="how"><strong>HOW TO PLAY</strong><br>Tap any picture fragment to turn it 90° clockwise. Keep turning fragments until every part is upright and the full picture is restored. Every tap uses one rotation.</div>
 </main>
 <div class="overlay hidden" id="result"><div class="modal"><div class="eyebrow" id="resultTag">ROTATION LAB · COMPLETE</div><h2 id="resultTitle">Picture restored!</h2><p id="resultText"></p><button class="btn primary" id="next">CONTINUE</button></div></div>
-<script>
-const stages=[
- {name:"Colour Cube",type:"LEARN THE TURN",title:"A picture in pieces",description:"Start with a 3 × 3 picture. Each fragment turns independently. Find the right orientation for every piece.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Rubiks_cube.jpg?width=1200",size:3,time:150},
- {name:"Marble Palace",type:"MORE FRAGMENTS",title:"Keep the whole image in mind",description:"The same simple turn now has more pieces to solve. Watch the edges and details to work out each fragment's correct direction.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Taj_Mahal_in_March_2004.jpg?width=1200",size:4,time:180},
- {name:"City Lights",type:"A LARGER ROTATION FIELD",title:"More pieces. More decisions.",description:"A 4 × 4 board increases the number of fragments. Work across the picture carefully and avoid wasting rotations.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/New_York_City_at_night_HDR.jpg?width=1200",size:4,time:210},
- {name:"The Chessboard",type:"PRECISION ROUND",title:"Read the details",description:"Another 4 × 4 challenge with a detailed image. Use lines, shapes and neighbouring edges to recognise each fragment's correct orientation.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/ChessSet.jpg?width=1200",size:4,time:240},
- {name:"Great Wave",type:"MASTER ALIGNMENT",title:"The full rotation test",description:"The largest board in this first Rotation Lab set. Align all 25 fragments before your time or rotation allowance runs out.",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Great_Wave_off_Kanagawa2.jpg?width=1200",size:5,time:270}
+<script>const stages=[
+{name:"First Light",type:"LEARN THE TURN",title:"Read the picture in fragments",description:"A 3 × 3 image. Each tile has turned in place. Work out the clockwise turns needed to restore the picture.",image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85",size:3,time:180},
+{name:"Colour Garden",type:"FOLLOW THE DETAILS",title:"Use colour and edge clues",description:"Nine fragments become sixteen. Follow lines, colour changes and neighbouring details to identify each tile's orientation.",image:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1200&q=85",size:4,time:210},
+{name:"Marble City",type:"MORE FRAGMENTS",title:"A larger field of turns",description:"A 4 × 4 picture with a tighter move allowance. Plan your turns and use the reference image to check small details.",image:"https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1200&q=85",size:4,time:230},
+{name:"Wild Patterns",type:"PATTERN RECOGNITION",title:"Look beyond the obvious",description:"Some fragments contain similar colours. Compare edges, repeated lines and the direction of details before turning.",image:"https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1200&q=85",size:5,time:250},
+{name:"Ocean Geometry",type:"PRECISION ROUND",title:"Twenty-five pieces to align",description:"The 5 × 5 board rewards careful observation. The move allowance includes a fair margin for corrections.",image:"https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=85",size:5,time:270},
+{name:"Golden Hour",type:"ADVANCED ALIGNMENT",title:"A wider rotation challenge",description:"Thirty-six fragments. Keep track of which pieces you have already corrected while scanning the whole picture.",image:"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1200&q=85",size:6,time:300},
+{name:"Crystal Lines",type:"EXPERT ROUND",title:"Precision across the board",description:"The image contains many similar details. Work systematically from clear edges toward the harder central fragments.",image:"https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=85",size:6,time:330},
+{name:"Master Mosaic",type:"ROTATION MASTER",title:"The complete alignment test",description:"Forty-nine fragments. Restore every tile before time runs out, using as few extra turns as possible.",image:"https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=85",size:7,time:360}
 ];
-const $=id=>document.getElementById(id),KEY="puzo-rotation-unlocked-v1";
+const $=id=>document.getElementById(id),KEY="puzo-rotation-unlocked-v2";
 let unlocked=1,index=0,turns=[],moves=0,movesAtStart=0,seconds=0,timer=null,active=false;
 function fmt(n){return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")}
-function load(){try{unlocked=Math.max(1,Math.min(stages.length,+localStorage.getItem(KEY)||1))}catch{unlocked=1}}
+function load(){try{unlocked=Math.max(1,Math.min(stages.length,+localStorage.getItem(KEY)||+localStorage.getItem("puzo-rotation-unlocked-v1")||1))}catch{unlocked=1}}
 function save(){try{localStorage.setItem(KEY,String(unlocked))}catch{}}
-function renderStages(){
- $("stages").innerHTML="";
- stages.forEach((s,i)=>{
-  const b=document.createElement("button");b.className="stage"+(i===index?" active":"");b.disabled=i>=unlocked;
-  const top=document.createElement("strong");top.textContent="STAGE 0"+(i+1);
-  const name=document.createElement("span");name.textContent=i<unlocked?s.name:"LOCKED";
-  b.append(top,name);b.onclick=()=>setup(i);$("stages").append(b);
- });
-}
-function setup(i){
- clearInterval(timer);timer=null;active=false;index=i;const s=stages[index];
- turns=Array(s.size*s.size).fill(0);moves=0;seconds=s.time;
- $("stageName").textContent="STAGE 0"+(i+1);$("stageNo").textContent="0"+(i+1)+" / 05";
- $("stageType").textContent=s.type;$("stageTitle").textContent=s.title;$("stageDescription").textContent=s.description;
- $("reference").src=s.image;$("time").textContent=fmt(seconds);$("moves").textContent="—";
- $("boardInfo").textContent=s.size+" × "+s.size+" FRAGMENTS";
- $("message").textContent="Study the complete picture, then press START CHALLENGE.";
- $("start").textContent="START CHALLENGE";$("start").disabled=false;
- $("result").classList.add("hidden");renderStages();render();
-}
-function render(){
- const s=stages[index],root=$("board");root.innerHTML="";root.style.gridTemplateColumns="repeat("+s.size+",minmax(0,1fr))";
- turns.forEach((turn,i)=>{
-  const row=Math.floor(i/s.size),col=i%s.size;
-  const b=document.createElement("button");b.className="cell"+(turn===0?" correct":"");b.type="button";
-  b.disabled=!active;b.setAttribute("aria-label","Fragment "+(i+1)+(turn===0?", upright":", turned"));
-  const part=document.createElement("span");part.className="fragment";
-  part.style.backgroundImage='url("'+s.image+'")';
-  part.style.backgroundSize=(s.size*100)+"% "+(s.size*100)+"%";
-  const x=s.size===1?0:col/(s.size-1)*100,y=s.size===1?0:row/(s.size-1)*100;
-  part.style.backgroundPosition=x+"% "+y+"%";part.style.transform="rotate("+(turn*90)+"deg)";
-  b.append(part);b.onclick=()=>rotate(i);root.append(b);
- });
-}
-function start(){
- if(active)return;clearInterval(timer);const s=stages[index];
- turns=turns.map(()=>1+Math.floor(Math.random()*3));
- const minimum=turns.reduce((sum,t)=>sum+Math.min(t,4-t),0);
- moves=minimum+Math.max(6,Math.ceil(minimum*.35));movesAtStart=moves;seconds=s.time;active=true;
- $("moves").textContent=moves;$("time").textContent=fmt(seconds);
- $("message").textContent="Restore the image. Each tap turns one fragment clockwise.";
- $("start").textContent="CHALLENGE IN PROGRESS";$("start").disabled=true;render();
- timer=setInterval(()=>{seconds=Math.max(0,seconds-1);$("time").textContent=fmt(seconds);if(seconds===0)finish(false,"time")},1000);
-}
-function rotate(i){
- if(!active||moves<=0)return;
- turns[i]=(turns[i]+1)%4;moves--;$("moves").textContent=moves;render();
- if(turns.every(t=>t===0)){finish(true);return}
- if(moves<=0)finish(false,"moves");
-}
-function finish(won,reason){
- active=false;clearInterval(timer);timer=null;
- $("result").classList.remove("hidden");
- $("resultTag").textContent=won?"ROTATION LAB · STAGE COMPLETE":"CHALLENGE ENDED";
- $("resultTitle").textContent=won?"Picture restored!":reason==="moves"?"Rotations used up.":"Time is up.";
- if(won){
-  if(index+2<=stages.length&&unlocked<index+2){unlocked=index+2;save();renderStages()}
-  $("resultText").textContent=stages[index].name+" is complete. You restored all "+(stages[index].size*stages[index].size)+" fragments in "+(movesAtStart-moves)+" rotations. The next stage is now available.";
-  $("next").textContent=index<stages.length-1?"NEXT STAGE":"BACK TO GAMES";
-  $("next").onclick=()=>{if(index<stages.length-1)setup(index+1);else location.href="./index.html"};
- }else{
-  $("resultText").textContent="The picture is not fully aligned yet. Try again and use the reference image to guide each turn.";
-  $("next").textContent="TRY AGAIN";$("next").onclick=()=>setup(index);
- }
-}
-$("start").onclick=start;$("reset").onclick=()=>setup(index);
-load();setup(0);
-</script>
+function renderStages(){$("stages").innerHTML="";stages.forEach((s,i)=>{const b=document.createElement("button");b.className="stage"+(i===index?" active":"");b.disabled=i>=unlocked;b.innerHTML="<strong>STAGE 0"+(i+1)+"</strong><span>"+(i<unlocked?s.name:"LOCKED")+"</span>";b.onclick=()=>setup(i);$("stages").append(b)})}
+function setup(i){clearInterval(timer);timer=null;active=false;index=i;const s=stages[index];turns=Array(s.size*s.size).fill(0);moves=0;seconds=s.time;$("stageName").textContent="STAGE 0"+(i+1);$("stageNo").textContent="0"+(i+1)+" / 08";$("stageType").textContent=s.type;$("stageTitle").textContent=s.title;$("stageDescription").textContent=s.description;$("reference").src=s.image;$("time").textContent=fmt(seconds);$("moves").textContent="—";$("boardInfo").textContent=s.size+" × "+s.size+" FRAGMENTS";$("message").textContent="Study the completed picture, then start the challenge.";$("start").textContent="START CHALLENGE";$("start").disabled=false;$("result").classList.add("hidden");renderStages();render()}
+function render(){const s=stages[index],root=$("board");root.innerHTML="";root.style.gridTemplateColumns="repeat("+s.size+",minmax(0,1fr))";turns.forEach((turn,i)=>{const row=Math.floor(i/s.size),col=i%s.size,b=document.createElement("button");b.className="cell"+(turn===0?" correct":"");b.type="button";b.disabled=!active;b.setAttribute("aria-label","Fragment "+(i+1)+(turn===0?", upright":", turned"));const part=document.createElement("span");part.className="fragment";part.style.backgroundImage='url("'+s.image+'")';part.style.backgroundSize=(s.size*100)+"% "+(s.size*100)+"%";part.style.backgroundPosition=(col/(s.size-1)*100)+"% "+(row/(s.size-1)*100)+"%";part.style.transform="rotate("+(turn*90)+"deg)";b.append(part);b.onclick=()=>rotate(i);root.append(b)})}
+function start(){if(active)return;clearInterval(timer);const s=stages[index];turns=turns.map(()=>1+Math.floor(Math.random()*3));const required=turns.reduce((sum,t)=>sum+(4-t),0);moves=required+Math.max(5,s.size*2);movesAtStart=moves;seconds=s.time;active=true;$("moves").textContent=moves;$("time").textContent=fmt(seconds);$("message").textContent="Tap a fragment to turn it 90° clockwise. Every turn counts.";$("start").textContent="CHALLENGE IN PROGRESS";$("start").disabled=true;render();timer=setInterval(()=>{seconds=Math.max(0,seconds-1);$("time").textContent=fmt(seconds);if(seconds===0)finish(false,"time")},1000)}
+function rotate(i){if(!active||moves<=0)return;turns[i]=(turns[i]+1)%4;moves--;$("moves").textContent=moves;render();if(turns.every(t=>t===0)){finish(true);return}if(moves<=0)finish(false,"moves")}
+function finish(won,reason){active=false;clearInterval(timer);timer=null;$("result").classList.remove("hidden");$("resultTag").textContent=won?"ROTATION LAB · STAGE COMPLETE":"CHALLENGE ENDED";$("resultTitle").textContent=won?"Picture restored!":reason==="moves"?"Rotations used up.":"Time is up.";if(won){if(index+2<=stages.length&&unlocked<index+2){unlocked=index+2;save();renderStages()}const used=movesAtStart-moves,points=100+index*35;window.PuzoRewards?.award("rotation-lab","stage_complete",points,"ROTATION LAB · STAGE "+(index+1)+" COMPLETE",used+" rotations used");window.PuzoRewards?.record("rotation-lab","best-stage",index+1,"max");window.PuzoRewards?.dailyProgress("rotation-lab",1);$("resultText").textContent=stages[index].name+" restored. You aligned "+(stages[index].size*stages[index].size)+" fragments in "+used+" turns and earned "+points+" points. The next stage is unlocked.";$("next").textContent=index<stages.length-1?"NEXT STAGE":"BACK TO GAMES";$("next").onclick=()=>{if(index<stages.length-1)setup(index+1);else location.href="./index.html"}}else{$("resultText").textContent="The picture is not fully aligned yet. Use the reference and work through the fragments again.";$("next").textContent="TRY AGAIN";$("next").onclick=()=>setup(index)}}
+$("start").onclick=start;$("reset").onclick=()=>setup(index);load();setup(0);</script>
 </body>
 </html>
