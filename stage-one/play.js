@@ -1,4 +1,4 @@
-function showView(id){document.querySelectorAll(".view").forEach(view=>view.classList.toggle("active",view.id===id));window.scrollTo({top:0,behavior:"instant"});}
+function showView(id){document.querySelectorAll(".view").forEach(view=>view.classList.toggle("active",view.id===id));}
 function fmt(value){const n=Math.max(0,Number(value)||0);return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");}
 const $=id=>document.getElementById(id);
 let featuredTimer=null,featuredIndex=0,featuredFrame=0,featuredCollectionIndex=0;
@@ -179,9 +179,7 @@ function finishSliding(won,reason){
   $("modalAction").onclick=()=>{
    $("complete").classList.add("hidden");
    if(slideIndex+1<getUnlockedThrough())openSliding(slideIndex+1);
-   else renderFeaturedDemo();
-startGameRailMotion();
-showView("homeView");
+   else {renderFeaturedDemo();showView("homeView");}
   };
  }else{
   document.body.classList.remove("sliding-immersive");
