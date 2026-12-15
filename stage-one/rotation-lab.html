@@ -60,12 +60,13 @@ h1{font-size:clamp(30px,6vw,45px);line-height:1;margin:7px 0 9px;letter-spacing:
 .modal h2{font-size:25px;margin:8px 0}.modal p{font-size:12px;color:#c0ccdc;line-height:1.6}
 @media(max-width:520px){body{padding-left:12px;padding-right:12px}.head{align-items:start}.stage{min-width:108px}.brief{grid-template-columns:minmax(0,1fr) 112px;padding:11px}.board-wrap{padding:5px}.board{gap:3px}.cell{border-radius:4px}.stat{padding:8px 7px}.stat strong{font-size:19px}}
 @media(prefers-reduced-motion:reduce){body:before,body:after,.board-wrap:before{animation:none!important}.fragment{transition:none}}
+.game-cover{position:relative;overflow:hidden;margin:18px 0 5px;aspect-ratio:16/7;min-height:150px;border:1px solid #7bd9dc66;border-radius:18px;background:#101a2a;box-shadow:0 16px 42px #0008,0 0 22px #35cfc522}.game-cover img{display:block;width:100%;height:100%;object-fit:cover}.game-cover:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#07101d88);pointer-events:none}.game-cover span{position:absolute;z-index:1;left:13px;bottom:11px;padding:6px 9px;border-radius:6px;background:#07101dcc;border:1px solid #ffffff55;color:#f4d08a;font-size:8px;font-weight:950;letter-spacing:1.4px}@media(max-width:520px){.game-cover{aspect-ratio:1.55;min-height:0;margin-top:13px}}
 </style>
 </head>
 <body>
 <main>
 <header class="top"><div class="brand"><b>✦</b> PUZZLE WORLD</div><a class="back" href="./index.html">← ALL GAMES</a></header>
-<section class="head"><div><div class="eyebrow">CATEGORY 05 · ROTATION LAB</div><h1>Turn it. Restore it.</h1><p>Every picture is divided into fragments. Turn each fragment until the whole image is facing the right way.</p></div><div class="stage-name" id="stageName">STAGE 01</div></section>
+<figure class="game-cover"><img src="./assets/rotation-lab-cover.svg" alt="Rotation Lab picture restoration puzzle showing landscape fragments turned in different directions"><span>TURN · ALIGN · RESTORE</span></figure><section class="head"><div><div class="eyebrow">GAME 05 · ROTATION LAB</div><h1>Turn it. Restore it.</h1><p>Every picture is divided into fragments. Turn each fragment until the whole image is facing the right way.</p></div><div class="stage-name" id="stageName">STAGE 01</div></section>
 <nav class="stagebar" id="stages" aria-label="Rotation Lab stages"></nav>
 <section class="brief">
 <div><div class="eyebrow" id="stageType">THE FIRST ALIGNMENT</div><h2 id="stageTitle">A picture in pieces</h2><p id="stageDescription">Study the complete picture. When you start, the fragments will turn in different directions. Bring every piece back upright.</p></div>
