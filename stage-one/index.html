@@ -642,6 +642,14 @@ body.sliding-immersive #slidingView{background:transparent}
 @media(prefers-reduced-motion:reduce){#slidingView .slide-tile:not(.slide-empty){animation:none!important}}
 
 
+
+/* Stage picker: keep cards visually steady while the player swipes horizontally. */
+#slideStages{scroll-behavior:auto;scroll-snap-type:x proximity;touch-action:pan-x;overscroll-behavior-x:contain}
+#slideStages .slide-picture-card,
+#slideStages .slide-picture-card.active,
+#slideStages .slide-picture-card:active{transform:none!important;transition:border-color .16s,box-shadow .16s!important}
+#slideStages .slide-picture-card.active{box-shadow:0 0 0 1px #f1c46e35,0 7px 17px #0008,0 0 12px #e7b85c30}
+
 /* Featured gameplay carousel: each category completes its own demonstration before advancing. */
 #homeView .feature-visual{min-height:210px;background:radial-gradient(ellipse at 50% 45%,#263d5b,#091321 76%)}
 .feature-demo{position:absolute;inset:0;display:grid;place-items:center;padding:18px;overflow:hidden}
@@ -731,4 +739,4 @@ body.sliding-immersive #slidingView{background:transparent}
 </section>
 </main>
 <div class="overlay hidden" id="complete"><div class="modal"><div class="eyebrow" id="modalEyebrow">SLIDING WORLDS · COMPLETE</div><img id="resultImage" class="result-picture hidden" alt="Your completed sliding puzzle"><h2 id="modalTitle">Picture restored!</h2><p id="resultText">You restored the picture.</p><button class="primary" id="modalAction">Next picture</button></div></div>
-<script src="./play.js?v=all-stage-time-balance-20261215e"></script></body></html>
+<script src="./play.js?v=wildlife-gallery-steady-20261215f"></script></body></html>
