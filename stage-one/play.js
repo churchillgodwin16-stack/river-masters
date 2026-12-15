@@ -35,16 +35,14 @@ const fruitNames=["Apple","Banana","Orange","Strawberry","Grapes","Watermelon","
 const fruitSymbols=["🍎","🍌","🍊","🍓","🍇","🍉","🍍","🥭","🍐","🍑","🍒","🍋","🫐","🥥","🍈","🥝","🍎"];
 const FRUIT_STAGES=stageSet(fruitNames.map((name,i)=>({name,subtitle:"FRUIT COLLECTION",symbol:fruitSymbols[i],colors:["#284d3d","#8ca95c"]})),540,170);
 const COLLECTIONS=[{id:"adults",name:"Adults",stages:ADULT_STAGES},{id:"animals",name:"Animals",stages:ANIMAL_STAGES},{id:"alphabets",name:"Alphabets",stages:ALPHABET_STAGES},{id:"numbers",name:"Numbers",stages:NUMBER_STAGES},{id:"fruits",name:"Fruits",stages:FRUIT_STAGES}];
-let activeCollectionId="animals",ACTIVE_SLIDE_STAGES=ANIMAL_STAGES;
-let slideIndex=0,slideTiles=[],slideMoves=0,slideSeconds=0,slideClock=null,slideActive=false,slideImage="";
+const ACTIVE_SLIDE_STAGES=COLLECTIONS.flatMap(collection=>collection.stages.map(stage=>({...stage,collectionId:collection.id,collectionName:collection.name})));
+let slideIndex=0,slideTiles=[],slideMoves=0,slideSeconds=0,slideClock=null,slideActive=false,slideImage="",showTileNumbers=true;
 const SLIDE_SIZE=3;
 function getUnlockedThrough(){return ACTIVE_SLIDE_STAGES.length;}
 function unlockNextSlideStage(){/* Every collection stage stays open during development. */}
 function stopSlideClock(){clearInterval(slideClock);slideClock=null;}
-function getBest(id){try{const legacy=activeCollectionId==="animals"?"puzo-sliding-best-v2-"+id:null;return localStorage.getItem("puzo-sliding-best-v3-"+activeCollectionId+"-"+id)||(legacy&&localStorage.getItem(legacy))||"—";}catch{return "—";}}
-function setBest(id,moves){try{const key="puzo-sliding-best-v3-"+activeCollectionId+"-"+id,old=Number(localStorage.getItem(key)||0);if(!old||moves<old)localStorage.setItem(key,String(moves));}catch{}}
-function setActiveCollection(id){const c=COLLECTIONS.find(x=>x.id===id)||COLLECTIONS[0];activeCollectionId=c.id;ACTIVE_SLIDE_STAGES=c.stages;slideIndex=0;$("slideCollectionSelect").value=c.id;}
-$("slideCollectionSelect").addEventListener("change",event=>{if(slideActive){event.target.value=activeCollectionId;return;}setActiveCollection(event.target.value);openSliding(0);});
+function getBest(stage){try{const key="puzo-sliding-best-v4-"+stage.collectionId+"-"+stage.id;const legacy=stage.collectionId==="animals"?(localStorage.getItem("puzo-sliding-best-v3-animals-"+stage.id)||localStorage.getItem("puzo-sliding-best-v2-"+stage.id)):"—";return localStorage.getItem(key)||legacy||"—";}catch{return "—";}}
+function setBest(stage,moves){try{const key="puzo-sliding-best-v4-"+stage.collectionId+"-"+stage.id,old=Number(localStorage.getItem(key)||0);if(!old||moves<old)localStorage.setItem(key,String(moves));}catch{}}
 function openSliding(index){
  document.body.classList.remove("sliding-immersive");
  if(index>=getUnlockedThrough())return;
@@ -56,8 +54,8 @@ function openSliding(index){
  $("slideTitle").textContent=stage.name.toUpperCase();
  $("slideStage").textContent=String(stage.id).padStart(2,"0");
  $("slideTime").textContent=fmt(slideSeconds);$("slideMoves").textContent=slideMoves;
- $("slideBest").textContent=getBest(stage.id);
- $("slideCollectionSelect").value=activeCollectionId;$("slidePickerTitle").textContent="CHOOSE "+COLLECTIONS.find(c=>c.id===activeCollectionId).name.toUpperCase()+" STAGE";$("slidePickerCount").textContent=ACTIVE_SLIDE_STAGES.length+" STAGES · SWIPE ↔";
+ $("slideBest").textContent=getBest(stage);
+ $("slidePickerTitle").textContent="CHOOSE A PICTURE";$("slidePickerCount").textContent=ACTIVE_SLIDE_STAGES.length+" PICTURES · FIVE COLLECTIONS";
  $("slideBoard").style.gridTemplateColumns="repeat(3,minmax(0,1fr))";
  $("slideBoard").style.gridTemplateRows="repeat(3,minmax(0,1fr))";
  $("slideBoard").style.aspectRatio="1";
@@ -72,13 +70,14 @@ function renderSlideStages(){
   const locked=false;
   card.className="slide-picture-card"+(index===slideIndex?" active":"")+(locked?" locked":"");
   card.disabled=locked;
-  card.setAttribute("aria-label","Choose "+COLLECTIONS.find(c=>c.id===activeCollectionId).name+" stage "+stage.id+": "+stage.name);
+  card.setAttribute("aria-label","Choose "+stage.collectionName+" picture "+stage.id+": "+stage.name);
   const image=document.createElement("img");image.loading="lazy";image.src=stage.image;image.alt="";
   const line=document.createElement("div");line.className="slide-card-line";
   const number=document.createElement("span");number.className="slide-card-no";number.textContent="STAGE "+String(stage.id).padStart(2,"0");
   const status=document.createElement("span");status.className="slide-card-status";status.textContent=index===slideIndex?"SELECTED":"OPEN";
+  const category=document.createElement("span");category.className="slide-card-category";category.textContent=stage.collectionName;
   const name=document.createElement("strong");name.textContent=stage.name;
-  line.append(number,status);card.append(image,line,name);
+  line.append(number,status);card.append(image,category,line,name);
   if(!locked)card.addEventListener("click",()=>openSliding(index));
   rail.append(card);
  });
@@ -129,6 +128,7 @@ function renderSlideBoard(){
    button.style.backgroundSize="300% 300%";
    button.style.backgroundPosition=(col*50)+"% "+(row*50)+"%";
    button.setAttribute("aria-label","Move picture tile "+(tile+1));
+   if(showTileNumbers){const badge=document.createElement("span");badge.className="tile-number";badge.textContent=String(tile+1);button.append(badge);}
    button.addEventListener("click",()=>moveSlideTile(position));
   }else button.setAttribute("aria-label","Empty space");
   board.append(button);
@@ -166,10 +166,10 @@ function finishSliding(won,reason){
  if(won){
   document.body.classList.remove("sliding-immersive");
   resultImage.src=slideImage;resultImage.alt="Completed picture: "+ACTIVE_SLIDE_STAGES[slideIndex].name;resultImage.classList.remove("hidden");
-  const used=ACTIVE_SLIDE_STAGES[slideIndex].moves-slideMoves;setBest(ACTIVE_SLIDE_STAGES[slideIndex].id,used);
+  const used=ACTIVE_SLIDE_STAGES[slideIndex].moves-slideMoves;setBest(ACTIVE_SLIDE_STAGES[slideIndex],used);
   unlockNextSlideStage(slideIndex);renderSlideStages();
-  $("slideBest").textContent=getBest(ACTIVE_SLIDE_STAGES[slideIndex].id);
-  $("modalEyebrow").textContent="SLIDING WORLDS · "+COLLECTIONS.find(c=>c.id===activeCollectionId).name.toUpperCase()+" COMPLETE";
+  $("slideBest").textContent=getBest(ACTIVE_SLIDE_STAGES[slideIndex]);
+  $("modalEyebrow").textContent="SLIDING PUZZLE · "+ACTIVE_SLIDE_STAGES[slideIndex].collectionName.toUpperCase()+" COMPLETE";
   $("modalTitle").textContent="Congratulations!";
   $("resultText").textContent="You successfully restored "+ACTIVE_SLIDE_STAGES[slideIndex].name+" in "+used+" moves. "+(slideIndex+1<getUnlockedThrough()?"The next picture is now ready to play!" :"You have completed this collection.");
   $("modalAction").textContent=slideIndex+1<getUnlockedThrough()?"UNLOCKED · NEXT STAGE":"BACK TO PUZZLE WORLD";
@@ -194,9 +194,10 @@ showView("homeView");
 /* The Explore feature runs a complete, readable gameplay sample for each of the three games.
    It advances only after the current game's instruction and action sequence has finished. */
 const FEATURED_GAMES=[
- {key:"sliding",name:"Sliding Worlds",kicker:"GAMEPLAY SAMPLE · SLIDING PUZZLE",description:"Watch picture tiles move one space at a time into the empty square. Match the picture to restore the complete image.",steps:["SLIDE A NEIGHBOURING TILE","THE EMPTY SPACE GUIDES EACH MOVE","RESTORE THE COMPLETE PICTURE"]},
- {key:"rotation",name:"Rotation Lab",kicker:"GAMEPLAY SAMPLE · ROTATION PUZZLE",description:"Select a turned picture fragment and rotate it clockwise. Keep correcting the fragments until the picture is upright.",steps:["SELECT A TURNED FRAGMENT","ROTATE IT 90° CLOCKWISE","MAKE EVERY FRAGMENT UPRIGHT"]},
- {key:"shape",name:"Shape Logic",kicker:"GAMEPLAY SAMPLE · PATTERN CHALLENGE",description:"Study the shape and colour pattern, identify the missing piece, then choose the answer that completes the rule.",steps:["STUDY THE ROW AND COLUMN RULE","FIND THE MISSING SHAPE","CHOOSE THE MATCHING ANSWER"]}
+ {key:"sliding",name:"Sliding Puzzle",kicker:"GAMEPLAY SAMPLE · SLIDING PUZZLE",description:"Move neighbouring picture tiles into the empty space and rebuild the complete picture.",steps:["SLIDE A NEIGHBOURING TILE","THE EMPTY SPACE GUIDES EACH MOVE","RESTORE THE COMPLETE PICTURE"]},
+ {key:"jigsaw",name:"Jigsaw Puzzle",kicker:"GAMEPLAY SAMPLE · PICTURE ASSEMBLY",description:"Pick up loose picture pieces and place each one where it belongs until the full image is restored.",steps:["PICK UP A LOOSE PIECE","MATCH IT TO ITS PLACE","ASSEMBLE THE FULL PICTURE"]},
+ {key:"word",name:"Word Search Puzzle",kicker:"GAMEPLAY SAMPLE · WORD DISCOVERY",description:"Search a letter grid for hidden words placed horizontally, vertically and diagonally.",steps:["SCAN THE LETTER GRID","TRACE A HIDDEN WORD","FIND EVERY WORD IN THE LIST"]},
+ {key:"falling",name:"Falling Block Puzzle",kicker:"GAMEPLAY SAMPLE · FALLING SHAPES",description:"Move and rotate falling shapes to complete horizontal lines before the stack reaches the top.",steps:["WATCH THE NEXT SHAPE","MOVE AND ROTATE IT","COMPLETE A HORIZONTAL LINE"]}
 ];
 function renderFeaturedDemo(){
  const game=FEATURED_GAMES[featuredIndex],root=$("featureDemo");
@@ -254,6 +255,22 @@ function renderFeaturedDemo(){
    progress.style.width=Math.min(100,tick/15*100)+"%";
   }
   step();featuredTimer=setInterval(step,900);
+ }else if(game.key==="jigsaw"){
+  root.innerHTML='<div class="feature-demo-caption">JIGSAW PUZZLE · PICK AND PLACE</div><div class="jigsaw-mini" id="jigsawMini"></div><div class="feature-demo-progress"><span id="jigsawProgress"></span></div>';
+  const mini=$("jigsawMini"),progress=$("jigsawProgress"),image=featuredStage.image;let tick=0;
+  for(let i=0;i<9;i++){const cell=document.createElement("span");cell.style.backgroundImage='url("'+image+'")';cell.style.backgroundSize="300% 300%";cell.style.backgroundPosition=((i%3)*50)+"% "+(Math.floor(i/3)*50)+"%";mini.append(cell);}
+  function step(){tick++;const cells=Array.from(mini.children);cells.forEach((c,i)=>c.classList.toggle("placed",i<Math.min(9,tick)));status.textContent=tick<9?"PICK UP AND PLACE EACH PICTURE PIECE":"THE COMPLETE PICTURE IS ASSEMBLED";progress.style.width=(Math.min(9,tick)/9*100)+"%";if(tick>=11){clearInterval(featuredTimer);featuredTimer=setTimeout(nextFeatured,1200);}}
+  step();featuredTimer=setInterval(step,650);
+ }else if(game.key==="word"){
+  root.innerHTML='<div class="feature-demo-caption">WORD SEARCH · FIND THE HIDDEN WORD</div><div class="word-mini" id="wordMini"><span>W</span><span>O</span><span>R</span><span>D</span><span>S</span><span>E</span><span>A</span><span>R</span><span>C</span><span>H</span><span>A</span><span>P</span><span>P</span><span>L</span><span>E</span><span>M</span></div><div class="feature-demo-progress"><span id="wordProgress"></span></div>';
+  const cells=Array.from($("wordMini").children),progress=$("wordProgress");let tick=0;
+  function step(){tick++;cells.forEach((c,i)=>c.classList.toggle("found",i<Math.min(5,tick)));status.textContent=tick<5?"LOOK FOR WORDS ACROSS, DOWN OR DIAGONALLY":"WORD FOUND · KEEP SEARCHING";progress.style.width=(Math.min(5,tick)/5*100)+"%";if(tick>=7){clearInterval(featuredTimer);featuredTimer=setTimeout(nextFeatured,1200);}}
+  step();featuredTimer=setInterval(step,700);
+ }else if(game.key==="falling"){
+  root.innerHTML='<div class="feature-demo-caption">FALLING BLOCK · COMPLETE THE LINE</div><div class="falling-mini" id="fallingMini"></div><div class="feature-demo-progress"><span id="fallingProgress"></span></div>';
+  const mini=$("fallingMini"),progress=$("fallingProgress");let tick=0;for(let i=0;i<30;i++)mini.append(document.createElement("span"));
+  function step(){tick++;const cells=Array.from(mini.children);cells.forEach((c,i)=>c.classList.toggle("filled",([22,23,24,25,26,27,28,29].includes(i))||(tick>2&&[2,8,14,20].includes(i))));status.textContent=tick<4?"MOVE AND ROTATE THE FALLING SHAPE":"A COMPLETE LINE CLEARS THE BOARD";progress.style.width=(Math.min(6,tick)/6*100)+"%";if(tick>=7){clearInterval(featuredTimer);featuredTimer=setTimeout(nextFeatured,1200);}}
+  step();featuredTimer=setInterval(step,700);
  }else if(game.key==="rotation"){
   root.innerHTML='<div class="feature-demo-caption">ROTATION LAB · STAGE 01</div><div class="rotation-demo" id="rotationDemo"><div class="rotation-photo-grid" id="rotationPhotoGrid"></div><div class="rotation-demo-hint">TAP A FRAGMENT · TURN 90°</div></div><div class="feature-demo-progress"><span id="rotationDemoProgress"></span></div>';
   const grid=$("rotationPhotoGrid"),progress=$("rotationDemoProgress");
@@ -289,7 +306,10 @@ function startGameRailMotion(){}
 
 function nextFeatured(){featuredIndex=(featuredIndex+1)%FEATURED_GAMES.length;renderFeaturedDemo();}
 function launchGame(game){
- if(game==="sliding"){setActiveCollection("animals");openSliding(0);return;}
+ if(game==="sliding"){openSliding(0);return;}
+ if(game==="jigsaw"){window.location.assign("./jigsaw.html");return;}
+ if(game==="word"){window.location.assign("./word-search.html");return;}
+ if(game==="falling"){window.location.assign("./falling-block.html");return;}
  if(game==="rotation"){window.location.assign("./rotation-lab.html");return;}
  if(game==="shape"){window.location.assign("./shape-logic.html");return;}
 }
@@ -300,6 +320,7 @@ gameRail.addEventListener("click",event=>{
 });
 $("featuredGame").addEventListener("click",()=>launchGame($("featuredGame").dataset.game||"sliding"));
 $("slideExit").addEventListener("click",()=>{document.body.classList.remove("sliding-immersive");stopSlideClock();slideActive=false;$("complete").classList.add("hidden");showView("homeView");});
+$("slideNumbersToggle").addEventListener("click",()=>{showTileNumbers=!showTileNumbers;$("slideNumbersToggle").textContent="TILE NUMBERS: "+(showTileNumbers?"ON":"OFF");$("slideNumbersToggle").setAttribute("aria-pressed",String(showTileNumbers));renderSlideBoard();});
 $("slideStart").addEventListener("click",()=>{
  if(slideActive){
   /* Leave the current puzzle and return to the picture-category rail. */
