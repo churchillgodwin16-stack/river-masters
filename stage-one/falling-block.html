@@ -89,6 +89,7 @@ body[data-stage="4"] .gem{filter:hue-rotate(165deg) saturate(1.3) brightness(1.1
 body[data-stage="5"] .gem{filter:hue-rotate(220deg) saturate(1.35) brightness(1.14)}
 body[data-stage="6"] .gem{filter:hue-rotate(275deg) saturate(1.3) brightness(1.13)}
 body[data-stage="7"] .gem{filter:hue-rotate(320deg) saturate(1.35) brightness(1.16)}
+body[data-stage] .gem{filter:hue-rotate(var(--stage-hue,0deg)) saturate(1.18) brightness(1.1)}
 </style>
 </head>
 <body><div class="game-reaction-layer" id="reactionLayer" aria-hidden="true"></div>
@@ -117,6 +118,7 @@ body[data-stage="7"] .gem{filter:hue-rotate(320deg) saturate(1.35) brightness(1.
 <div class="message" id="message" aria-live="polite">Ready when you are. Build lines and keep the gem field clear.</div>
 </main>
 <div class="overlay hidden" id="over"><div class="modal"><div class="eyebrow">CHALLENGE FINISHED</div><h2>Beautiful effort!</h2><p id="result"></p><button class="primary" id="again">PLAY AGAIN</button> <a class="back" href="./index.html">EXPLORE</a></div></div>
+<script src="./rewards.js?v=20261215a"></script>
 <script>
 (()=>{
 "use strict";
@@ -172,10 +174,37 @@ function lock(){
  }else{combo=0}
  spawn();draw();
 }
+function evolveStageTheme(){
+ const hue=(255+(level-1)*47)%360;
+ document.body.dataset.stage=String(level);
+ document.body.style.setProperty("--stage-hue",hue+"deg");
+ document.body.style.background="radial-gradient(ellipse at 50% 5%,hsl("+hue+" 38% 30%) 0,transparent 39%),radial-gradient(ellipse at 10% 48%,hsl("+(hue+95)%360+" 42% 23%) 0,transparent 35%),linear-gradient(155deg,#100b19,#1b1025 56%,#090711)";
+}
+const puzoOriginalLock=lock;
+lock=function(){
+ const previousLines=lines,previousLevel=level;
+ puzoOriginalLock();
+ const cleared=lines-previousLines;
+ if(cleared>0){
+  const reward=cleared===1?12:cleared===2?32:cleared===3?65:110;
+  PuzoRewards.award("falling","line_clear",reward,cleared>=4?"FOUR-LINE CRYSTAL BLAST":cleared===3?"TRIPLE LINE BURST":cleared===2?"DOUBLE GEM CLEAR":"LINE CLEARED","+"+reward+" REWARD POINTS");
+  PuzoRewards.record("falling","highest-score",score,"max");
+ }
+ if(level>previousLevel){
+  evolveStageTheme();
+  PuzoRewards.award("falling","stage_complete",55,"CRYSTAL STAGE EVOLVED","STAGE "+level+" · NEW GEM FIELD");
+ }
+};
+const puzoOriginalEnd=end;
+end=function(){
+ const wasPlaying=playing;
+ puzoOriginalEnd();
+ if(wasPlaying){PuzoRewards.record("falling","highest-score",score,"max");if(lines>=10)PuzoRewards.award("falling","milestone",40,"CRYSTAL MASTER","TEN LINES CLEARED");}
+};
 function step(){if(!playing||paused)return;if(valid(active,0,1))active.y++;else lock();draw()}
 function loop(now){if(!playing||paused)return;if(!last)last=now;if(now-last>=dropEvery){step();last=now}if(playing&&!paused)clock=requestAnimationFrame(loop)}
 function start(){
- cancelAnimationFrame(clock);document.body.dataset.stage="1";board=Array.from({length:H},()=>Array(W).fill(null));score=0;lines=0;level=1;combo=0;dropEvery=850;playing=true;paused=false;last=0;bag=[];next=random();spawn();draw();$("message").textContent="Match the gems into complete horizontal lines.";react("GEM FIELD READY",1,520);$("pause").textContent="Ⅱ";clock=requestAnimationFrame(loop)
+ cancelAnimationFrame(clock);document.body.dataset.stage="1";document.body.style.removeProperty("background");document.body.style.removeProperty("--stage-hue");board=Array.from({length:H},()=>Array(W).fill(null));score=0;lines=0;level=1;combo=0;dropEvery=850;evolveStageTheme();playing=true;paused=false;last=0;bag=[];next=random();spawn();draw();$("message").textContent="Match the gems into complete horizontal lines.";react("GEM FIELD READY",1,520);$("pause").textContent="Ⅱ";clock=requestAnimationFrame(loop)
 }
 function end(){if(!playing)return;playing=false;cancelAnimationFrame(clock);react("GAME OVER",3,260);if(lines>=10)react("CRYSTAL MASTER · "+lines+" LINES",3,880);saveBest();$("result").textContent="You scored "+score+" points and cleared "+lines+" lines. Your best score is "+best()+". Try again and plan your next shapes.";$("over").classList.remove("hidden")}
 function move(dx,dy=0){if(!playing||paused)return;if(valid(active,dx,dy)){active.x+=dx;active.y+=dy;draw()}else if(dy)lock()}

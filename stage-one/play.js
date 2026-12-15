@@ -183,7 +183,7 @@ function createSlideArrangement(){
  // Stage 1 is a gentle first success: only four legal slides, with ten minutes to learn.
  // Later pictures increase gradually. No reverse move is allowed immediately.
  const stageNumber=ACTIVE_SLIDE_STAGES[slideIndex].id;
- const scrambleSteps=4+(stageNumber-1)*2;
+ const scrambleSteps=5+(stageNumber-1)*3;
  const minimumDisplaced=Math.min(7,2+Math.floor((stageNumber-1)/2));
  let best=solved;
  for(let attempt=0;attempt<100;attempt++){
@@ -450,3 +450,22 @@ $("complete").addEventListener("click",event=>{if(event.target.id==="complete")$
 renderFeaturedDemo();
 startGameRailMotion();
 showView("homeView");
+
+/* Puzzle World cross-game rewards: gentle feedback for meaningful sliding progress. */
+let puzoSlideCombo=0;
+const puzoOriginalStartSliding=startSliding;
+startSliding=function(){puzoSlideCombo=0;puzoOriginalStartSliding();};
+const puzoOriginalMoveSlideTile=moveSlideTile;
+moveSlideTile=function(position){
+ const before=slideTiles.reduce((n,tile,i)=>n+(tile===i?1:0),0),wasActive=slideActive;
+ puzoOriginalMoveSlideTile(position);
+ if(!wasActive)return;
+ const after=slideTiles.reduce((n,tile,i)=>n+(tile===i?1:0),0);
+ if(after>before){puzoSlideCombo++;PuzoRewards.award("sliding","tile_fit",5,"PERFECT TILE PLACEMENT",puzoSlideCombo+" IN A ROW");if(puzoSlideCombo%3===0)PuzoRewards.award("sliding","placement_streak",15,"SLIDE STREAK BONUS","THREE PERFECT PLACEMENTS");}
+ else if(after===before)puzoSlideCombo=0;
+};
+const puzoOriginalFinishSliding=finishSliding;
+finishSliding=function(won,reason){
+ if(won){const stage=ACTIVE_SLIDE_STAGES[slideIndex],used=stage.moves-slideMoves;PuzoRewards.record("sliding",stage.collectionId+"-"+stage.id,used,"min");PuzoRewards.award("sliding","stage_complete",100,"PICTURE RESTORED",stage.collectionName+" · STAGE "+stage.id);}
+ puzoOriginalFinishSliding(won,reason);
+};

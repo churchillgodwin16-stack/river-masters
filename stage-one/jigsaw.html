@@ -21,6 +21,7 @@
 <div class="hud"><div class="stat"><small>TIME</small><strong id="time">00:00</strong></div><div class="stat"><small>PLACED</small><strong id="placed">0 / 16</strong></div><div class="stat"><small>MOVES</small><strong id="moves">0</strong></div></div>
 <div class="play-area"><div><div class="reference-card" id="referenceCard"><div class="reference-label">PICTURE TO BUILD</div><img id="preview" class="preview" alt="Complete picture preview"></div><div class="board" id="board"></div><div class="message" id="message">Choose a shaped piece and fit it into its matching outline.</div></div><aside class="side"><div><h3>LOOSE PIECES</h3><p>Pick up a piece and match its tabs and notches to the board.</p></div><div class="tray" id="tray"></div></aside></div>
 </main><div class="overlay hidden" id="win"><div class="modal"><div class="eyebrow">PICTURE COMPLETE</div><h2>Beautifully assembled!</h2><p id="winText"></p><button class="btn" id="again">NEXT CHALLENGE</button> <a class="back" href="./index.html">EXPLORE</a></div></div>
+<script src="./rewards.js?v=20261215a"></script>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
@@ -81,6 +82,19 @@ function preparePieceShapes(){edgeH=Array.from({length:size},()=>Array.from({len
 function renderBoard(){$("board").style.gridTemplateColumns="repeat("+size+",1fr)";$("board").innerHTML="";for(let i=0;i<size*size;i++){let slot=document.createElement("button");slot.className="slot"+(parts[i]===-1?" correct":"");slot.dataset.slot=i;slot.style.setProperty("--piece-shape",pieceShapes[i]);if(parts[i]===-1){let img=document.createElement("span");img.className="placed-image";img.style.backgroundImage='url("'+collections[category].items[stage][1]+'")';img.style.backgroundSize=(size*100)+"% "+(size*100)+"%";img.style.backgroundPosition=imagePosition(i);slot.append(img)}else{slot.onclick=()=>place(i);slot.ondragover=e=>e.preventDefault();slot.ondrop=e=>{e.preventDefault();let piece=Number(e.dataTransfer.getData("text/plain"));place(i,piece)}}$("board").append(slot)}}
 function renderTray(){$("tray").innerHTML="";order.forEach(piece=>{if(parts.includes(piece)&&parts[piece]!==-1){let b=document.createElement("button");b.className="piece"+(selected===piece?" selected":"");b.style.backgroundImage='url("'+collections[category].items[stage][1]+'")';b.style.backgroundSize=(size*100)+"% "+(size*100)+"%";b.style.backgroundPosition=imagePosition(piece);b.style.setProperty("--piece-shape",pieceShapes[piece]);b.setAttribute("aria-label","Jigsaw piece "+(piece+1));b.onclick=()=>{selected=piece;renderTray();$("message").textContent="Piece selected. Match all its tabs and notches."};b.draggable=true;b.ondragstart=e=>{e.dataTransfer.setData("text/plain",String(piece));e.dataTransfer.effectAllowed="move"};$("tray").append(b)}})}
 function place(slot,piece=selected){if(piece===null||piece===undefined){$("message").textContent="Choose a loose piece first.";return}moves++;$("moves").textContent=moves;if(piece===slot&&parts[slot]!==-1){parts[slot]=-1;placed++;selected=null;$("placed").textContent=placed+" / "+(size*size);$("message").textContent="Perfect fit!";react("PIECE LOCKED","good");renderBoard();renderTray();if(placed===size*size){clearInterval(timer);react("PICTURE COMPLETE!","good",true);$("winText").textContent="You completed "+collections[category].items[stage][0]+" in "+$("time").textContent+" and "+moves+" moves.";$("win").classList.remove("hidden")}}else{$("message").textContent="The tabs and notches do not match this opening. Try another shape.";react("NOT THIS SLOT","warn");$("board").classList.remove("game-react-shake");void $("board").offsetWidth;$("board").classList.add("game-react-shake");selected=null;renderTray()}}
+let puzoJigsawCombo=0;
+const puzoOriginalNewJigsawGame=newGame;
+newGame=function(){puzoJigsawCombo=0;puzoOriginalNewJigsawGame();};
+const puzoOriginalPlace=place;
+place=function(slot,piece=selected){
+ const chosen=piece===undefined?selected:piece,before=placed,wasOpen=parts[slot]!==-1;
+ puzoOriginalPlace(slot,chosen);
+ if(wasOpen&&chosen===slot&&placed>before){
+  puzoJigsawCombo++;PuzoRewards.award("jigsaw","piece_fit",8,"PERFECT JIGSAW FIT",puzoJigsawCombo+" PIECES PLACED");
+  if(puzoJigsawCombo%4===0)PuzoRewards.award("jigsaw","piece_streak",18,"FOUR-PIECE STREAK","KEEP BUILDING");
+  if(placed===size*size){PuzoRewards.record("jigsaw",collections[category].id+"-"+stage+"-"+size,moves,"min");PuzoRewards.award("jigsaw","stage_complete",120,"PICTURE ASSEMBLED",collections[category].name+" · "+size+" × "+size+" PIECES");}
+ }else if(wasOpen&&chosen!==null&&chosen!==undefined)puzoJigsawCombo=0;
+};
 $("collections").onchange=()=>{category=Number($("collections").value);stage=0;renderStages();newGame()};$("difficulty").onchange=newGame;$("restartBtn").onclick=newGame;$("previewBtn").onclick=()=>{const hidden=!$("referenceCard").classList.contains("hidden");$("referenceCard").classList.toggle("hidden",hidden);$("previewBtn").textContent=hidden?"SHOW PREVIEW":"HIDE PREVIEW"};$("again").onclick=()=>{stage=(stage+1)%collections[category].items.length;renderStages();newGame()};renderCollections();renderStages();newGame();
 })();
 </script></body></html>
