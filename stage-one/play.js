@@ -1,57 +1,54 @@
 const $=id=>document.getElementById(id);
 let featuredTimer=null,featuredIndex=0,featuredFrame=0;
 
-const SLIDE_STAGES=[
- {id:1,name:"The King",image:"https://images.unsplash.com/photo-1711976219702-83c9fe83b07f?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=90&w=2000",time:600,moves:200},
- {id:2,name:"Kingfisher Detail",image:"https://www.sony.eu/alphauniverse/assets/2020/11/petar-sabol-sony-alpha-7RM4-close-up-of-a-kingfisher-with-an-orange-breast-and-piercing-black-eyes-scaled.jpg",time:600,moves:180},
- {id:3,name:"Butterfly’s Eye",image:"https://cdn.fstoppers.com/styles/xlarge/s3/media/2021/09/29/nando-rf100mm-butterfly-04.jpg?itok=b_MDNtTE",time:600,moves:180},
- {id:4,name:"Koi Convergence",image:"https://www.maff.go.jp/j/pr/aff/category/img/thumb/category_308.jpg",time:600,moves:180},
- {id:5,name:"Clockwork Maze",image:"https://images.pexels.com/photos/2535386/pexels-photo-2535386.jpeg?auto=compress&dpr=1&h=750&w=1260",time:540,moves:160},
- {id:6,name:"Clownfish Garden",image:"https://miro.medium.com/v2/resize%3Afit%3A1400/0%2A3Nwq47q3t8BxiMzq.jpg",time:540,moves:160},
- {id:7,name:"Fox in Detail",image:"https://live.staticflickr.com/3635/3509571483_fe949ce06d_b.jpg",time:540,moves:160},
- {id:8,name:"Jellyfish Veil",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Parumbrosa_polylobata_01.jpg/1280px-Parumbrosa_polylobata_01.jpg",time:540,moves:160},
- {id:9,name:"Glass Architecture",image:"https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=2000&q=90",time:480,moves:160},
- {id:10,name:"Giraffe Portrait",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Giraffe_in_profile.jpg?width=1800",time:480,moves:160},
- {id:11,name:"Ostrich Close-Up",image:"https://commons.wikimedia.org/wiki/Special:FilePath/OSTRICH_CLOSE_UP.jpg?width=1800",time:480,moves:160},
- {id:12,name:"Peacock Display",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Peacock_with_an_open_tail.jpg?width=1800",time:480,moves:160},
- {id:13,name:"Zebra Close-Up",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Zebra_Close-up.jpg?width=1800",time:420,moves:160},
- {id:14,name:"Leopard Face",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Leopard_face.jpg?width=1800",time:420,moves:160},
- {id:15,name:"Elephant Portrait",image:"https://commons.wikimedia.org/wiki/Special:FilePath/El%C3%A9phant_portrait.jpg?width=1800",time:420,moves:160},
- {id:16,name:"Tiger Close-Up",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Tiger_close_up.jpg?width=1800",time:420,moves:160},
- {id:17,name:"Flamingo Portrait",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Flamingo_portrait.jpg?width=1800",time:420,moves:160}
-];
-
+const makePoster=(title,subtitle,symbol,colors=["#173c58","#438da0"])=>{const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+colors[0]+'"/><stop offset="1" stop-color="'+colors[1]+'"/></linearGradient></defs><rect width="900" height="900" fill="url(#g)"/><circle cx="720" cy="170" r="280" fill="#fff" opacity=".1"/><text x="450" y="420" text-anchor="middle" font-size="240" font-family="Arial,sans-serif" font-weight="700" fill="#fff">'+symbol+'</text><text x="450" y="650" text-anchor="middle" font-size="64" font-family="Arial,sans-serif" font-weight="700" fill="#fff">'+title+'</text><text x="450" y="725" text-anchor="middle" font-size="32" font-family="Arial,sans-serif" fill="#e6eef4">'+subtitle+'</text></svg>';return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg);};
+const stageSet=(items,time=480,moves=160)=>items.map((x,i)=>({id:i+1,name:x.name,image:x.image||makePoster(x.name,x.subtitle||"SLIDING WORLDS",x.symbol||"✦",x.colors),time:x.time||time,moves:x.moves||moves}));
+const ANIMAL_STAGES=[
+{id:1,name:"The King",image:"https://images.unsplash.com/photo-1711976219702-83c9fe83b07f?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=90&w=2000",time:600,moves:200},
+{id:2,name:"Kingfisher Detail",image:"https://www.sony.eu/alphauniverse/assets/2020/11/petar-sabol-sony-alpha-7RM4-close-up-of-a-kingfisher-with-an-orange-breast-and-piercing-black-eyes-scaled.jpg",time:600,moves:180},
+{id:3,name:"Butterfly’s Eye",image:"https://cdn.fstoppers.com/styles/xlarge/s3/media/2021/09/29/nando-rf100mm-butterfly-04.jpg?itok=b_MDNtTE",time:600,moves:180},
+{id:4,name:"Koi Convergence",image:"https://www.maff.go.jp/j/pr/aff/category/img/thumb/category_308.jpg",time:600,moves:180},
+{id:5,name:"Bear Portrait",image:makePoster("BEAR PORTRAIT","WILDLIFE COLLECTION","🐻",["#283b35","#78916b"]),time:540,moves:160},
+{id:6,name:"Clownfish Garden",image:"https://miro.medium.com/v2/resize%3Afit%3A1400/0%2A3Nwq47q3t8BxiMzq.jpg",time:540,moves:160},
+{id:7,name:"Fox in Detail",image:"https://live.staticflickr.com/3635/3509571483_fe949ce06d_b.jpg",time:540,moves:160},
+{id:8,name:"Jellyfish Veil",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Parumbrosa_polylobata_01.jpg/1280px-Parumbrosa_polylobata_01.jpg",time:540,moves:160},
+{id:9,name:"Rhinoceros Portrait",image:makePoster("RHINOCEROS","WILDLIFE COLLECTION","🦏",["#34424b","#8b9ba2"]),time:480,moves:160},
+{id:10,name:"Giraffe Portrait",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Giraffe_in_profile.jpg?width=1800",time:480,moves:160},
+{id:11,name:"Ostrich Close-Up",image:"https://commons.wikimedia.org/wiki/Special:FilePath/OSTRICH_CLOSE_UP.jpg?width=1800",time:480,moves:160},
+{id:12,name:"Peacock Display",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Peacock_with_an_open_tail.jpg?width=1800",time:480,moves:160},
+{id:13,name:"Zebra Close-Up",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Zebra_Close-up.jpg?width=1800",time:420,moves:160},
+{id:14,name:"Leopard Face",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Leopard_face.jpg?width=1800",time:420,moves:160},
+{id:15,name:"Elephant Portrait",image:"https://commons.wikimedia.org/wiki/Special:FilePath/El%C3%A9phant_portrait.jpg?width=1800",time:420,moves:160},
+{id:16,name:"Tiger Close-Up",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Tiger_close_up.jpg?width=1800",time:420,moves:160},
+{id:17,name:"Flamingo Portrait",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Flamingo_portrait.jpg?width=1800",time:420,moves:160}];
+const ADULT_STAGES=stageSet([
+{name:"Clockwork Maze",image:"https://images.pexels.com/photos/2535386/pexels-photo-2535386.jpeg?auto=compress&dpr=1&h=750&w=1260",time:540},
+{name:"Glass Architecture",image:"https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=2000&q=90"},
+{name:"Precision Engineering",symbol:"⚙",colors:["#182a40","#607b91"]},{name:"Classic Motoring",symbol:"🏎",colors:["#29323c","#a45d43"]},{name:"Chess Strategy",symbol:"♟",colors:["#1e293b","#786b56"]},{name:"Modern Sculpture",symbol:"◈"},{name:"Mechanical Design",symbol:"⚙"},{name:"Ocean Exploration",symbol:"⚓"},{name:"Fine Timepiece",symbol:"◷"},{name:"City at Night",symbol:"▥"},{name:"Aviation Detail",symbol:"✈"},{name:"Architectural Lines",symbol:"⌂"},{name:"Luxury Interior",symbol:"◇"},{name:"Bridge Engineering",symbol:"〽"},{name:"Classic Camera",symbol:"▣"},{name:"Sailing Craft",symbol:"⛵"},{name:"Industrial Design",symbol:"⬡"}
+],480,160);
+const words=["Ant","Book","Cat","Drum","Eagle","Flower","Guitar","House","Ice","Juice","Kite","Lion","Moon","Nest","Orange","Piano","Queen","Rocket","Sun","Train","Umbrella","Violin","Whale","Xylophone","Yacht","Zebra"];
+const symbols=["🐜","📘","🐈","🥁","🦅","🌼","🎸","🏠","🧊","🧃","🪁","🦁","🌙","🪺","🍊","🎹","👑","🚀","☀️","🚆","☂️","🎻","🐋","🎼","🛥️","🦓"];
+const ALPHABET_STAGES=stageSet(words.map((word,i)=>({name:"Letter "+String.fromCharCode(65+i),subtitle:word.toUpperCase(),symbol:String.fromCharCode(65+i)+" "+symbols[i]})),600,180);
+const numberWords=["ONE","TWO","THREE","FOUR","FIVE","SIX","SEVEN","EIGHT","NINE","TEN","ELEVEN","TWELVE","THIRTEEN","FOURTEEN","FIFTEEN","SIXTEEN","SEVENTEEN","EIGHTEEN","NINETEEN","TWENTY"];
+const NUMBER_STAGES=stageSet(numberWords.map((word,i)=>({name:"Number "+(i+1),subtitle:word,symbol:String(i+1),colors:["#443052","#9b6e9d"]})),600,180);
+const fruitNames=["Apple","Banana","Orange","Strawberry","Grapes","Watermelon","Pineapple","Mango","Pear","Peach","Cherry","Lemon","Blueberry","Coconut","Papaya","Kiwi","Pomegranate"];
+const fruitSymbols=["🍎","🍌","🍊","🍓","🍇","🍉","🍍","🥭","🍐","🍑","🍒","🍋","🫐","🥥","🍈","🥝","🍎"];
+const FRUIT_STAGES=stageSet(fruitNames.map((name,i)=>({name,subtitle:"FRUIT COLLECTION",symbol:fruitSymbols[i],colors:["#284d3d","#8ca95c"]})),540,170);
+const COLLECTIONS=[{id:"adults",name:"Adults",stages:ADULT_STAGES},{id:"animals",name:"Animals",stages:ANIMAL_STAGES},{id:"alphabets",name:"Alphabets",stages:ALPHABET_STAGES},{id:"numbers",name:"Numbers",stages:NUMBER_STAGES},{id:"fruits",name:"Fruits",stages:FRUIT_STAGES}];
+let activeCollectionId="animals",ACTIVE_SLIDE_STAGES=ANIMAL_STAGES;
 let slideIndex=0,slideTiles=[],slideMoves=0,slideSeconds=0,slideClock=null,slideActive=false,slideImage="";
 const SLIDE_SIZE=3;
-/* All 17 Sliding Worlds pictures are open during the full-category review. */
-const SLIDE_OPEN_STAGES=SLIDE_STAGES.length;
-const SLIDE_PROGRESS_KEY="puzo-sliding-unlocked-through-v1";
-function getUnlockedThrough(){
- try{
-  const saved=Math.min(SLIDE_STAGES.length,Number(localStorage.getItem(SLIDE_PROGRESS_KEY))||0);
-  const unlocked=Math.max(SLIDE_OPEN_STAGES,saved);
-  localStorage.setItem(SLIDE_PROGRESS_KEY,String(unlocked));
-  return unlocked;
- }catch{return SLIDE_OPEN_STAGES;}
-}
-function unlockNextSlideStage(completedIndex){
- const unlocked=getUnlockedThrough();
- const next=Math.min(SLIDE_STAGES.length,completedIndex+2);
- if(next>unlocked){try{localStorage.setItem(SLIDE_PROGRESS_KEY,String(next));}catch{}}
-}
-function fmt(n){return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");}
-function showView(id){
- document.querySelectorAll(".view").forEach(view=>view.classList.toggle("active",view.id===id));
- window.scrollTo({top:0,behavior:"smooth"});
-}
+function getUnlockedThrough(){return ACTIVE_SLIDE_STAGES.length;}
 function stopSlideClock(){clearInterval(slideClock);slideClock=null;}
-function getBest(id){try{return localStorage.getItem("puzo-sliding-best-v2-"+id)||"—";}catch{return "—";}}
-function setBest(id,moves){try{const key="puzo-sliding-best-v2-"+id,old=Number(localStorage.getItem(key)||0);if(!old||moves<old)localStorage.setItem(key,String(moves));}catch{}}
+function getBest(id){try{const legacy=activeCollectionId==="animals"?"puzo-sliding-best-v2-"+id:null;return localStorage.getItem("puzo-sliding-best-v3-"+activeCollectionId+"-"+id)||(legacy&&localStorage.getItem(legacy))||"—";}catch{return "—";}}
+function setBest(id,moves){try{const key="puzo-sliding-best-v3-"+activeCollectionId+"-"+id,old=Number(localStorage.getItem(key)||0);if(!old||moves<old)localStorage.setItem(key,String(moves));}catch{}}
+function setActiveCollection(id){const c=COLLECTIONS.find(x=>x.id===id)||COLLECTIONS[0];activeCollectionId=c.id;ACTIVE_SLIDE_STAGES=c.stages;slideIndex=0;$("slideCollectionSelect").value=c.id;}
+$("slideCollectionSelect").addEventListener("change",event=>{if(slideActive){event.target.value=activeCollectionId;return;}setActiveCollection(event.target.value);openSliding(0);});
 function openSliding(index){
  document.body.classList.remove("sliding-immersive");
  if(index>=getUnlockedThrough())return;
  stopSlideClock();slideActive=false;slideIndex=Math.max(0,Math.min(getUnlockedThrough()-1,index));
- const stage=SLIDE_STAGES[slideIndex];slideImage=stage.image;$("slideReference").src=stage.image;$("slideReference").alt="Reference picture: "+stage.name;
+ const stage=ACTIVE_SLIDE_STAGES[slideIndex];slideImage=stage.image;$("slideReference").src=stage.image;$("slideReference").alt="Reference picture: "+stage.name;
  slideTiles=Array.from({length:SLIDE_SIZE*SLIDE_SIZE},(_,i)=>i);
  slideMoves=stage.moves;slideSeconds=stage.time;
  $("slideTime").textContent=fmt(slideSeconds);
@@ -59,6 +56,7 @@ function openSliding(index){
  $("slideStage").textContent=String(stage.id).padStart(2,"0");
  $("slideTime").textContent=fmt(slideSeconds);$("slideMoves").textContent=slideMoves;
  $("slideBest").textContent=getBest(stage.id);
+ $("slideCollectionSelect").value=activeCollectionId;$("slidePickerTitle").textContent="CHOOSE "+COLLECTIONS.find(c=>c.id===activeCollectionId).name.toUpperCase()+" STAGE";$("slidePickerCount").textContent=ACTIVE_SLIDE_STAGES.length+" STAGES · SWIPE ↔";
  $("slideBoard").style.gridTemplateColumns="repeat(3,minmax(0,1fr))";
  $("slideBoard").style.gridTemplateRows="repeat(3,minmax(0,1fr))";
  $("slideBoard").style.aspectRatio="1";
@@ -68,16 +66,16 @@ function openSliding(index){
 }
 function renderSlideStages(){
  const rail=$("slideStages");rail.innerHTML="";
- SLIDE_STAGES.forEach((stage,index)=>{
+ ACTIVE_SLIDE_STAGES.forEach((stage,index)=>{
   const card=document.createElement("button");card.type="button";
-  const locked=index>=getUnlockedThrough();
+  const locked=false;
   card.className="slide-picture-card"+(index===slideIndex?" active":"")+(locked?" locked":"");
   card.disabled=locked;
-  card.setAttribute("aria-label",locked?"Locked picture "+stage.id+": "+stage.name:"Choose picture "+stage.id+": "+stage.name);
+  card.setAttribute("aria-label","Choose "+COLLECTIONS.find(c=>c.id===activeCollectionId).name+" stage "+stage.id+": "+stage.name);
   const image=document.createElement("img");image.loading="lazy";image.src=stage.image;image.alt="";
   const line=document.createElement("div");line.className="slide-card-line";
-  const number=document.createElement("span");number.className="slide-card-no";number.textContent="PICTURE "+String(stage.id).padStart(2,"0");
-  const status=document.createElement("span");status.className="slide-card-status";status.textContent=locked?"🔒 LOCKED":(index===slideIndex?"SELECTED":"OPEN");
+  const number=document.createElement("span");number.className="slide-card-no";number.textContent="STAGE "+String(stage.id).padStart(2,"0");
+  const status=document.createElement("span");status.className="slide-card-status";status.textContent=index===slideIndex?"SELECTED":"OPEN";
   const name=document.createElement("strong");name.textContent=stage.name;
   line.append(number,status);card.append(image,line,name);
   if(!locked)card.addEventListener("click",()=>openSliding(index));
@@ -148,7 +146,7 @@ function moveSlideTile(position){
 function startSliding(){
  if(slideActive)return;
  document.body.classList.add("sliding-immersive");
- createSlideArrangement();const stage=SLIDE_STAGES[slideIndex];
+ createSlideArrangement();const stage=ACTIVE_SLIDE_STAGES[slideIndex];
  slideMoves=stage.moves;slideSeconds=stage.time;slideActive=true;
  $("slideStart").textContent="RESTART";
  $("slideStart").setAttribute("aria-label","Return to picture categories");
@@ -166,13 +164,13 @@ function finishSliding(won,reason){
  const resultImage=$("resultImage");
  if(won){
   document.body.classList.remove("sliding-immersive");
-  resultImage.src=slideImage;resultImage.alt="Completed picture: "+SLIDE_STAGES[slideIndex].name;resultImage.classList.remove("hidden");
-  const used=SLIDE_STAGES[slideIndex].moves-slideMoves;setBest(SLIDE_STAGES[slideIndex].id,used);
+  resultImage.src=slideImage;resultImage.alt="Completed picture: "+ACTIVE_SLIDE_STAGES[slideIndex].name;resultImage.classList.remove("hidden");
+  const used=ACTIVE_SLIDE_STAGES[slideIndex].moves-slideMoves;setBest(ACTIVE_SLIDE_STAGES[slideIndex].id,used);
   unlockNextSlideStage(slideIndex);renderSlideStages();
-  $("slideBest").textContent=getBest(SLIDE_STAGES[slideIndex].id);
-  $("modalEyebrow").textContent="SLIDING WORLDS · STAGE COMPLETE";
+  $("slideBest").textContent=getBest(ACTIVE_SLIDE_STAGES[slideIndex].id);
+  $("modalEyebrow").textContent="SLIDING WORLDS · "+COLLECTIONS.find(c=>c.id===activeCollectionId).name.toUpperCase()+" COMPLETE";
   $("modalTitle").textContent="Congratulations!";
-  $("resultText").textContent="You successfully restored "+SLIDE_STAGES[slideIndex].name+" in "+used+" moves. "+(slideIndex+1<getUnlockedThrough()?"The next picture is now ready to play!":"You have completed every currently available picture.");
+  $("resultText").textContent="You successfully restored "+ACTIVE_SLIDE_STAGES[slideIndex].name+" in "+used+" moves. "+(slideIndex+1<getUnlockedThrough()?"The next picture is now ready to play!" :"You have completed this collection.");
   $("modalAction").textContent=slideIndex+1<getUnlockedThrough()?"UNLOCKED · NEXT STAGE":"BACK TO PUZZLE WORLD";
   $("modalAction").onclick=()=>{
    $("complete").classList.add("hidden");
@@ -203,7 +201,7 @@ function renderFeaturedDemo(){
  const game=FEATURED_GAMES[featuredIndex],root=$("featureDemo");
  if(!root)return;
  const status=$("featureDemoStatus");
- const lion=SLIDE_STAGES[0].image;
+ const lion=ANIMAL_STAGES[0].image;
  const rotationImage="https://commons.wikimedia.org/wiki/Special:FilePath/Rubiks_cube.jpg?width=1200";
  $("featuredGame").dataset.game=game.key;
  $("featuredKicker").textContent=game.kicker;
@@ -287,7 +285,7 @@ function startGameRailMotion(){}
 
 function nextFeatured(){featuredIndex=(featuredIndex+1)%FEATURED_GAMES.length;renderFeaturedDemo();}
 function launchGame(game){
- if(game==="sliding"){openSliding(0);return;}
+ if(game==="sliding"){setActiveCollection("animals");openSliding(0);return;}
  if(game==="rotation"){window.location.assign("./rotation-lab.html");return;}
  if(game==="shape"){window.location.assign("./shape-logic.html");return;}
 }
