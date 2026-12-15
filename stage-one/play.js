@@ -440,15 +440,7 @@ $("slideStart").addEventListener("click",()=>{
 });
 $("modalAction").addEventListener("click",()=>{});
 $("complete").addEventListener("click",event=>{if(event.target.id==="complete")$("complete").classList.add("hidden");});
-function renderFallingCardArt(){
- const art=document.querySelector(".falling-art");if(!art)return;
- const cells=Array(60).fill("");
- const put=(r,c,color)=>{if(r>=0&&r<6&&c>=0&&c<10)cells[r*10+c]=color};
- [[0,3,"red"],[0,4,"cyan"],[0,5,"cyan"],[0,6,"cyan"],[0,8,"purple"],[0,9,"purple"],[1,0,"red"],[1,2,"cyan"],[1,3,"cyan"],[1,7,"purple"],[1,8,"purple"],[1,9,"purple"],[2,0,"red"],[2,2,"cyan"],[2,4,"green"],[2,6,"blue"],[2,7,"blue"],[2,8,"blue"],[2,9,"purple"],[3,0,"red"],[3,1,"green"],[3,2,"green"],[3,3,"green"],[3,4,"purple"],[3,6,"blue"],[3,7,"blue"],[3,8,"blue"],[3,9,"purple"]].forEach(([r,c,color])=>put(r,c,color));
- [[1,4],[1,5],[2,5],[3,5]].forEach(([r,c])=>put(r,c,"gold"));
- art.innerHTML="";
- cells.forEach(color=>{const cell=document.createElement("i");if(color)cell.className="gem "+color;art.append(cell)});
-}
+
 renderFeaturedDemo();
 renderFallingCardArt();
 startGameRailMotion();
