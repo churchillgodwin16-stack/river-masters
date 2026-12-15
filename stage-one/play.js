@@ -26,7 +26,21 @@ const ANIMAL_STAGES=[
 const ADULT_STAGES=stageSet([
 {name:"Clockwork Maze",image:"https://images.pexels.com/photos/2535386/pexels-photo-2535386.jpeg?auto=compress&dpr=1&h=750&w=1260",time:540},
 {name:"Glass Architecture",image:"https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=2000&q=90"},
-{name:"Precision Engineering",symbol:"⚙",colors:["#182a40","#607b91"]},{name:"Classic Motoring",symbol:"🏎",colors:["#29323c","#a45d43"]},{name:"Chess Strategy",symbol:"♟",colors:["#1e293b","#786b56"]},{name:"Modern Sculpture",symbol:"◈"},{name:"Mechanical Design",symbol:"⚙"},{name:"Ocean Exploration",symbol:"⚓"},{name:"Fine Timepiece",symbol:"◷"},{name:"City at Night",symbol:"▥"},{name:"Aviation Detail",symbol:"✈"},{name:"Architectural Lines",symbol:"⌂"},{name:"Luxury Interior",symbol:"◇"},{name:"Bridge Engineering",symbol:"〽"},{name:"Classic Camera",symbol:"▣"},{name:"Sailing Craft",symbol:"⛵"},{name:"Industrial Design",symbol:"⬡"}
+{name:"Precision Engineering",image:"https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1400&q=85"},
+{name:"Classic Motoring",image:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=85"},
+{name:"Chess Strategy",image:"https://images.unsplash.com/photo-1586165368502-1bad197a6461?auto=format&fit=crop&w=1400&q=85"},
+{name:"Modern Sculpture",image:"https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=1400&q=85"},
+{name:"Mechanical Design",image:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1400&q=85"},
+{name:"Ocean Exploration",image:"https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1400&q=85"},
+{name:"Fine Timepiece",image:"https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=1400&q=85"},
+{name:"City at Night",image:"https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1400&q=85"},
+{name:"Aviation Detail",image:"https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1400&q=85"},
+{name:"Architectural Lines",image:"https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1400&q=85"},
+{name:"Luxury Interior",image:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85"},
+{name:"Bridge Engineering",image:"https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1400&q=85"},
+{name:"Classic Camera",image:"https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1400&q=85"},
+{name:"Sailing Craft",image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=85"},
+{name:"Modern Industrial Design",image:"https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1400&q=85"}
 ],480,160);
 const words=["Ant","Book","Cat","Drum","Eagle","Flower","Guitar","House","Ice","Juice","Kite","Lion","Moon","Nest","Orange","Piano","Queen","Rocket","Sun","Train","Umbrella","Violin","Whale","Xylophone","Yacht","Zebra"];
 const symbols=["🐜","📘","🐈","🥁","🦅","🌼","🎸","🏠","🧊","🧃","🪁","🦁","🌙","🪺","🍊","🎹","👑","🚀","☀️","🚆","☂️","🎻","🐋","🎼","🛥️","🦓"];
@@ -37,7 +51,9 @@ const fruitNames=["Apple","Banana","Orange","Strawberry","Grapes","Watermelon","
 const fruitSymbols=["🍎","🍌","🍊","🍓","🍇","🍉","🍍","🥭","🍐","🍑","🍒","🍋","🫐","🥥","🍈","🥝","🍎"];
 const FRUIT_STAGES=stageSet(fruitNames.map((name,i)=>({name,subtitle:"FRUIT COLLECTION",symbol:fruitSymbols[i],colors:["#284d3d","#8ca95c"]})),540,170);
 const COLLECTIONS=[{id:"adults",name:"Adults",stages:ADULT_STAGES},{id:"animals",name:"Animals",stages:ANIMAL_STAGES},{id:"alphabets",name:"Alphabets",stages:ALPHABET_STAGES},{id:"numbers",name:"Numbers",stages:NUMBER_STAGES},{id:"fruits",name:"Fruits",stages:FRUIT_STAGES}];
-const ACTIVE_SLIDE_STAGES=COLLECTIONS.flatMap(collection=>collection.stages.map(stage=>({...stage,collectionId:collection.id,collectionName:collection.name})));
+let activeCollectionId="adults";
+let ACTIVE_SLIDE_STAGES=COLLECTIONS.find(collection=>collection.id===activeCollectionId).stages.map(stage=>({...stage,collectionId:activeCollectionId,collectionName:"Adults"}));
+function setActiveSlideCollection(id){const collection=COLLECTIONS.find(item=>item.id===id);if(!collection)return;activeCollectionId=id;ACTIVE_SLIDE_STAGES=collection.stages.map(stage=>({...stage,collectionId:collection.id,collectionName:collection.name}));slideIndex=0;}
 let slideIndex=0,slideTiles=[],slideMoves=0,slideSeconds=0,slideClock=null,slideActive=false,slideImage="",showTileNumbers=true;
 const SLIDE_SIZE=3;
 function getUnlockedThrough(){return ACTIVE_SLIDE_STAGES.length;}
@@ -57,7 +73,7 @@ function openSliding(index){
  $("slideStage").textContent=String(stage.id).padStart(2,"0");
  $("slideTime").textContent=fmt(slideSeconds);$("slideMoves").textContent=slideMoves;
  $("slideBest").textContent=getBest(stage);
- $("slidePickerTitle").textContent="CHOOSE A PICTURE";$("slidePickerCount").textContent=ACTIVE_SLIDE_STAGES.length+" PICTURES · FIVE COLLECTIONS";
+ $("slidePickerTitle").textContent=stage.collectionName.toUpperCase()+" · CHOOSE A PICTURE";$("slidePickerCount").textContent=ACTIVE_SLIDE_STAGES.length+" STAGES";$("slideCollection").value=activeCollectionId;
  $("slideBoard").style.gridTemplateColumns="repeat(3,minmax(0,1fr))";
  $("slideBoard").style.gridTemplateRows="repeat(3,minmax(0,1fr))";
  $("slideBoard").style.aspectRatio="1";
@@ -197,17 +213,17 @@ function finishSliding(won,reason){
 const FEATURED_GAMES=[
  {key:"falling",name:"Falling Block Puzzle",kicker:"GAMEPLAY SAMPLE · JEWEL BLOCKS",description:"Move and rotate glowing jewel shapes as they fall. Complete full lines and keep the board clear.",steps:["WATCH THE NEXT JEWEL SHAPE","MOVE AND ROTATE IT","CLEAR A COMPLETE LINE"]},
  {key:"sliding",name:"Sliding Puzzle",kicker:"GAMEPLAY SAMPLE · SLIDING PUZZLE",description:"Move neighbouring picture tiles into the empty space and rebuild the complete picture.",steps:["SLIDE A NEIGHBOURING TILE","THE EMPTY SPACE GUIDES EACH MOVE","RESTORE THE COMPLETE PICTURE"]},
- {key:"jigsaw",name:"Jigsaw Puzzle",kicker:"GAMEPLAY SAMPLE · PICTURE ASSEMBLY",description:"Pick up loose picture pieces and fit their interlocking edges into matching spaces.",steps:["PICK UP A SHAPED PIECE","MATCH ITS EDGES TO THE BOARD","ASSEMBLE THE FULL PICTURE"]},
- {key:"word",name:"Word Search Puzzle",kicker:"GAMEPLAY SAMPLE · WORD DISCOVERY",description:"Trace hidden words with your finger across, down and diagonally. Found words stay highlighted.",steps:["SCAN THE LETTER GRID","TRACE A HIDDEN WORD","FIND EVERY WORD IN THE LIST"]}
+ {key:"word",name:"Word Search Puzzle",kicker:"GAMEPLAY SAMPLE · WORD DISCOVERY",description:"Trace hidden words with your finger across, down and diagonally. Found words stay highlighted.",steps:["SCAN THE LETTER GRID","TRACE A HIDDEN WORD","FIND EVERY WORD IN THE LIST"]},
+ {key:"jigsaw",name:"Jigsaw Puzzle",kicker:"GAMEPLAY SAMPLE · PICTURE ASSEMBLY",description:"Pick up loose picture pieces and fit their interlocking edges into matching spaces.",steps:["PICK UP A SHAPED PIECE","MATCH ITS EDGES TO THE BOARD","ASSEMBLE THE FULL PICTURE"]}
 ];
 function renderFeaturedDemo(){
  const game=FEATURED_GAMES[featuredIndex],root=$("featureDemo");
  if(!root)return;
  const status=$("featureDemoStatus");
- const featuredCollection=COLLECTIONS[featuredCollectionIndex%COLLECTIONS.length];
- const featuredStage=featuredCollection.stages[0];
+ const featuredCollection=COLLECTIONS.find(item=>item.id==="animals");
+ const featuredStage=featuredCollection.stages.find(stage=>stage.name==="Kingfisher Detail")||featuredCollection.stages[0];
  const lion=featuredStage.image;
- featuredCollectionIndex=(featuredCollectionIndex+1)%COLLECTIONS.length;
+ const tigerImage="https://commons.wikimedia.org/wiki/Special:FilePath/Tiger_close_up.jpg?width=1800";
  const rotationImage="https://commons.wikimedia.org/wiki/Special:FilePath/Rubiks_cube.jpg?width=1200";
  $("featuredGame").dataset.game=game.key;
  $("featuredKicker").textContent=game.kicker;
@@ -216,7 +232,7 @@ function renderFeaturedDemo(){
  $("featuredGame").setAttribute("aria-label","Play featured game: "+game.name);
  clearInterval(featuredTimer);clearTimeout(featuredTimer);featuredFrame=0;
  if(game.key==="sliding"){
-  root.innerHTML='<div class="feature-demo-caption">STAGE 01 · '+featuredCollection.name.toUpperCase()+' · '+featuredStage.name.toUpperCase()+'</div><div class="lion-demo-scene" id="lionDemoScene"><img class="lion-demo-whole" src="'+lion+'" alt="Complete Stage 1 lion picture"><div class="lion-demo-grid" id="lionDemoGrid"></div></div><div class="feature-demo-progress"><span id="lionDemoProgress"></span></div>';
+  root.innerHTML='<div class="feature-demo-caption">ANIMALS · KINGFISHER DETAIL</div><div class="lion-demo-scene" id="lionDemoScene"><img class="lion-demo-whole" src="'+lion+'" alt="Complete Stage 1 lion picture"><div class="lion-demo-grid" id="lionDemoGrid"></div></div><div class="feature-demo-progress"><span id="lionDemoProgress"></span></div>';
   const scene=$("lionDemoScene"),grid=$("lionDemoGrid"),progress=$("lionDemoProgress");
   const states=[
    [0,1,2,3,4,5,6,7,null],
@@ -249,28 +265,28 @@ function renderFeaturedDemo(){
   function step(){
    tick++;
    if(tick===1){scene.classList.remove("is-split");status.textContent="THE COMPLETE "+featuredStage.name.toUpperCase()+" PICTURE";}
-   else if(tick===3){draw(states[0]);scene.classList.add("is-split");status.textContent=featuredCollection.name.toUpperCase()+" IMAGE DIVIDES INTO EIGHT TILES";}
+   else if(tick===3){draw(states[0]);scene.classList.add("is-split");status.textContent="ANIMAL PICTURE DIVIDES INTO EIGHT TILES";}
    else if(tick>=4&&tick<=14){draw(states[Math.min(states.length-1,tick-4)]);status.textContent="SLIDE A NEIGHBOURING PICTURE TILE INTO THE EMPTY SPACE";}
-   else if(tick===15){scene.classList.remove("is-split");status.textContent=featuredCollection.name.toUpperCase()+" PICTURE IS RESTORED";}
+   else if(tick===15){scene.classList.remove("is-split");status.textContent="KINGFISHER PICTURE IS RESTORED";}
    else if(tick>=18){clearInterval(featuredTimer);featuredTimer=setTimeout(nextFeatured,1200);return;}
    progress.style.width=Math.min(100,tick/15*100)+"%";
   }
   step();featuredTimer=setInterval(step,900);
  }else if(game.key==="jigsaw"){
   root.innerHTML='<div class="feature-demo-caption">JIGSAW PUZZLE · PICK AND PLACE</div><div class="jigsaw-mini" id="jigsawMini"></div><div class="feature-demo-progress"><span id="jigsawProgress"></span></div>';
-  const mini=$("jigsawMini"),progress=$("jigsawProgress"),image=featuredStage.image;let tick=0;
+  const mini=$("jigsawMini"),progress=$("jigsawProgress"),image=tigerImage;let tick=0;
   for(let i=0;i<9;i++){const cell=document.createElement("span");cell.style.backgroundImage='url("'+image+'")';cell.style.backgroundSize="300% 300%";cell.style.backgroundPosition=((i%3)*50)+"% "+(Math.floor(i/3)*50)+"%";mini.append(cell);}
   function step(){tick++;const cells=Array.from(mini.children);cells.forEach((c,i)=>c.classList.toggle("placed",i<Math.min(9,tick)));status.textContent=tick<9?"PICK UP AND PLACE EACH PICTURE PIECE":"THE COMPLETE PICTURE IS ASSEMBLED";progress.style.width=(Math.min(9,tick)/9*100)+"%";if(tick>=11){clearInterval(featuredTimer);featuredTimer=setTimeout(nextFeatured,1200);}}
   step();featuredTimer=setInterval(step,650);
  }else if(game.key==="word"){
-  root.innerHTML='<div class="feature-demo-caption">WORD SEARCH · FIND THE HIDDEN WORD</div><div class="word-mini" id="wordMini"><span>W</span><span>O</span><span>R</span><span>D</span><span>S</span><span>E</span><span>A</span><span>R</span><span>C</span><span>H</span><span>A</span><span>P</span><span>P</span><span>L</span><span>E</span><span>M</span></div><div class="feature-demo-progress"><span id="wordProgress"></span></div>';
+  root.innerHTML='<div class="feature-demo-caption">WORD SEARCH · WHITE LETTER BOARD</div><div class="word-mini" id="wordMini"><span>W</span><span>O</span><span>R</span><span>D</span><span>S</span><span>E</span><span>A</span><span>R</span><span>C</span><span>H</span><span>A</span><span>P</span><span>P</span><span>L</span><span>E</span><span>M</span><span>T</span><span>I</span><span>G</span><span>E</span><span>R</span><span>F</span><span>R</span><span>U</span><span>I</span><span>T</span><span>S</span><span>N</span><span>U</span><span>M</span><span>B</span><span>E</span><span>R</span><span>S</span><span>A</span><span>W</span></div><div class="feature-demo-progress"><span id="wordProgress"></span></div>';
   const cells=Array.from($("wordMini").children),progress=$("wordProgress");let tick=0;
   function step(){tick++;cells.forEach((c,i)=>c.classList.toggle("found",i<Math.min(5,tick)));status.textContent=tick<5?"LOOK FOR WORDS ACROSS, DOWN OR DIAGONALLY":"WORD FOUND · KEEP SEARCHING";progress.style.width=(Math.min(5,tick)/5*100)+"%";if(tick>=7){clearInterval(featuredTimer);featuredTimer=setTimeout(nextFeatured,1200);}}
   step();featuredTimer=setInterval(step,700);
  }else if(game.key==="falling"){
-  root.innerHTML='<div class="feature-demo-caption">FALLING BLOCK · COMPLETE THE LINE</div><div class="falling-mini" id="fallingMini"></div><div class="feature-demo-progress"><span id="fallingProgress"></span></div>';
-  const mini=$("fallingMini"),progress=$("fallingProgress");let tick=0;for(let i=0;i<30;i++)mini.append(document.createElement("span"));
-  function step(){tick++;const cells=Array.from(mini.children);cells.forEach((c,i)=>c.classList.toggle("filled",([22,23,24,25,26,27,28,29].includes(i))||(tick>2&&[2,8,14,20].includes(i))));status.textContent=tick<4?"MOVE AND ROTATE THE FALLING SHAPE":"A COMPLETE LINE CLEARS THE BOARD";progress.style.width=(Math.min(6,tick)/6*100)+"%";if(tick>=7){clearInterval(featuredTimer);featuredTimer=setTimeout(nextFeatured,1200);}}
+  root.innerHTML='<div class="feature-demo-caption">FALLING BLOCK · JEWEL BOARD</div><div class="falling-scene"><div class="falling-mini" id="fallingMini"></div></div><div class="feature-demo-progress"><span id="fallingProgress"></span></div>';
+  const mini=$("fallingMini"),progress=$("fallingProgress");let tick=0;for(let i=0;i<50;i++)mini.append(document.createElement("span"));
+  function step(){tick++;const cells=Array.from(mini.children);cells.forEach((c,i)=>c.classList.toggle("filled",([40,41,42,43,44,45,46,47,48,49].includes(i))||(tick>2&&[2,7,12,17].includes(i))));status.textContent=tick<4?"MOVE AND ROTATE THE FALLING SHAPE":"A COMPLETE LINE CLEARS THE BOARD";progress.style.width=(Math.min(6,tick)/6*100)+"%";if(tick>=7){clearInterval(featuredTimer);featuredTimer=setTimeout(nextFeatured,1200);}}
   step();featuredTimer=setInterval(step,700);
  }else if(game.key==="rotation"){
   root.innerHTML='<div class="feature-demo-caption">ROTATION LAB · STAGE 01</div><div class="rotation-demo" id="rotationDemo"><div class="rotation-photo-grid" id="rotationPhotoGrid"></div><div class="rotation-demo-hint">TAP A FRAGMENT · TURN 90°</div></div><div class="feature-demo-progress"><span id="rotationDemoProgress"></span></div>';
@@ -314,6 +330,8 @@ function launchGame(game){
  if(game==="rotation"){window.location.assign("./rotation-lab.html");return;}
  if(game==="shape"){window.location.assign("./shape-logic.html");return;}
 }
+const slideCollection=$("slideCollection");
+slideCollection.addEventListener("change",()=>{setActiveSlideCollection(slideCollection.value);openSliding(0);});
 const gameRail=$("gameGallery");
 gameRail.addEventListener("click",event=>{
  const card=event.target.closest("[data-game]");if(!card)return;
