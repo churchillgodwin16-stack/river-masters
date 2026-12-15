@@ -33,6 +33,7 @@ body>main{position:relative;z-index:1}
 @keyframes gameSpark{0%{opacity:0;transform:translate(0,0) scale(.5)}18%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(0)}}
 .game-react-shake{animation:gameReactShake .22s ease}@keyframes gameReactShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
 @media(prefers-reduced-motion:reduce){.game-reaction-toast,.game-reaction-spark,.game-react-shake{animation-duration:.01ms!important}}
+.tile.correct{border-color:#a9ffe6;box-shadow:inset 0 0 0 2px #a9ffe688,0 0 15px #45e9c688,0 0 24px #3f9bff55;filter:saturate(1.12) brightness(1.08)}
 </style></head><body><div class="game-reaction-layer" id="reactionLayer" aria-hidden="true"></div><main>
 <header class="top"><div class="brand"><b>✦</b> PUZZLE WORLD</div><a class="back" href="./index.html">← ALL PUZZLES</a></header>
 <section class="intro"><img id="photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Lion_front_view_portrait.jpg?width=1200" alt="Lion wildlife photograph"><div><div class="eyebrow">PUZZLE 02 · SLIDING WORLDS</div><h1 id="title">The King</h1><p class="muted">Slide each tile beside the empty space. Restore the photograph.</p><button class="btn" id="start">Start puzzle</button><button class="btn alt" id="restart">Restart</button></div></section>

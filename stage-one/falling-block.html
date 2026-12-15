@@ -73,6 +73,12 @@ main{width:min(560px,100%);margin:auto}
 .game-react-shake{animation:gameReactShake .22s ease}@keyframes gameReactShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
 @media(prefers-reduced-motion:reduce){.game-reaction-toast,.game-reaction-spark,.game-react-shake{animation-duration:.01ms!important}}
 body{transition:background 1s ease}body[data-stage="2"]{background:radial-gradient(ellipse at 50% 18%,#164a66 0,#15233d 48%,#090e20 100%)}body[data-stage="3"]{background:radial-gradient(ellipse at 50% 18%,#53305e 0,#251d49 48%,#090e20 100%)}body[data-stage="4"]{background:radial-gradient(ellipse at 50% 18%,#5b3a24 0,#25223f 48%,#090e20 100%)}body[data-stage="5"]{background:radial-gradient(ellipse at 50% 18%,#145c58 0,#172b48 48%,#080e20 100%)}body[data-stage="6"]{background:radial-gradient(ellipse at 50% 18%,#5b2455 0,#28204c 48%,#080e20 100%)}body[data-stage="7"]{background:radial-gradient(ellipse at 50% 18%,#344e87 0,#1c2547 48%,#080e20 100%)}
+body[data-stage="2"] .gem{filter:hue-rotate(38deg) saturate(1.25) brightness(1.12)}
+body[data-stage="3"] .gem{filter:hue-rotate(105deg) saturate(1.35) brightness(1.14)}
+body[data-stage="4"] .gem{filter:hue-rotate(165deg) saturate(1.3) brightness(1.12)}
+body[data-stage="5"] .gem{filter:hue-rotate(220deg) saturate(1.35) brightness(1.14)}
+body[data-stage="6"] .gem{filter:hue-rotate(275deg) saturate(1.3) brightness(1.13)}
+body[data-stage="7"] .gem{filter:hue-rotate(320deg) saturate(1.35) brightness(1.16)}
 </style>
 </head>
 <body><div class="game-reaction-layer" id="reactionLayer" aria-hidden="true"></div>
