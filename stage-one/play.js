@@ -466,6 +466,6 @@ moveSlideTile=function(position){
 };
 const puzoOriginalFinishSliding=finishSliding;
 finishSliding=function(won,reason){
- if(won){const stage=ACTIVE_SLIDE_STAGES[slideIndex],used=stage.moves-slideMoves;PuzoRewards.record("sliding",stage.collectionId+"-"+stage.id,used,"min");PuzoRewards.award("sliding","stage_complete",100,"PICTURE RESTORED",stage.collectionName+" · STAGE "+stage.id);}
+ if(won){const stage=ACTIVE_SLIDE_STAGES[slideIndex],used=stage.moves-slideMoves;PuzoRewards.collectPicture("sliding",stage.collectionId+"-"+stage.id,stage.name,stage.image);PuzoRewards.record("sliding",stage.collectionId+"-"+stage.id,used,"min");PuzoRewards.award("sliding","stage_complete",100,"PICTURE RESTORED",stage.collectionName+" · STAGE "+stage.id);}
  puzoOriginalFinishSliding(won,reason);
 };
