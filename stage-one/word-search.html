@@ -69,7 +69,7 @@ attemptWord=function(a,b){
  if(found.size>before){
   const solvedWord=Array.from(found.keys()).slice(-1)[0]||"WORD";
   PuzoRewards.award("word-search","word_found",10+solvedWord.length,"WORD FOUND · "+solvedWord,found.size+" OF "+activeWords().length);
-  if(found.size===activeWords().length){PuzoRewards.record("word-search",topics[topic].name+"-"+stage,seconds,"max");PuzoRewards.award("word-search","stage_complete",90,"WORD GRID CLEARED",topics[topic].name+" · STAGE "+stage);}
+  if(found.size===activeWords().length){PuzoRewards.dailyProgress("word-search",1);PuzoRewards.record("word-search",topics[topic].name+"-"+stage,seconds,"max");PuzoRewards.award("word-search","stage_complete",90,"WORD GRID CLEARED",topics[topic].name+" · STAGE "+stage);}
  }
 };
 $("new").onclick=newGrid;$("mode").onchange=newGrid;$("clear").onclick=()=>{first=null;clearPreview()};$("hint").onclick=()=>{let p=placements.find(x=>!found.has(x.word));if(!p)return;$("message").textContent="Look for a word beginning with "+p.word[0]+".";let i=p.cells[0];$("grid").children[i].classList.add("preview")};$("next").onclick=()=>{stage++;saveWordStage();react("STAGE "+stage+" · NEW GRID","good",true);newGrid()};stage=loadSavedWordStage(topic);renderTopics();newGrid();
