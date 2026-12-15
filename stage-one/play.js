@@ -128,7 +128,7 @@ function getUnlockedThrough(){return ACTIVE_SLIDE_STAGES.length;}
 function unlockNextSlideStage(){/* Every collection stage stays open during development. */}
 function stopSlideClock(){clearInterval(slideClock);slideClock=null;}
 function getBest(stage){try{const key="puzo-sliding-best-v4-"+stage.collectionId+"-"+stage.id;const legacy=stage.collectionId==="animals"?(localStorage.getItem("puzo-sliding-best-v3-animals-"+stage.id)||localStorage.getItem("puzo-sliding-best-v2-"+stage.id)):"—";return localStorage.getItem(key)||legacy||"—";}catch{return "—";}}
-function setBest(stage,moves){try{const key="puzo-sliding-best-v4-"+stage.collectionId+"-"+stage.id,old=Number(localStorage.getItem(key)||0);if(!old||moves<old)localStorage.setItem(key,String(moves));}catch{}}
+function setBest(stage,moves){try{const key="puzo-sliding-best-v4-"+stage.collectionId+"-"+stage.id,old=Number(localStorage.getItem(key)||0);if(!old||moves<old){localStorage.setItem(key,String(moves));window.dispatchEvent(new CustomEvent("puzzleword:data-changed"));}}catch{}}
 function openSliding(index){
  document.body.classList.remove("sliding-immersive");
  if(index>=getUnlockedThrough())return;
