@@ -223,7 +223,7 @@ function renderFeaturedDemo(){
  const featuredCollection=COLLECTIONS.find(item=>item.id==="animals");
  const featuredStage=featuredCollection.stages.find(stage=>stage.name==="Kingfisher Detail")||featuredCollection.stages[0];
  const lion=featuredStage.image;
- const tigerImage="https://commons.wikimedia.org/wiki/Special:FilePath/Tiger_close_up.jpg?width=1800";
+ const tigerImage="https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=1200&q=90";
  const rotationImage="https://commons.wikimedia.org/wiki/Special:FilePath/Rubiks_cube.jpg?width=1200";
  $("featuredGame").dataset.game=game.key;
  $("featuredKicker").textContent=game.kicker;
@@ -275,7 +275,7 @@ function renderFeaturedDemo(){
  }else if(game.key==="jigsaw"){
   root.innerHTML='<div class="feature-demo-caption">JIGSAW PUZZLE · PICK AND PLACE</div><div class="jigsaw-mini" id="jigsawMini"></div><div class="feature-demo-progress"><span id="jigsawProgress"></span></div>';
   const mini=$("jigsawMini"),progress=$("jigsawProgress"),image=tigerImage;let tick=0;
-  for(let i=0;i<9;i++){const cell=document.createElement("span");cell.style.backgroundImage='url("'+image+'")';cell.style.backgroundSize="300% 300%";cell.style.backgroundPosition=((i%3)*50)+"% "+(Math.floor(i/3)*50)+"%";mini.append(cell);}
+  for(let i=0;i<9;i++){const cell=document.createElement("span");cell.className="jigsaw-demo-piece";cell.style.backgroundImage='url("'+image+'")';cell.style.backgroundSize="300% 300%";cell.style.backgroundPosition=((i%3)*50)+"% "+(Math.floor(i/3)*50)+"%";mini.append(cell);}
   function step(){tick++;const cells=Array.from(mini.children);cells.forEach((c,i)=>c.classList.toggle("placed",i<Math.min(9,tick)));status.textContent=tick<9?"PICK UP AND PLACE EACH PICTURE PIECE":"THE COMPLETE PICTURE IS ASSEMBLED";progress.style.width=(Math.min(9,tick)/9*100)+"%";if(tick>=11){clearInterval(featuredTimer);featuredTimer=setTimeout(nextFeatured,1200);}}
   step();featuredTimer=setInterval(step,650);
  }else if(game.key==="word"){
@@ -284,7 +284,7 @@ function renderFeaturedDemo(){
   function step(){tick++;cells.forEach((c,i)=>c.classList.toggle("found",i<Math.min(5,tick)));status.textContent=tick<5?"LOOK FOR WORDS ACROSS, DOWN OR DIAGONALLY":"WORD FOUND · KEEP SEARCHING";progress.style.width=(Math.min(5,tick)/5*100)+"%";if(tick>=7){clearInterval(featuredTimer);featuredTimer=setTimeout(nextFeatured,1200);}}
   step();featuredTimer=setInterval(step,700);
  }else if(game.key==="falling"){
-  root.innerHTML='<div class="feature-demo-caption">FALLING BLOCK · GLOWING JEWEL FIELD</div><div class="falling-scene"><div class="falling-mini" id="fallingMini"></div></div><div class="feature-demo-progress"><span id="fallingProgress"></span></div>';
+  root.innerHTML='<div class="feature-demo-caption">FALLING BLOCK · GLOWING JEWEL FIELD</div><div class="falling-scene"><div class="falling-demo-title">FALLING BLOCKS PUZZLE</div><div class="falling-mini" id="fallingMini"></div></div><div class="feature-demo-progress"><span id="fallingProgress"></span></div>';
   const mini=$("fallingMini"),progress=$("fallingProgress"),cols=10,rows=7;let tick=0;
   const cells=[];for(let i=0;i<cols*rows;i++){const cell=document.createElement("span");mini.append(cell);cells.push(cell)}
   const settled=[[50,"red"],[51,"cyan"],[52,"cyan"],[53,"cyan"],[56,"purple"],[57,"purple"],[58,"purple"],[59,"purple"],[60,"red"],[61,"cyan"],[62,"green"],[63,"purple"],[66,"blue"],[67,"blue"],[68,"blue"],[69,"purple"]];
