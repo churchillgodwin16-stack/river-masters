@@ -2,7 +2,7 @@ const $=id=>document.getElementById(id);
 let featuredTimer=null,featuredIndex=0,featuredFrame=0;
 
 const SLIDE_STAGES=[
- {id:1,name:"The King",image:"https://images.unsplash.com/photo-1711976219702-83c9fe83b07f?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=90&w=2000",time:300,moves:100},
+ {id:1,name:"The King",image:"https://images.unsplash.com/photo-1711976219702-83c9fe83b07f?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=90&w=2000",time:600,moves:100},
  {id:2,name:"Kingfisher Detail",image:"https://www.sony.eu/alphauniverse/assets/2020/11/petar-sabol-sony-alpha-7RM4-close-up-of-a-kingfisher-with-an-orange-breast-and-piercing-black-eyes-scaled.jpg",time:300,moves:100},
  {id:3,name:"Butterfly’s Eye",image:"https://cdn.fstoppers.com/styles/xlarge/s3/media/2021/09/29/nando-rf100mm-butterfly-04.jpg?itok=b_MDNtTE",time:300,moves:100},
  {id:4,name:"Koi Convergence",image:"https://www.maff.go.jp/j/pr/aff/category/img/thumb/category_308.jpg",time:300,moves:100},
@@ -96,10 +96,10 @@ function createSlideArrangement(){
   return options;
  };
  // Every stage keeps the same eight picture tiles and one empty space.
- // Stage 1 uses a short, fair scramble so the clear picture remains easy to recognise.
- // Later pictures receive gradually more legal moves. No reverse move is allowed immediately.
- const scrambleSteps=6+slideIndex*2;
- const minimumDisplaced=Math.min(7,3+Math.floor(slideIndex/2));
+ // Stage 1 is a gentle first success: only four legal slides, with ten minutes to learn.
+ // Later pictures increase gradually. No reverse move is allowed immediately.
+ const scrambleSteps=4+slideIndex*2;
+ const minimumDisplaced=Math.min(7,2+Math.floor(slideIndex/2));
  let best=solved;
  for(let attempt=0;attempt<100;attempt++){
   const candidate=solved.slice();let blank=count-1,previous=-1;
