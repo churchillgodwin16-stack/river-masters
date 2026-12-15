@@ -39,6 +39,7 @@ let activeCollectionId="animals",ACTIVE_SLIDE_STAGES=ANIMAL_STAGES;
 let slideIndex=0,slideTiles=[],slideMoves=0,slideSeconds=0,slideClock=null,slideActive=false,slideImage="";
 const SLIDE_SIZE=3;
 function getUnlockedThrough(){return ACTIVE_SLIDE_STAGES.length;}
+function unlockNextSlideStage(){/* Every collection stage stays open during development. */}
 function stopSlideClock(){clearInterval(slideClock);slideClock=null;}
 function getBest(id){try{const legacy=activeCollectionId==="animals"?"puzo-sliding-best-v2-"+id:null;return localStorage.getItem("puzo-sliding-best-v3-"+activeCollectionId+"-"+id)||(legacy&&localStorage.getItem(legacy))||"—";}catch{return "—";}}
 function setBest(id,moves){try{const key="puzo-sliding-best-v3-"+activeCollectionId+"-"+id,old=Number(localStorage.getItem(key)||0);if(!old||moves<old)localStorage.setItem(key,String(moves));}catch{}}
