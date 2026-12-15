@@ -2,23 +2,23 @@ const $=id=>document.getElementById(id);
 let featuredTimer=null,featuredIndex=0,featuredFrame=0;
 
 const SLIDE_STAGES=[
- {id:1,name:"The King",image:"https://images.unsplash.com/photo-1711976219702-83c9fe83b07f?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=90&w=2000",time:600,moves:100},
- {id:2,name:"Kingfisher Detail",image:"https://www.sony.eu/alphauniverse/assets/2020/11/petar-sabol-sony-alpha-7RM4-close-up-of-a-kingfisher-with-an-orange-breast-and-piercing-black-eyes-scaled.jpg",time:300,moves:100},
- {id:3,name:"Butterfly’s Eye",image:"https://cdn.fstoppers.com/styles/xlarge/s3/media/2021/09/29/nando-rf100mm-butterfly-04.jpg?itok=b_MDNtTE",time:300,moves:100},
- {id:4,name:"Koi Convergence",image:"https://www.maff.go.jp/j/pr/aff/category/img/thumb/category_308.jpg",time:300,moves:100},
- {id:5,name:"Clockwork Maze",image:"https://images.pexels.com/photos/2535386/pexels-photo-2535386.jpeg?auto=compress&dpr=1&h=750&w=1260",time:300,moves:100},
- {id:6,name:"Clownfish Garden",image:"https://miro.medium.com/v2/resize%3Afit%3A1400/0%2A3Nwq47q3t8BxiMzq.jpg",time:300,moves:100},
- {id:7,name:"Fox in Detail",image:"https://live.staticflickr.com/3635/3509571483_fe949ce06d_b.jpg",time:300,moves:100},
- {id:8,name:"Jellyfish Veil",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Parumbrosa_polylobata_01.jpg/1280px-Parumbrosa_polylobata_01.jpg",time:300,moves:100},
- {id:9,name:"Glass Architecture",image:"https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=2000&q=90",time:300,moves:100},
- {id:10,name:"Golden Portrait",image:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=2000&q=90",time:300,moves:100},
- {id:11,name:"Silver Falls",image:"https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=2000&q=90",time:300,moves:100},
- {id:12,name:"Enchanted Forest",image:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2000&q=90",time:300,moves:100},
- {id:13,name:"Wildflower Mosaic",image:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=2000&q=90",time:300,moves:100},
- {id:14,name:"Sculpted Dunes",image:"https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=2000&q=90",time:300,moves:100},
- {id:15,name:"Skyline Crossing",image:"https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=2000&q=90",time:300,moves:100},
- {id:16,name:"Open Sea Voyage",image:"https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=2000&q=90",time:300,moves:100},
- {id:17,name:"Frozen Kingdom",image:"https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=2000&q=90",time:300,moves:100}
+ {id:1,name:"The King",image:"https://images.unsplash.com/photo-1711976219702-83c9fe83b07f?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=90&w=2000",time:600,moves:200},
+ {id:2,name:"Kingfisher Detail",image:"https://www.sony.eu/alphauniverse/assets/2020/11/petar-sabol-sony-alpha-7RM4-close-up-of-a-kingfisher-with-an-orange-breast-and-piercing-black-eyes-scaled.jpg",time:600,moves:180},
+ {id:3,name:"Butterfly’s Eye",image:"https://cdn.fstoppers.com/styles/xlarge/s3/media/2021/09/29/nando-rf100mm-butterfly-04.jpg?itok=b_MDNtTE",time:600,moves:180},
+ {id:4,name:"Koi Convergence",image:"https://www.maff.go.jp/j/pr/aff/category/img/thumb/category_308.jpg",time:600,moves:180},
+ {id:5,name:"Clockwork Maze",image:"https://images.pexels.com/photos/2535386/pexels-photo-2535386.jpeg?auto=compress&dpr=1&h=750&w=1260",time:540,moves:160},
+ {id:6,name:"Clownfish Garden",image:"https://miro.medium.com/v2/resize%3Afit%3A1400/0%2A3Nwq47q3t8BxiMzq.jpg",time:540,moves:160},
+ {id:7,name:"Fox in Detail",image:"https://live.staticflickr.com/3635/3509571483_fe949ce06d_b.jpg",time:540,moves:160},
+ {id:8,name:"Jellyfish Veil",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Parumbrosa_polylobata_01.jpg/1280px-Parumbrosa_polylobata_01.jpg",time:540,moves:160},
+ {id:9,name:"Glass Architecture",image:"https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=2000&q=90",time:480,moves:160},
+ {id:10,name:"Golden Portrait",image:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=2000&q=90",time:480,moves:160},
+ {id:11,name:"Silver Falls",image:"https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=2000&q=90",time:480,moves:160},
+ {id:12,name:"Enchanted Forest",image:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2000&q=90",time:480,moves:160},
+ {id:13,name:"Wildflower Mosaic",image:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=2000&q=90",time:420,moves:160},
+ {id:14,name:"Sculpted Dunes",image:"https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=2000&q=90",time:420,moves:160},
+ {id:15,name:"Skyline Crossing",image:"https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=2000&q=90",time:420,moves:160},
+ {id:16,name:"Open Sea Voyage",image:"https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=2000&q=90",time:420,moves:160},
+ {id:17,name:"Frozen Kingdom",image:"https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=2000&q=90",time:420,moves:160}
 ];
 
 let slideIndex=0,slideTiles=[],slideMoves=0,slideSeconds=0,slideClock=null,slideActive=false,slideImage="";
