@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id);
-let featuredTimer=null,featuredIndex=0,featuredFrame=0;
+let featuredTimer=null,featuredIndex=0,featuredFrame=0,featuredCollectionIndex=0;
 
 const makePoster=(title,subtitle,symbol,colors=["#173c58","#438da0"])=>{const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+colors[0]+'"/><stop offset="1" stop-color="'+colors[1]+'"/></linearGradient></defs><rect width="900" height="900" fill="url(#g)"/><circle cx="720" cy="170" r="280" fill="#fff" opacity=".1"/><text x="450" y="420" text-anchor="middle" font-size="240" font-family="Arial,sans-serif" font-weight="700" fill="#fff">'+symbol+'</text><text x="450" y="650" text-anchor="middle" font-size="64" font-family="Arial,sans-serif" font-weight="700" fill="#fff">'+title+'</text><text x="450" y="725" text-anchor="middle" font-size="32" font-family="Arial,sans-serif" fill="#e6eef4">'+subtitle+'</text></svg>';return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg);};
 const stageSet=(items,time=480,moves=160)=>items.map((x,i)=>({id:i+1,name:x.name,image:x.image||makePoster(x.name,x.subtitle||"SLIDING WORLDS",x.symbol||"✦",x.colors),time:x.time||time,moves:x.moves||moves}));
@@ -202,7 +202,10 @@ function renderFeaturedDemo(){
  const game=FEATURED_GAMES[featuredIndex],root=$("featureDemo");
  if(!root)return;
  const status=$("featureDemoStatus");
- const lion=ANIMAL_STAGES[0].image;
+ const featuredCollection=COLLECTIONS[featuredCollectionIndex%COLLECTIONS.length];
+ const featuredStage=featuredCollection.stages[0];
+ const lion=featuredStage.image;
+ featuredCollectionIndex=(featuredCollectionIndex+1)%COLLECTIONS.length;
  const rotationImage="https://commons.wikimedia.org/wiki/Special:FilePath/Rubiks_cube.jpg?width=1200";
  $("featuredGame").dataset.game=game.key;
  $("featuredKicker").textContent=game.kicker;
@@ -211,7 +214,7 @@ function renderFeaturedDemo(){
  $("featuredGame").setAttribute("aria-label","Play featured game: "+game.name);
  clearInterval(featuredTimer);clearTimeout(featuredTimer);featuredFrame=0;
  if(game.key==="sliding"){
-  root.innerHTML='<div class="feature-demo-caption">STAGE 01 · THE KING</div><div class="lion-demo-scene" id="lionDemoScene"><img class="lion-demo-whole" src="'+lion+'" alt="Complete Stage 1 lion picture"><div class="lion-demo-grid" id="lionDemoGrid"></div></div><div class="feature-demo-progress"><span id="lionDemoProgress"></span></div>';
+  root.innerHTML='<div class="feature-demo-caption">STAGE 01 · '+featuredCollection.name.toUpperCase()+' · '+featuredStage.name.toUpperCase()+'</div><div class="lion-demo-scene" id="lionDemoScene"><img class="lion-demo-whole" src="'+lion+'" alt="Complete Stage 1 lion picture"><div class="lion-demo-grid" id="lionDemoGrid"></div></div><div class="feature-demo-progress"><span id="lionDemoProgress"></span></div>';
   const scene=$("lionDemoScene"),grid=$("lionDemoGrid"),progress=$("lionDemoProgress");
   const states=[
    [0,1,2,3,4,5,6,7,null],
@@ -243,10 +246,10 @@ function renderFeaturedDemo(){
   }
   function step(){
    tick++;
-   if(tick===1){scene.classList.remove("is-split");status.textContent="THE COMPLETE LION PICTURE";}
-   else if(tick===3){draw(states[0]);scene.classList.add("is-split");status.textContent="THE LION IMAGE DIVIDES INTO EIGHT TILES";}
+   if(tick===1){scene.classList.remove("is-split");status.textContent="THE COMPLETE "+featuredStage.name.toUpperCase()+" PICTURE";}
+   else if(tick===3){draw(states[0]);scene.classList.add("is-split");status.textContent=featuredCollection.name.toUpperCase()+" IMAGE DIVIDES INTO EIGHT TILES";}
    else if(tick>=4&&tick<=14){draw(states[Math.min(states.length-1,tick-4)]);status.textContent="SLIDE A NEIGHBOURING PICTURE TILE INTO THE EMPTY SPACE";}
-   else if(tick===15){scene.classList.remove("is-split");status.textContent="THE LION PICTURE IS RESTORED";}
+   else if(tick===15){scene.classList.remove("is-split");status.textContent=featuredCollection.name.toUpperCase()+" PICTURE IS RESTORED";}
    else if(tick>=18){clearInterval(featuredTimer);featuredTimer=setTimeout(nextFeatured,1200);return;}
    progress.style.width=Math.min(100,tick/15*100)+"%";
   }
