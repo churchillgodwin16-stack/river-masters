@@ -3,7 +3,7 @@ let featuredTimer=null,featuredIndex=0,featuredFrame=0;
 
 const SLIDE_STAGES=[
  {id:1,name:"The King",image:"https://images.unsplash.com/photo-1711976219702-83c9fe83b07f?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=90&w=2000",time:300,moves:100},
- {id:2,name:"Hidden Courtyard",image:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=90",time:300,moves:100},
+ {id:2,name:"Kingfisher Detail",image:"https://images.unsplash.com/photo-1791398218223-fc94467418cb?auto=format&fit=crop&fm=jpg&q=90&w=2000",time:300,moves:100},
  {id:3,name:"Peacock Crown",image:"https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=2000&q=90",time:300,moves:100},
  {id:4,name:"Ancient Patterns",image:"https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=2000&q=90",time:300,moves:100},
  {id:5,name:"Midnight City",image:"https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2000&q=90",time:300,moves:100},
