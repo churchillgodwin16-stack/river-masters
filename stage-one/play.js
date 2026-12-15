@@ -11,14 +11,14 @@ const SLIDE_STAGES=[
  {id:7,name:"Fox in Detail",image:"https://live.staticflickr.com/3635/3509571483_fe949ce06d_b.jpg",time:540,moves:160},
  {id:8,name:"Jellyfish Veil",image:"https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Parumbrosa_polylobata_01.jpg/1280px-Parumbrosa_polylobata_01.jpg",time:540,moves:160},
  {id:9,name:"Glass Architecture",image:"https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=2000&q=90",time:480,moves:160},
- {id:10,name:"Golden Portrait",image:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=2000&q=90",time:480,moves:160},
- {id:11,name:"Silver Falls",image:"https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=2000&q=90",time:480,moves:160},
- {id:12,name:"Enchanted Forest",image:"https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2000&q=90",time:480,moves:160},
- {id:13,name:"Wildflower Mosaic",image:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=2000&q=90",time:420,moves:160},
- {id:14,name:"Sculpted Dunes",image:"https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=2000&q=90",time:420,moves:160},
- {id:15,name:"Skyline Crossing",image:"https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=2000&q=90",time:420,moves:160},
- {id:16,name:"Open Sea Voyage",image:"https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=2000&q=90",time:420,moves:160},
- {id:17,name:"Frozen Kingdom",image:"https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=2000&q=90",time:420,moves:160}
+ {id:10,name:"Giraffe Portrait",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Giraffe_in_profile.jpg?width=1800",time:480,moves:160},
+ {id:11,name:"Ostrich Close-Up",image:"https://commons.wikimedia.org/wiki/Special:FilePath/OSTRICH_CLOSE_UP.jpg?width=1800",time:480,moves:160},
+ {id:12,name:"Peacock Display",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Peacock_with_an_open_tail.jpg?width=1800",time:480,moves:160},
+ {id:13,name:"Zebra Close-Up",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Zebra_Close-up.jpg?width=1800",time:420,moves:160},
+ {id:14,name:"Leopard Face",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Leopard_face.jpg?width=1800",time:420,moves:160},
+ {id:15,name:"Elephant Portrait",image:"https://commons.wikimedia.org/wiki/Special:FilePath/El%C3%A9phant_portrait.jpg?width=1800",time:420,moves:160},
+ {id:16,name:"Tiger Close-Up",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Tiger_close_up.jpg?width=1800",time:420,moves:160},
+ {id:17,name:"Flamingo Portrait",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Flamingo_portrait.jpg?width=1800",time:420,moves:160}
 ];
 
 let slideIndex=0,slideTiles=[],slideMoves=0,slideSeconds=0,slideClock=null,slideActive=false,slideImage="";
@@ -282,25 +282,8 @@ function renderFeaturedDemo(){
  }
 }
 
-function startGameRailMotion(){
- const rail=$("gameGallery");if(!rail)return;
- let direction=1,paused=false,last=0;
- rail.addEventListener("touchstart",()=>paused=true,{passive:true});
- rail.addEventListener("touchend",()=>{setTimeout(()=>paused=false,1800)},{passive:true});
- rail.addEventListener("pointerdown",()=>paused=true);
- rail.addEventListener("pointerup",()=>{setTimeout(()=>paused=false,1800)});
- rail.addEventListener("wheel",()=>{paused=true;setTimeout(()=>paused=false,1800)},{passive:true});
- function drift(now){
-  if(!last)last=now;
-  if(!paused&&now-last>24){
-   const max=rail.scrollWidth-rail.clientWidth;
-   if(max>0){rail.scrollLeft+=direction*.45;if(rail.scrollLeft>=max-1)direction=-1;else if(rail.scrollLeft<=1)direction=1;}
-   last=now;
-  }
-  requestAnimationFrame(drift);
- }
- requestAnimationFrame(drift);
-}
+/* Game selection stays still. Players control the horizontal rail with a deliberate finger swipe. */
+function startGameRailMotion(){}
 
 function nextFeatured(){featuredIndex=(featuredIndex+1)%FEATURED_GAMES.length;renderFeaturedDemo();}
 function launchGame(game){
