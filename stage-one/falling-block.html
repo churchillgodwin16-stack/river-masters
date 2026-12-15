@@ -134,7 +134,7 @@ const SHAPES=[
 ];
 let board,active,next,score=0,lines=0,level=1,combo=0,clock=null,playing=false,paused=false,dropEvery=850,last=0,bag=[];
 function best(){try{return Number(localStorage.getItem(KEY)||0)}catch{return 0}}
-function saveBest(){if(score>best()){try{localStorage.setItem(KEY,String(score))}catch{} }$("best").textContent=best()}
+function saveBest(){if(score>best()){try{localStorage.setItem(KEY,String(score));window.dispatchEvent(new CustomEvent("puzzleword:data-changed"))}catch{} }$("best").textContent=best()}
 function shuffledBag(){const a=SHAPES.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function random(){if(!bag.length)bag=shuffledBag();const s=bag.pop();return {id:s.id,color:s.color,shape:s.matrix.map(row=>row.slice())}}
 function rotate(shape){return shape[0].map((_,i)=>shape.map(row=>row[i]).reverse())}
