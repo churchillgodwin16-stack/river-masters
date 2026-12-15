@@ -1,35 +1,153 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b101a"><title>Puzzle World · Falling Block</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#160e24">
+<title>Puzzle World · Falling Block Puzzle</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:env(safe-area-inset-top) 16px 30px;background:radial-gradient(ellipse at 50% -10%,#354765,transparent 48%),linear-gradient(150deg,#080c14,#101827 60%,#080c14);color:#f4f5f7;font:15px system-ui,-apple-system,sans-serif}main{max-width:650px;margin:auto}.top{height:60px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff24}.brand{font-weight:950;letter-spacing:3px}.back{color:#c4cedc;text-decoration:none;font-size:10px;font-weight:900}.head{padding:22px 0 12px}.eyebrow{font-size:9px;font-weight:950;letter-spacing:2px;color:#e8bd72}.head h1{font-size:clamp(29px,6vw,44px);margin:7px 0;line-height:1}.head p{font-size:12px;color:#aab5c7}.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.stat{background:#19263a;padding:9px 11px;border-radius:10px;border-bottom:2px solid #d8a64f}.stat small{display:block;color:#aab6c8;font-size:8px;letter-spacing:1.2px}.stat strong{font-size:19px;font-variant-numeric:tabular-nums}.layout{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:14px;align-items:start}.board{width:min(100%,350px);margin:auto;display:grid;grid-template-columns:repeat(10,1fr);gap:2px;padding:7px;border:1px solid #ffffff30;border-radius:14px;background:#08111f;box-shadow:0 18px 45px #0008;touch-action:none}.cell{aspect-ratio:1;border-radius:3px;background:#15233a;border:1px solid #ffffff08}.cell.filled{background:linear-gradient(145deg,#f2ca78,#b97936);box-shadow:inset 0 1px 3px #fff8,0 2px 5px #0007}.side{padding:10px;border:1px solid #ffffff22;border-radius:12px;background:#142238}.side h3{font-size:10px;letter-spacing:1px;margin:0 0 8px}.next{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;width:100%}.next i{aspect-ratio:1;background:#273b59;border-radius:3px}.next i.on{background:#f0c477}.side p{font-size:9px;color:#aebbd0;line-height:1.5}.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:350px;margin:13px auto}.controls button,.actions button{border:1px solid #ffffff30;border-radius:10px;background:#1a2a42;color:#fff;padding:13px;font-size:17px;font-weight:900;touch-action:manipulation}.controls button:active{background:#d69d4b;color:#172034}.actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px}.actions button{font-size:10px;padding:10px 14px}.actions .primary{background:linear-gradient(110deg,#f3d18c,#d99a3e);color:#241a0b;border:0}.message{text-align:center;min-height:24px;color:#f1ca7d;font-size:11px;padding:8px}.overlay{position:fixed;inset:0;background:#030812dd;display:grid;place-items:center;padding:20px}.modal{width:min(420px,100%);padding:25px;border:1px solid #ffffff30;border-radius:20px;background:#142238;text-align:center}.modal h2{font-size:27px}.modal p{color:#b7c5d8;font-size:12px}.modal .primary{background:linear-gradient(110deg,#f3d18c,#d99a3e);color:#241a0b;border:0;border-radius:22px;padding:11px 16px;font-weight:950;font-size:10px}.hidden{display:none!important}@media(max-width:460px){.layout{grid-template-columns:minmax(0,1fr) 90px;gap:8px}.side{padding:7px}.controls{margin-top:8px}}
-</style></head><body><main>
-<header class="top"><div class="brand">✦ PUZZLE WORLD</div><a class="back" href="./index.html">ALL GAMES ×</a></header>
-<section class="head"><div class="eyebrow">SPATIAL REASONING · SHAPE PLACEMENT</div><h1>Falling Block Puzzle</h1><p>Move and rotate falling shapes. Complete full horizontal lines before the blocks reach the top.</p></section>
-<div class="hud"><div class="stat"><small>SCORE</small><strong id="score">0</strong></div><div class="stat"><small>LINES</small><strong id="lines">0</strong></div><div class="stat"><small>STAGE</small><strong id="level">1</strong></div></div>
-<div class="layout"><div><div class="board" id="board" aria-label="Falling block game board"></div><div class="controls"><button id="left" aria-label="Move left">←</button><button id="rotate" aria-label="Rotate">↻</button><button id="right" aria-label="Move right">→</button><button id="down" aria-label="Move down">↓</button><button id="drop" aria-label="Drop">⇊</button><button id="pause" aria-label="Pause">Ⅱ</button></div></div><aside class="side"><h3>NEXT SHAPE</h3><div class="next" id="next"></div><p>Learning goal: recognize shapes, plan rotations and understand how pieces fit together in limited space.</p><p><b>Controls</b><br>← → move<br>↻ rotate<br>↓ soft drop<br>⇊ quick drop</p></aside></div>
-<div class="actions"><button class="primary" id="start">START GAME</button><button id="restart">RESTART</button></div><div class="message" id="message">Start when you are ready.</div>
-</main><div class="overlay hidden" id="over"><div class="modal"><div class="eyebrow">CHALLENGE FINISHED</div><h2>Good effort!</h2><p id="result"></p><button class="actions primary" id="again">PLAY AGAIN</button> <a class="back" href="./index.html">EXPLORE</a></div></div>
+:root{color-scheme:dark;--gold:#ffd77c;--plum:#24152f;--ink:#fff8eb;--muted:#c0b2c9}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:env(safe-area-inset-top) 13px 28px;background:radial-gradient(ellipse at 50% 5%,#56345e 0,transparent 37%),radial-gradient(ellipse at 10% 48%,#153b37 0,transparent 35%),linear-gradient(155deg,#100b19,#1b1025 56%,#090711);color:var(--ink);font:14px system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-x:hidden}
+main{width:min(560px,100%);margin:auto}
+.top{height:54px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff20}
+.brand{font-weight:1000;letter-spacing:2px;font-size:12px;text-shadow:0 2px 12px #f8c75a55}
+.back{color:#e4d5e9;text-decoration:none;font-size:10px;font-weight:950;letter-spacing:1px}
+.head{text-align:center;padding:17px 4px 9px}
+.eyebrow{font-size:9px;font-weight:1000;letter-spacing:2.4px;color:#ffe09a;text-shadow:0 0 12px #ffc75b75}
+.head h1{font-size:clamp(29px,7vw,42px);line-height:.98;margin:8px 0 6px;font-weight:1000;letter-spacing:-1.2px;color:#fff5d8;text-shadow:0 3px 0 #8d431d,0 5px 0 #572b28,0 8px 15px #000,0 0 22px #ffb84c75}
+.head p{margin:7px auto 0;max-width:390px;font-size:11px;line-height:1.45;color:#d3c2d9}
+.hud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0 12px}
+.stat{min-width:0;padding:8px 7px 7px;text-align:center;border:1px solid #ffffff20;border-radius:10px;background:linear-gradient(155deg,#392548,#21162f 72%);box-shadow:inset 0 1px #ffffff16,0 5px 14px #0004}
+.stat small{display:block;color:#d2bdd9;font-size:7px;font-weight:900;letter-spacing:1px}
+.stat strong{display:block;margin-top:2px;font-size:18px;font-weight:1000;font-variant-numeric:tabular-nums;color:#fff3d5}
+.arena{position:relative;isolation:isolate;padding:13px 10px 11px;border:2px solid #87634f;border-radius:17px;background:linear-gradient(145deg,#5a3b52,#24172f 30%,#140e20 78%,#493044);box-shadow:inset 0 2px 5px #fff5,0 0 0 3px #110b19,0 16px 35px #0009,0 0 30px #c47c5c22}
+.arena:before{content:"";position:absolute;z-index:-1;inset:5px;border-radius:11px;border:1px solid #f5c78c44;pointer-events:none}
+.canopy{position:absolute;z-index:3;top:-12px;left:4px;right:4px;height:37px;pointer-events:none;overflow:hidden}
+.leaf{position:absolute;top:-5px;width:38px;height:25px;border-radius:100% 0 100% 0;background:linear-gradient(135deg,#a8e84d,#269d3c 58%,#07552d);box-shadow:inset 2px 2px 3px #ffffff70,0 4px 7px #0008;transform:rotate(25deg)}
+.leaf:nth-child(1){left:0;top:5px;transform:rotate(30deg)}.leaf:nth-child(2){left:28px;top:-8px;transform:rotate(65deg)}.leaf:nth-child(3){left:58px;top:1px;transform:rotate(15deg)}.leaf:nth-child(4){right:0;top:5px;transform:scaleX(-1) rotate(30deg)}.leaf:nth-child(5){right:28px;top:-8px;transform:scaleX(-1) rotate(65deg)}.leaf:nth-child(6){right:58px;top:1px;transform:scaleX(-1) rotate(15deg)}
+.board{position:relative;z-index:1;width:min(100%,360px);margin:8px auto 0;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;padding:6px;border:1px solid #d8b3d044;border-radius:9px;background:linear-gradient(145deg,#21152b,#302038 50%,#1b1326);box-shadow:inset 0 0 22px #08050d,0 0 22px #0008;touch-action:none}
+.cell{position:relative;aspect-ratio:1;min-width:0;border-radius:4px;background:linear-gradient(145deg,#49334d,#30233c 55%,#261b33);border:1px solid #ffffff13;box-shadow:inset 0 1px 2px #ffffff12,inset 0 -2px 3px #08050c}
+.gem{position:absolute;inset:1px;border-radius:5px;border:1px solid var(--edge);background:radial-gradient(ellipse at 23% 13%,#ffffff85 0,transparent 28%),linear-gradient(145deg,var(--light),var(--mid) 48%,var(--dark));box-shadow:inset 0 1px 2px #ffffffa8,inset 0 -3px 5px #10071c75,0 2px 4px #0009,0 0 9px var(--glow);overflow:hidden;animation:gem-arrive .16s ease-out}
+.gem:before{content:"";position:absolute;left:7%;top:7%;width:36%;height:25%;border-radius:3px 12px 3px 8px;background:linear-gradient(145deg,#ffffffed,#ffffff12);clip-path:polygon(0 0,100% 0,68% 100%,18% 78%);filter:blur(.2px)}
+.gem:after{content:"";position:absolute;right:8%;bottom:8%;width:33%;height:26%;background:linear-gradient(145deg,#ffffff55,transparent 75%);clip-path:polygon(35% 0,100% 18%,75% 100%,0 65%)}
+.gem.red{--light:#ff9b91;--mid:#f02d35;--dark:#920d25;--edge:#ffb9a5;--glow:#ff283d99}
+.gem.cyan{--light:#a3fff4;--mid:#16d8d5;--dark:#087c9b;--edge:#a7fff8;--glow:#16e9e6a0}
+.gem.green{--light:#d3ff8c;--mid:#67d52a;--dark:#237c28;--edge:#d4ff9c;--glow:#69ff46a0}
+.gem.purple{--light:#f4b7ff;--mid:#a52de0;--dark:#52127f;--edge:#f4b8ff;--glow:#d23aff9c}
+.gem.blue{--light:#a8dcff;--mid:#2687f4;--dark:#1647a7;--edge:#b5e1ff;--glow:#258dffa0}
+.gem.gold{--light:#fff2a0;--mid:#ffbd21;--dark:#c96a08;--edge:#fff0a1;--glow:#ffbd32b0}
+@keyframes gem-arrive{from{transform:scale(.82);filter:brightness(1.5)}to{transform:scale(1);filter:brightness(1)}}
+.arena-foot{display:flex;justify-content:space-between;align-items:center;max-width:360px;margin:8px auto 0;color:#d6c0dc;font-size:8px;font-weight:900;letter-spacing:1px}
+.arena-foot span:last-child{color:#ffe09a}
+.below{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:9px;max-width:420px;margin:12px auto 0;align-items:stretch}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.controls button,.actions button{border:1px solid #ffffff35;border-radius:11px;background:linear-gradient(155deg,#493153,#241a34);color:#fff4db;padding:12px 7px;font-size:18px;font-weight:1000;box-shadow:inset 0 1px #ffffff25,0 4px 8px #0005;touch-action:manipulation}
+.controls button:active,.actions button:active{transform:translateY(1px);filter:brightness(1.25)}
+.controls .rotate{color:#ffe18d}.controls .drop{background:linear-gradient(145deg,#a85c24,#63331d);color:#fff0c3}
+.side{padding:9px;border:1px solid #d8b3d044;border-radius:12px;background:linear-gradient(155deg,#392748,#21162e);box-shadow:inset 0 1px #ffffff19}
+.side h3{font-size:8px;letter-spacing:1.2px;text-align:center;margin:0 0 8px;color:#ffe09a}
+.next{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;width:100%;max-width:86px;margin:auto}
+.next i{position:relative;aspect-ratio:1;border-radius:3px;background:#ffffff08;border:1px solid #ffffff0c}
+.next i.on{border-color:transparent;background:transparent}
+.next .gem{inset:0;border-radius:3px}
+.side p{font-size:8px;line-height:1.45;color:#cbbbd3;margin:9px 0 0}
+.actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px auto 4px}
+.actions button{font-size:9px;letter-spacing:1px;padding:10px 16px}
+.actions .primary{background:linear-gradient(110deg,#fff0a6,#f0b43f 55%,#bd6821);color:#321b0a;border:1px solid #ffe6a0;box-shadow:0 0 16px #ffbb4d55,inset 0 1px #fff9}
+.message{text-align:center;min-height:24px;color:#ffe09a;font-size:10px;padding:7px}
+.overlay{position:fixed;z-index:10;inset:0;background:#090511eF;display:grid;place-items:center;padding:20px}
+.modal{width:min(420px,100%);padding:25px;border:1px solid #d8b3d077;border-radius:20px;background:radial-gradient(ellipse at 50% 0,#65436a,#24172f 65%);text-align:center;box-shadow:0 18px 60px #000b}
+.modal h2{font-size:27px;color:#fff1cf;text-shadow:0 3px #783c25}.modal p{color:#d7c8df;font-size:12px}
+.modal .primary{background:linear-gradient(110deg,#fff0a6,#f0b43f 55%,#bd6821);color:#321b0a;border:1px solid #ffe6a0;border-radius:22px;padding:11px 16px;font-weight:950;font-size:10px}
+.hidden{display:none!important}
+@media(max-width:390px){body{padding-left:9px;padding-right:9px}.arena{padding:11px 7px 9px}.board{gap:2px;padding:5px}.below{grid-template-columns:minmax(0,1fr) 94px;gap:7px}.controls{gap:5px}.controls button{padding:10px 4px}.side{padding:7px}.stat{padding:7px 3px}.stat strong{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><div class="brand">✦ PUZZLE WORLD</div><a class="back" href="./index.html">← ALL GAMES</a></header>
+<section class="head"><div class="eyebrow">SPATIAL REASONING · SHAPE PLACEMENT</div><h1>FALLING BLOCKS PUZZLE</h1><p>Move and rotate sparkling gem blocks. Complete full horizontal lines before the stack reaches the top.</p></section>
+<div class="hud">
+ <div class="stat"><small>SCORE</small><strong id="score">0</strong></div>
+ <div class="stat"><small>LINES</small><strong id="lines">0</strong></div>
+ <div class="stat"><small>STAGE</small><strong id="level">1</strong></div>
+ <div class="stat"><small>BEST</small><strong id="best">0</strong></div>
+</div>
+<section class="arena" aria-label="Gem block playing arena">
+ <div class="canopy" aria-hidden="true"><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i></div>
+ <div class="board" id="board" aria-label="Falling block game board"></div>
+ <div class="arena-foot"><span>GEM FIELD · 10 × 18</span><span>✦ SHAPE YOUR STRATEGY ✦</span></div>
+</section>
+<div class="below">
+ <div class="controls">
+  <button id="left" aria-label="Move left">←</button><button class="rotate" id="rotate" aria-label="Rotate">↻</button><button id="right" aria-label="Move right">→</button>
+  <button id="down" aria-label="Move down">↓</button><button class="drop" id="drop" aria-label="Drop quickly">⇊</button><button id="pause" aria-label="Pause">Ⅱ</button>
+ </div>
+ <aside class="side"><h3>NEXT GEM</h3><div class="next" id="next"></div><p>Learn to recognize shapes, plan rotations and fit pieces into limited space.</p></aside>
+</div>
+<div class="actions"><button class="primary" id="start">START GAME</button><button id="restart">RESTART</button></div>
+<div class="message" id="message" aria-live="polite">Ready when you are. Build lines and keep the gem field clear.</div>
+</main>
+<div class="overlay hidden" id="over"><div class="modal"><div class="eyebrow">CHALLENGE FINISHED</div><h2>Beautiful effort!</h2><p id="result"></p><button class="primary" id="again">PLAY AGAIN</button> <a class="back" href="./index.html">EXPLORE</a></div></div>
 <script>
 (()=>{
-const $=id=>document.getElementById(id),W=10,H=18;
-const SHAPES=[[[1,1,1,1]],[[1,1],[1,1]],[[0,1,0],[1,1,1]],[[1,0,0],[1,1,1]],[[0,0,1],[1,1,1]],[[1,1,0],[0,1,1]],[[0,1,1],[1,1,0]]];
-let board,active,next,score=0,lines=0,level=1,clock=null,playing=false,paused=false,dropEvery=850,last=0;
-function random(){return JSON.parse(JSON.stringify(SHAPES[Math.floor(Math.random()*SHAPES.length)]))}
-function rotate(s){return s[0].map((_,i)=>s.map(row=>row[i]).reverse())}
+"use strict";
+const $=id=>document.getElementById(id),W=10,H=18,KEY="puzzle-world-falling-best-v2";
+const SHAPES=[
+ {id:"I",color:"cyan",matrix:[[1,1,1,1]]},
+ {id:"O",color:"gold",matrix:[[1,1],[1,1]]},
+ {id:"T",color:"purple",matrix:[[0,1,0],[1,1,1]]},
+ {id:"J",color:"blue",matrix:[[1,0,0],[1,1,1]]},
+ {id:"L",color:"red",matrix:[[0,0,1],[1,1,1]]},
+ {id:"S",color:"green",matrix:[[1,1,0],[0,1,1]]},
+ {id:"Z",color:"red",matrix:[[0,1,1],[1,1,0]]}
+];
+let board,active,next,score=0,lines=0,level=1,clock=null,playing=false,paused=false,dropEvery=850,last=0,bag=[];
+function best(){try{return Number(localStorage.getItem(KEY)||0)}catch{return 0}}
+function saveBest(){if(score>best()){try{localStorage.setItem(KEY,String(score))}catch{} }$("best").textContent=best()}
+function shuffledBag(){const a=SHAPES.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function random(){if(!bag.length)bag=shuffledBag();const s=bag.pop();return {id:s.id,color:s.color,shape:s.matrix.map(row=>row.slice())}}
+function rotate(shape){return shape[0].map((_,i)=>shape.map(row=>row[i]).reverse())}
 function valid(piece,dx=0,dy=0,shape=piece.shape){return shape.every((row,y)=>row.every((v,x)=>!v||(piece.x+x+dx>=0&&piece.x+x+dx<W&&piece.y+y+dy<H&&(piece.y+y+dy<0||!board[piece.y+y+dy][piece.x+x+dx]))))}
-function spawn(){active={shape:next,x:3,y:0};next=random();drawNext();if(!valid(active))end()}
-function drawNext(){$("next").innerHTML="";let shape=next,rows=shape.length,cols=shape[0].length;for(let y=0;y<4;y++)for(let x=0;x<4;x++){let i=document.createElement("i");if(y<rows&&x<cols&&shape[y][x])i.className="on";$("next").append(i)}}
-function draw(){let el=$("board");el.innerHTML="";for(let y=0;y<H;y++)for(let x=0;x<W;x++){let c=document.createElement("div");c.className="cell"+(board[y][x]?" filled":"");let hit=active&&active.shape.some((r,dy)=>r.some((v,dx)=>v&&active.x+dx===x&&active.y+dy===y));if(hit)c.classList.add("filled");el.append(c)}$("score").textContent=score;$("lines").textContent=lines;$("level").textContent=level}
-function lock(){active.shape.forEach((r,y)=>r.forEach((v,x)=>{if(v&&active.y+y>=0)board[active.y+y][active.x+x]=1}));let kept=board.filter(row=>row.some(v=>!v));let cleared=H-kept.length;if(cleared){board=Array.from({length:cleared},()=>Array(W).fill(0)).concat(kept);lines+=cleared;score+=[0,100,300,500,800][cleared]||800;level=1+Math.floor(lines/3);dropEvery=Math.max(120,850-(level-1)*90);$("message").textContent=cleared+" line"+(cleared===1?"":"s")+" cleared. Great planning!"}spawn()}
+function makeGem(color){const g=document.createElement("span");g.className="gem "+color;return g}
+function spawn(){active={...next,x:Math.floor((W-next.shape[0].length)/2),y:0};next=random();drawNext();if(!valid(active))end()}
+function drawNext(){const el=$("next");el.innerHTML="";for(let y=0;y<4;y++)for(let x=0;x<4;x++){const slot=document.createElement("i");const hit=y<next.shape.length&&x<next.shape[y].length&&next.shape[y][x];if(hit){slot.className="on";slot.append(makeGem(next.color))}el.append(slot)}}
+function draw(){
+ const el=$("board");el.innerHTML="";
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  const cell=document.createElement("div");cell.className="cell";
+  let color=board[y][x];
+  if(active&&active.shape.some((row,dy)=>row.some((v,dx)=>v&&active.x+dx===x&&active.y+dy===y)))color=active.color;
+  if(color)cell.append(makeGem(color));
+  el.append(cell);
+ }
+ $("score").textContent=score;$("lines").textContent=lines;$("level").textContent=level;$("best").textContent=best();
+}
+function lock(){
+ active.shape.forEach((row,y)=>row.forEach((v,x)=>{if(v&&active.y+y>=0)board[active.y+y][active.x+x]=active.color}));
+ const kept=board.filter(row=>row.some(v=>!v)),cleared=H-kept.length;
+ if(cleared){board=Array.from({length:cleared},()=>Array(W).fill(null)).concat(kept);lines+=cleared;score+=([0,100,300,500,800][cleared]||800)*level;const nextLevel=1+Math.floor(lines/3);if(nextLevel>level){level=nextLevel;$("message").textContent="STAGE "+level+" UNLOCKED · THE GEMS ARE FALLING FASTER!"}else $("message").textContent=cleared+" GEM LINE"+(cleared===1?"":"S")+" CLEARED · WELL PLANNED!";dropEvery=Math.max(115,850-(level-1)*85);saveBest()}
+ spawn();draw();
+}
 function step(){if(!playing||paused)return;if(valid(active,0,1))active.y++;else lock();draw()}
-function loop(now){if(!playing)return;if(!last)last=now;if(now-last>dropEvery){step();last=now}clock=requestAnimationFrame(loop)}
-function start(){cancelAnimationFrame(clock);board=Array.from({length:H},()=>Array(W).fill(0));score=0;lines=0;level=1;dropEvery=850;playing=true;paused=false;last=0;next=random();spawn();draw();$("message").textContent="Keep the board clear. Plan ahead.";clock=requestAnimationFrame(loop);$("pause").textContent="Ⅱ"}
-function end(){playing=false;cancelAnimationFrame(clock);$("result").textContent="You scored "+score+" points and cleared "+lines+" lines. Try again and plan your shapes more carefully.";$("over").classList.remove("hidden")}
+function loop(now){if(!playing||paused)return;if(!last)last=now;if(now-last>=dropEvery){step();last=now}if(playing&&!paused)clock=requestAnimationFrame(loop)}
+function start(){
+ cancelAnimationFrame(clock);board=Array.from({length:H},()=>Array(W).fill(null));score=0;lines=0;level=1;dropEvery=850;playing=true;paused=false;last=0;bag=[];next=random();spawn();draw();$("message").textContent="Match the gems into complete horizontal lines.";$("pause").textContent="Ⅱ";clock=requestAnimationFrame(loop)
+}
+function end(){playing=false;cancelAnimationFrame(clock);saveBest();$("result").textContent="You scored "+score+" points and cleared "+lines+" lines. Your best score is "+best()+". Try again and plan your next shapes.";$("over").classList.remove("hidden")}
 function move(dx,dy=0){if(!playing||paused)return;if(valid(active,dx,dy)){active.x+=dx;active.y+=dy;draw()}else if(dy)lock()}
-function turn(){if(!playing||paused)return;let s=rotate(active.shape);if(valid(active,0,0,s)){active.shape=s;draw()}}
-function hardDrop(){if(!playing||paused)return;while(valid(active,0,1))active.y++;lock();draw()}
-$("left").onclick=()=>move(-1);$("right").onclick=()=>move(1);$("down").onclick=()=>move(0,1);$("rotate").onclick=turn;$("drop").onclick=hardDrop;$("start").onclick=start;$("restart").onclick=start;$("again").onclick=()=>{$("over").classList.add("hidden");start()};$("pause").onclick=()=>{if(!playing)return;paused=!paused;$("pause").textContent=paused?"▶":"Ⅱ";$("message").textContent=paused?"Game paused.":"Game resumed.";if(!paused){last=0;clock=requestAnimationFrame(loop)}else cancelAnimationFrame(clock)};
+function turn(){if(!playing||paused)return;const shape=rotate(active.shape);for(const kick of [0,-1,1,-2,2])if(valid(active,kick,0,shape)){active.x+=kick;active.shape=shape;draw();return}}
+function hardDrop(){if(!playing||paused)return;let distance=0;while(valid(active,0,1)){active.y++;distance++}score+=distance*2;lock()}
+$("left").onclick=()=>move(-1);$("right").onclick=()=>move(1);$("down").onclick=()=>move(0,1);$("rotate").onclick=turn;$("drop").onclick=hardDrop;$("start").onclick=start;$("restart").onclick=start;$("again").onclick=()=>{$("over").classList.add("hidden");start()};
+$("pause").onclick=()=>{if(!playing)return;paused=!paused;$("pause").textContent=paused?"▶":"Ⅱ";$("message").textContent=paused?"GAME PAUSED":"GAME RESUMED";if(!paused){last=0;clock=requestAnimationFrame(loop)}else cancelAnimationFrame(clock)};
 window.addEventListener("keydown",e=>{if(["ArrowLeft","ArrowRight","ArrowDown","ArrowUp"," "].includes(e.key))e.preventDefault();if(e.key==="ArrowLeft")move(-1);if(e.key==="ArrowRight")move(1);if(e.key==="ArrowDown")move(0,1);if(e.key==="ArrowUp")turn();if(e.key===" ")hardDrop()});
-board=Array.from({length:H},()=>Array(W).fill(0));next=random();drawNext();draw();
+let pointer=null;const boardEl=$("board");
+boardEl.addEventListener("pointerdown",e=>{pointer={x:e.clientX,y:e.clientY};});
+boardEl.addEventListener("pointerup",e=>{if(!pointer||!playing||paused){pointer=null;return}const dx=e.clientX-pointer.x,dy=e.clientY-pointer.y;pointer=null;if(Math.max(Math.abs(dx),Math.abs(dy))<22)return;if(Math.abs(dx)>Math.abs(dy))move(dx>0?1:-1);else if(dy>0)move(0,1);else turn()});
+$("best").textContent=best();board=Array.from({length:H},()=>Array(W).fill(null));next=random();drawNext();draw();
 })();
-</script></body></html>
+</script>
+</body>
+</html>
