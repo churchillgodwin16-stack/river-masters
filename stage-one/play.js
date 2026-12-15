@@ -282,7 +282,9 @@ const FEATURED_GAMES=[
  {key:"falling",name:"Falling Block Puzzle",kicker:"GAMEPLAY SAMPLE · JEWEL BLOCKS",description:"Move and rotate glowing jewel shapes as they fall. Complete full lines and keep the board clear.",steps:["WATCH THE NEXT JEWEL SHAPE","MOVE AND ROTATE IT","CLEAR A COMPLETE LINE"]},
  {key:"sliding",name:"Sliding Puzzle",kicker:"GAMEPLAY SAMPLE · SLIDING PUZZLE",description:"Move neighbouring picture tiles into the empty space and rebuild the complete picture.",steps:["SLIDE A NEIGHBOURING TILE","THE EMPTY SPACE GUIDES EACH MOVE","RESTORE THE COMPLETE PICTURE"]},
  {key:"word",name:"Word Search Puzzle",kicker:"GAMEPLAY SAMPLE · WORD DISCOVERY",description:"Trace hidden words with your finger across, down and diagonally. Found words stay highlighted.",steps:["SCAN THE LETTER GRID","TRACE A HIDDEN WORD","FIND EVERY WORD IN THE LIST"]},
- {key:"jigsaw",name:"Jigsaw Puzzle",kicker:"GAMEPLAY SAMPLE · PICTURE ASSEMBLY",description:"Pick up loose picture pieces and fit their interlocking edges into matching spaces.",steps:["PICK UP A SHAPED PIECE","MATCH ITS EDGES TO THE BOARD","ASSEMBLE THE FULL PICTURE"]}
+ {key:"jigsaw",name:"Jigsaw Puzzle",kicker:"GAMEPLAY SAMPLE · PICTURE ASSEMBLY",description:"Pick up loose picture pieces and fit their interlocking edges into matching spaces.",steps:["PICK UP A SHAPED PIECE","MATCH ITS EDGES TO THE BOARD","ASSEMBLE THE FULL PICTURE"]},
+ {key:"rotation",name:"Rotation Lab",kicker:"GAMEPLAY SAMPLE · PICTURE ROTATION",description:"Restore a complete picture by turning each fragment through precise 90-degree steps. Every tile matters.",steps:["STUDY THE COMPLETE PICTURE","TURN MISALIGNED FRAGMENTS","RESTORE EVERY TILE"]},
+ {key:"shape",name:"Shape Logic",kicker:"GAMEPLAY SAMPLE · VISUAL REASONING",description:"Read shape, colour, symmetry and rotation rules in a visual matrix, then choose the one missing piece.",steps:["STUDY THE MATRIX","COMPARE SHAPES AND COLOURS","SOLVE THE MISSING PIECE"]}
 ];
 function renderFeaturedDemo(){
  const game=FEATURED_GAMES[featuredIndex],root=$("featureDemo");
@@ -292,7 +294,7 @@ function renderFeaturedDemo(){
  const featuredStage=featuredCollection.stages.find(stage=>stage.name==="Kingfisher Detail")||featuredCollection.stages[0];
  const lion=featuredStage.image;
  const tigerImage="https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=1200&q=90";
- const rotationImage="https://commons.wikimedia.org/wiki/Special:FilePath/Rubiks_cube.jpg?width=1200";
+ const rotationImage="./assets/rotation-lab-cover.svg";
  $("featuredGame").dataset.game=game.key;
  $("featuredKicker").textContent=game.kicker;
  $("featuredTitle").textContent=game.name;
