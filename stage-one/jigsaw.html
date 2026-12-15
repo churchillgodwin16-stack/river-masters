@@ -92,7 +92,7 @@ place=function(slot,piece=selected){
  if(wasOpen&&chosen===slot&&placed>before){
   puzoJigsawCombo++;PuzoRewards.award("jigsaw","piece_fit",8,"PERFECT JIGSAW FIT",puzoJigsawCombo+" PIECES PLACED");
   if(puzoJigsawCombo%4===0)PuzoRewards.award("jigsaw","piece_streak",18,"FOUR-PIECE STREAK","KEEP BUILDING");
-  if(placed===size*size){PuzoRewards.record("jigsaw",collections[category].id+"-"+stage+"-"+size,moves,"min");PuzoRewards.award("jigsaw","stage_complete",120,"PICTURE ASSEMBLED",collections[category].name+" · "+size+" × "+size+" PIECES");}
+  if(placed===size*size){PuzoRewards.collectPicture("jigsaw",collections[category].id+"-"+stage+"-"+size,collections[category].items[stage][0],collections[category].items[stage][1]);PuzoRewards.dailyProgress("jigsaw",1);PuzoRewards.record("jigsaw",collections[category].id+"-"+stage+"-"+size,moves,"min");PuzoRewards.award("jigsaw","stage_complete",120,"PICTURE ASSEMBLED",collections[category].name+" · "+size+" × "+size+" PIECES");}
  }else if(wasOpen&&chosen!==null&&chosen!==undefined)puzoJigsawCombo=0;
 };
 $("collections").onchange=()=>{category=Number($("collections").value);stage=0;renderStages();newGame()};$("difficulty").onchange=newGame;$("restartBtn").onclick=newGame;$("previewBtn").onclick=()=>{const hidden=!$("referenceCard").classList.contains("hidden");$("referenceCard").classList.toggle("hidden",hidden);$("previewBtn").textContent=hidden?"SHOW PREVIEW":"HIDE PREVIEW"};$("again").onclick=()=>{stage=(stage+1)%collections[category].items.length;renderStages();newGame()};renderCollections();renderStages();newGame();
