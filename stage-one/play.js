@@ -284,6 +284,12 @@ const FEATURED_GAMES=[
  {key:"word",name:"Word Search Puzzle",kicker:"GAMEPLAY SAMPLE · WORD DISCOVERY",description:"Trace hidden words with your finger across, down and diagonally. Found words stay highlighted.",steps:["SCAN THE LETTER GRID","TRACE A HIDDEN WORD","FIND EVERY WORD IN THE LIST"]},
  {key:"jigsaw",name:"Jigsaw Puzzle",kicker:"GAMEPLAY SAMPLE · PICTURE ASSEMBLY",description:"Pick up loose picture pieces and fit their interlocking edges into matching spaces.",steps:["PICK UP A SHAPED PIECE","MATCH ITS EDGES TO THE BOARD","ASSEMBLE THE FULL PICTURE"]},
  {key:"rotation",name:"Rotation Lab",kicker:"GAMEPLAY SAMPLE · PICTURE ROTATION",description:"Restore a complete picture by turning each fragment through precise 90-degree steps. Every tile matters.",steps:["STUDY THE COMPLETE PICTURE","TURN MISALIGNED FRAGMENTS","RESTORE EVERY TILE"]},
+ {key:"fruit-match",name:"Fruit Match",kicker:"FOOD COLLECTION · STAGE PUZZLE",description:"Swap adjacent fruit to make matches.",steps:["STUDY THE FRUIT BOARD","MAKE SMART MOVES","COMPLETE THE STAGE"]},
+{key:"fruit-sort",name:"Fruit Sort",kicker:"FOOD COLLECTION · STAGE PUZZLE",description:"Sort fruit into matching crates.",steps:["STUDY THE FRUIT BOARD","MAKE SMART MOVES","COMPLETE THE STAGE"]},
+{key:"fruit-triple-match",name:"Fruit Triple Match",kicker:"FOOD COLLECTION · STAGE PUZZLE",description:"Clear sets of three matching fruit tiles.",steps:["STUDY THE FRUIT BOARD","MAKE SMART MOVES","COMPLETE THE STAGE"]},
+{key:"juicy-factory",name:"Juicy Factory",kicker:"FOOD COLLECTION · STAGE PUZZLE",description:"Route fruit through a juice production line.",steps:["STUDY THE FRUIT BOARD","MAKE SMART MOVES","COMPLETE THE STAGE"]},
+{key:"fruit-harvest",name:"Fruit Harvest",kicker:"FOOD COLLECTION · STAGE PUZZLE",description:"Harvest target fruit from the orchard.",steps:["STUDY THE FRUIT BOARD","MAKE SMART MOVES","COMPLETE THE STAGE"]},
+{key:"pack-and-basket",name:"Pack and Basket",kicker:"FOOD COLLECTION · STAGE PUZZLE",description:"Fit fruit shapes into the basket.",steps:["STUDY THE FRUIT BOARD","MAKE SMART MOVES","COMPLETE THE STAGE"]},
  {key:"shape",name:"Shape Logic",kicker:"GAMEPLAY SAMPLE · VISUAL REASONING",description:"Read shape, colour, symmetry and rotation rules in a visual matrix, then choose the one missing piece.",steps:["STUDY THE MATRIX","COMPARE SHAPES AND COLOURS","SOLVE THE MISSING PIECE"]}
 ];
 function renderFeaturedDemo(){
@@ -301,6 +307,7 @@ function renderFeaturedDemo(){
  $("featuredDescription").textContent=game.description;
  $("featuredGame").setAttribute("aria-label","Play featured game: "+game.name);
  clearInterval(featuredTimer);clearTimeout(featuredTimer);featuredFrame=0;
+ if(["fruit-match","fruit-sort","fruit-triple-match","juicy-factory","fruit-harvest","pack-and-basket"].includes(game.key)){root.innerHTML='<div class="fruit-feature-art"><span>🍓</span><span>🍊</span><span>🍇</span><span>🍍</span><span>🍐</span></div>';if(status)status.textContent="FOOD COLLECTION · SIX GAMES";return;}
  if(game.key==="sliding"){
   root.innerHTML='<div class="feature-demo-caption">ANIMALS · KINGFISHER DETAIL</div><div class="lion-demo-scene" id="lionDemoScene"><img class="lion-demo-whole" src="'+lion+'" alt="Complete Stage 1 lion picture"><div class="lion-demo-grid" id="lionDemoGrid"></div></div><div class="feature-demo-progress"><span id="lionDemoProgress"></span></div>';
   const scene=$("lionDemoScene"),grid=$("lionDemoGrid"),progress=$("lionDemoProgress");
@@ -424,6 +431,7 @@ function launchGame(game){
  if(game==="falling"){window.location.assign("./falling-block.html");return;}
  if(game==="rotation"){window.location.assign("./rotation-lab.html");return;}
  if(game==="shape"){window.location.assign("./shape-logic.html");return;}
+ if(["fruit-match","fruit-sort","fruit-triple-match","juicy-factory","fruit-harvest","pack-and-basket"].includes(game)){window.location.assign("./fruit-games.html?game="+game);return;}
 }
 const slideCollection=$("slideCollection");
 slideCollection.addEventListener("change",()=>{setActiveSlideCollection(slideCollection.value);openSliding(0);});
