@@ -32,4 +32,55 @@ body.playing .hero{display:none}body.playing #backFood{display:inline-flex}body:
 body.playing .panel{margin-top:10px}
 body[data-game="fruit-match"] .panel{border-color:#ff8d6b66;background:linear-gradient(150deg,#482b36,#241d31)}body[data-game="fruit-match"] .board{background:radial-gradient(ellipse at top,#743e52,#271e35)}body[data-game="fruit-match"] .cell{background:linear-gradient(145deg,#ffe0a8,#ff8b70);box-shadow:inset 0 -4px 0 #b94c54,0 5px 12px #0005}body[data-game="fruit-sort"] .panel{border-color:#8be0a766;background:linear-gradient(150deg,#17483f,#182e39)}body[data-game="fruit-sort"] .board{background:radial-gradient(ellipse at top,#276c62,#142a32)}body[data-game="fruit-sort"] .cell{background:linear-gradient(145deg,#d9ffe2,#70c6a2);box-shadow:inset 0 -4px 0 #32846d,0 5px 12px #0005}body[data-game="fruit-triple-match"] .panel{border-color:#e8a4ff77;background:linear-gradient(150deg,#482b59,#251f42)}body[data-game="fruit-triple-match"] .board{background:radial-gradient(ellipse at top,#744a88,#29213f)}body[data-game="fruit-triple-match"] .cell{background:linear-gradient(145deg,#ffe2f5,#d28de2);box-shadow:inset 0 -4px 0 #8c4caa,0 5px 12px #0005}body[data-game="juicy-factory"] .panel{border-color:#ffd16b77;background:linear-gradient(150deg,#63401d,#35251c)}body[data-game="juicy-factory"] .board{background:radial-gradient(ellipse at top,#98602c,#30251d)}body[data-game="juicy-factory"] .cell{background:linear-gradient(145deg,#fff1a8,#ff9e42);box-shadow:inset 0 -4px 0 #bd6328,0 5px 12px #0005}body[data-game="fruit-harvest"] .panel{border-color:#a7e37b77;background:linear-gradient(150deg,#34562a,#1b3529)}body[data-game="fruit-harvest"] .board{background:radial-gradient(ellipse at top,#527e3b,#1c3429)}body[data-game="fruit-harvest"] .cell{background:linear-gradient(145deg,#efffc0,#92c65f);box-shadow:inset 0 -4px 0 #578a3d,0 5px 12px #0005}body[data-game="pack-and-basket"] .panel{border-color:#f5c17a77;background:linear-gradient(150deg,#65452e,#352a27)}body[data-game="pack-and-basket"] .board{background:radial-gradient(ellipse at top,#91603e,#302521)}body[data-game="pack-and-basket"] .cell{background:linear-gradient(145deg,#ffe7b7,#d59a5d);box-shadow:inset 0 -4px 0 #98633d,0 5px 12px #0005}body.playing .stats{color:#ffe2a0}body.playing .message{color:#fff0d6}body.playing .stage.active{background:#ffe08a;color:#352515}
 @media(max-width:420px){.top .brand{font-size:9px}.top .back{font-size:9px;padding:9px 8px}.grid{gap:10px}.art{height:104px}.game{border-radius:16px}.game small{font-size:9px}.panel{padding:11px}.board{gap:5px;padding:8px}.cell{border-radius:9px}}
+
+/* Gameplay usability and feedback */
+#play{position:relative;min-height:calc(100svh - 90px);display:flex;flex-direction:column}
+#play .board{width:100%;flex:1;align-content:center;min-height:250px}
+#play .controls{margin-top:auto;flex-wrap:wrap}
+#play .stages{flex-wrap:nowrap;justify-content:flex-start}
+#play .message{padding:5px 4px}
+#play .cell{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.juice-pop{position:absolute;z-index:8;pointer-events:none;font-weight:1000;letter-spacing:.8px;text-shadow:0 3px 8px #0008;animation:juiceBurst .9s cubic-bezier(.16,.8,.3,1) forwards;white-space:nowrap}
+.fruit-pop{font-size:clamp(14px,3.5vw,22px);color:#fff5a9}
+.score-pop{font-size:22px;color:#fff3a2;transform:translateX(-50%)}
+.combo-pop{font-size:17px;color:#ffb5df;transform:translateX(-50%)}
+@keyframes juiceBurst{0%{opacity:0;scale:.45;translate:0 10px}18%{opacity:1;scale:1.2}100%{opacity:0;scale:.9;translate:0 -65px}}
+.matched-pop{animation:fruitMatched .45s ease-in forwards!important}
+@keyframes fruitMatched{0%{scale:1;rotate:0deg;filter:brightness(1)}35%{scale:1.28;rotate:-8deg;filter:brightness(1.8)}70%{scale:.7;rotate:8deg;opacity:.75}100%{scale:0;opacity:0}}
+/* Sorting tubes are separated, labelled wells with visible fruit stacks */
+body[data-game="fruit-sort"] #board{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px;padding:14px}
+body[data-game="fruit-sort"] .cell.tube{aspect-ratio:auto;min-height:190px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;padding:10px 5px 8px;border:2px solid #a8e2c2;border-radius:18px 18px 25px 25px;background:linear-gradient(90deg,#ffffff20,#ffffff08 45%,#ffffff22),linear-gradient(180deg,#102f35,#286c62);box-shadow:inset 0 0 0 2px #ffffff10,0 8px 14px #0004}
+body[data-game="fruit-sort"] .cell.tube.selected{outline:3px solid #ffe28a;transform:translateY(-5px)}
+.tube-stack{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;min-height:142px;width:100%}
+.tube-stack i{font-style:normal;display:grid;place-items:center;width:43px;height:31px;border-radius:11px;background:linear-gradient(145deg,#ffffff35,#ffffff0c);font-size:25px;filter:drop-shadow(0 3px 2px #0005)}
+.tube-stack small{color:#b9e4d4;font-size:10px}
+.tube-label{font-size:9px;font-weight:950;letter-spacing:1px;color:#d3f0df}
+body[data-game="fruit-sort"] #tray{font-weight:900;line-height:1.5}
+/* Triple match: distinct covered and available fruit tiles */
+body[data-game="fruit-triple-match"] #board{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:9px;padding:14px}
+body[data-game="fruit-triple-match"] .cell.covered{background:repeating-linear-gradient(135deg,#553c78,#553c78 8px,#79579c 8px,#79579c 16px);color:#f6d8ff;border:2px solid #c79bdf;box-shadow:inset 0 0 0 3px #ffffff16,0 5px 12px #0005}
+body[data-game="fruit-triple-match"] .cell:not(.covered){background:linear-gradient(145deg,#fff0fb,#d59be9);box-shadow:inset 0 -4px 0 #9454ae,0 5px 12px #0005}
+/* Factory has a clear order queue, moving belt and separated dispatch crates */
+.factory-order,.factory-belt,.factory-crates{display:flex;grid-column:1/-1;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:12px;border-radius:16px}
+.factory-order{flex-direction:column;background:#241b18;color:#ffe5a8;border:1px solid #eebc6a55}
+.factory-order>span{display:flex;gap:8px}
+.factory-order i{font-style:normal;padding:8px 10px;border-radius:10px;background:#ffffff18;font-size:22px}
+.factory-order i.current{background:#ffe2a0;color:#402719;box-shadow:0 0 0 3px #ffe2a044}
+.factory-belt{background:repeating-linear-gradient(90deg,#38291f,#38291f 18px,#4b3424 18px,#4b3424 36px);border:2px dashed #e6a85d}
+.factory-belt .cell{width:62px;max-width:18%;aspect-ratio:1}
+.factory-crates .pill{min-width:105px;background:linear-gradient(145deg,#ffe1a0,#c87a35);color:#432513}
+body[data-game="fruit-harvest"] #board{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:7px}
+body[data-game="fruit-harvest"] .cell.orchard-column{aspect-ratio:auto;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:7px 2px;background:linear-gradient(180deg,#d9f0a8,#679e52);border:2px solid #a9dc7d;border-radius:18px 18px 12px 12px}
+.orchard-stack{display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-start;gap:2px;min-height:180px}
+.orchard-stack i{font-style:normal;font-size:clamp(17px,5vw,27px);filter:drop-shadow(0 2px 2px #3458)}
+.harvest-next{font-weight:950;color:#fff1b4;background:#254d32;border-radius:12px;padding:10px}
+body[data-game="pack-and-basket"] #board{grid-template-columns:repeat(8,minmax(0,1fr))!important;gap:4px}
+body[data-game="pack-and-basket"] .cell{border-radius:7px;font-size:clamp(13px,4vw,25px)}
+.piece-rack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px;background:#2b211c;border-radius:16px}
+.piece-card{display:flex;min-width:0;flex-direction:column;align-items:center;gap:6px;border:1px solid #e9bd8266;border-radius:12px;padding:8px 3px;background:#5c402d;color:#fff0d4}
+.piece-card.primary{background:#e3ad65;color:#3a2516}
+.piece-preview{display:grid;grid-template-columns:repeat(4,12px);grid-template-rows:repeat(4,12px);gap:2px;min-height:54px;align-content:center;justify-content:center}
+.piece-preview i{display:block;border-radius:3px;background:linear-gradient(145deg,#fff0bd,#d88a45);box-shadow:inset 0 -2px 0 #955b32}
+.piece-card small{font-size:8px;font-weight:950}
+@media(max-width:420px){body[data-game="fruit-sort"] .cell.tube{min-height:165px}.tube-stack{min-height:120px}.tube-stack i{width:36px;height:27px;font-size:21px}.piece-preview{grid-template-columns:repeat(4,10px);grid-template-rows:repeat(4,10px)}#play{min-height:calc(100svh - 72px)}}
 </style></head><body><main class="shell"><header class="top"><button class="back" id="backFood" type="button">← FOOD GAMES</button><span class="brand">PUZZLE WORLD · FOOD</span><button class="back explore-back" id="backExplore" type="button">EXPLORE ↗</button></header><section class="hero"><h1>Food Collection</h1><p class="collection-copy">Match colourful fruit, sort harvests, clear triples, run the juice line, grow your orchard and pack your basket.</p><span class="collection-count">6 GAMES <i>•</i> 12 STAGES EACH</span></section><section class="grid" id="picker"></section><section class="panel hidden" id="play"><div class="stats"><span id="gameName">FRUIT MATCH</span><span id="stageLabel">STAGE 1 / 12</span><span id="movesLabel">MOVES 18</span></div><div class="stages" id="stages"></div><div class="message" id="message" aria-live="polite">Make your first move.</div><div class="board" id="board"></div><div class="message" id="tray"></div><div class="controls"><button class="pill" id="hint">HINT</button><button class="pill" id="restart">RESTART</button><button class="pill primary hidden" id="next">NEXT STAGE →</button></div></section></main><div class="win hidden" id="win"><div><div style="font-size:42px">🏆✨</div><h2 id="winTitle">Brilliant!</h2><p id="winText"></p><button class="pill primary" id="winNext">NEXT STAGE</button><button class="pill" id="winClose">BACK TO FOOD GAMES</button></div></div><script src="./rewards.js"></script><script src="./fruit-games.js?v=food-navigation-colours-20261216"></script></body></html>
