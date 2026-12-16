@@ -281,16 +281,11 @@ function finishSliding(won,reason){
 const FEATURED_GAMES=[
  {key:"falling",name:"Falling Block Puzzle",kicker:"GAMEPLAY SAMPLE · JEWEL BLOCKS",description:"Move and rotate glowing jewel shapes as they fall. Complete full lines and keep the board clear.",steps:["WATCH THE NEXT JEWEL SHAPE","MOVE AND ROTATE IT","CLEAR A COMPLETE LINE"]},
  {key:"sliding",name:"Sliding Puzzle",kicker:"GAMEPLAY SAMPLE · SLIDING PUZZLE",description:"Move neighbouring picture tiles into the empty space and rebuild the complete picture.",steps:["SLIDE A NEIGHBOURING TILE","THE EMPTY SPACE GUIDES EACH MOVE","RESTORE THE COMPLETE PICTURE"]},
- {key:"word",name:"Word Search Puzzle",kicker:"GAMEPLAY SAMPLE · WORD DISCOVERY",description:"Trace hidden words with your finger across, down and diagonally. Found words stay highlighted.",steps:["SCAN THE LETTER GRID","TRACE A HIDDEN WORD","FIND EVERY WORD IN THE LIST"]},
  {key:"jigsaw",name:"Jigsaw Puzzle",kicker:"GAMEPLAY SAMPLE · PICTURE ASSEMBLY",description:"Pick up loose picture pieces and fit their interlocking edges into matching spaces.",steps:["PICK UP A SHAPED PIECE","MATCH ITS EDGES TO THE BOARD","ASSEMBLE THE FULL PICTURE"]},
+ {key:"word",name:"Word Search Puzzle",kicker:"GAMEPLAY SAMPLE · WORD DISCOVERY",description:"Trace hidden words with your finger across, down and diagonally. Found words stay highlighted.",steps:["SCAN THE LETTER GRID","TRACE A HIDDEN WORD","FIND EVERY WORD IN THE LIST"]},
  {key:"rotation",name:"Rotation Lab",kicker:"GAMEPLAY SAMPLE · PICTURE ROTATION",description:"Restore a complete picture by turning each fragment through precise 90-degree steps. Every tile matters.",steps:["STUDY THE COMPLETE PICTURE","TURN MISALIGNED FRAGMENTS","RESTORE EVERY TILE"]},
- {key:"fruit-match",name:"Fruit Match",kicker:"FOOD COLLECTION · STAGE PUZZLE",description:"Swap adjacent fruit to make matches.",steps:["STUDY THE FRUIT BOARD","MAKE SMART MOVES","COMPLETE THE STAGE"]},
-{key:"fruit-sort",name:"Fruit Sort",kicker:"FOOD COLLECTION · STAGE PUZZLE",description:"Sort fruit into matching crates.",steps:["STUDY THE FRUIT BOARD","MAKE SMART MOVES","COMPLETE THE STAGE"]},
-{key:"fruit-triple-match",name:"Fruit Triple Match",kicker:"FOOD COLLECTION · STAGE PUZZLE",description:"Clear sets of three matching fruit tiles.",steps:["STUDY THE FRUIT BOARD","MAKE SMART MOVES","COMPLETE THE STAGE"]},
-{key:"juicy-factory",name:"Juicy Factory",kicker:"FOOD COLLECTION · STAGE PUZZLE",description:"Route fruit through a juice production line.",steps:["STUDY THE FRUIT BOARD","MAKE SMART MOVES","COMPLETE THE STAGE"]},
-{key:"fruit-harvest",name:"Fruit Harvest",kicker:"FOOD COLLECTION · STAGE PUZZLE",description:"Harvest target fruit from the orchard.",steps:["STUDY THE FRUIT BOARD","MAKE SMART MOVES","COMPLETE THE STAGE"]},
-{key:"pack-and-basket",name:"Pack and Basket",kicker:"FOOD COLLECTION · STAGE PUZZLE",description:"Fit fruit shapes into the basket.",steps:["STUDY THE FRUIT BOARD","MAKE SMART MOVES","COMPLETE THE STAGE"]},
- {key:"shape",name:"Shape Logic",kicker:"GAMEPLAY SAMPLE · VISUAL REASONING",description:"Read shape, colour, symmetry and rotation rules in a visual matrix, then choose the one missing piece.",steps:["STUDY THE MATRIX","COMPARE SHAPES AND COLOURS","SOLVE THE MISSING PIECE"]}
+ {key:"shape",name:"Shape Logic",kicker:"GAMEPLAY SAMPLE · VISUAL REASONING",description:"Read shape, colour, symmetry and rotation rules in a visual matrix, then choose the one missing piece.",steps:["STUDY THE MATRIX","COMPARE SHAPES AND COLOURS","SOLVE THE MISSING PIECE"]},
+ {key:"food",name:"Food Collection",kicker:"SIX GAMES · ONE FOOD COLLECTION",description:"Explore six fruit puzzle games: match fruit, sort crates, clear triples, run the juice factory, harvest and pack baskets.",steps:["MATCH AND SORT FRUIT","CLEAR TRIPLES AND RUN THE JUICE FACTORY","HARVEST FRUIT AND PACK THE BASKET"]}
 ];
 function renderFeaturedDemo(){
  const game=FEATURED_GAMES[featuredIndex],root=$("featureDemo");
@@ -307,7 +302,7 @@ function renderFeaturedDemo(){
  $("featuredDescription").textContent=game.description;
  $("featuredGame").setAttribute("aria-label","Play featured game: "+game.name);
  clearInterval(featuredTimer);clearTimeout(featuredTimer);featuredFrame=0;
- if(["fruit-match","fruit-sort","fruit-triple-match","juicy-factory","fruit-harvest","pack-and-basket"].includes(game.key)){root.innerHTML='<div class="fruit-feature-art"><span>🍓</span><span>🍊</span><span>🍇</span><span>🍍</span><span>🍐</span></div>';if(status)status.textContent="FOOD COLLECTION · SIX GAMES";return;}
+ if(game.key==="food"){const foods=[{icon:"🍓",name:"FRUIT MATCH",line:"SWAP ADJACENT FRUIT TO MAKE MATCHES"},{icon:"🍊",name:"FRUIT SORT",line:"SORT FRUIT INTO MATCHING TUBES"},{icon:"🍇",name:"FRUIT TRIPLE MATCH",line:"CLEAR EXPOSED SETS OF THREE"},{icon:"🍍",name:"JUICY FACTORY",line:"FULFIL ORDERS ON THE JUICE LINE"},{icon:"🍎",name:"FRUIT HARVEST",line:"DROP AND MERGE FRUIT IN THE ORCHARD"},{icon:"🍐",name:"PACK AND BASKET",line:"FIT SHAPES AND PACK THE BASKET"}];let tick=0;const draw=()=>{const shown=[foods[tick%6],foods[(tick+1)%6],foods[(tick+2)%6]];root.innerHTML='<div class="feature-demo-caption">FOOD COLLECTION · SIX DISTINCT PUZZLE GAMES</div><div class="fruit-feature-art">'+shown.map(f=>'<span>'+f.icon+'<small>'+f.name+'</small></span>').join('')+'</div><div class="feature-demo-progress"><span style="width:'+((tick+1)/6*100)+'%"></span></div>';if(status)status.textContent=foods[tick%6].line;};draw();featuredTimer=setInterval(()=>{tick++;if(tick>=6){clearInterval(featuredTimer);featuredTimer=setTimeout(nextFeatured,1300);return;}draw();},1100);return;}
  if(game.key==="sliding"){
   root.innerHTML='<div class="feature-demo-caption">ANIMALS · KINGFISHER DETAIL</div><div class="lion-demo-scene" id="lionDemoScene"><img class="lion-demo-whole" src="'+lion+'" alt="Complete Stage 1 lion picture"><div class="lion-demo-grid" id="lionDemoGrid"></div></div><div class="feature-demo-progress"><span id="lionDemoProgress"></span></div>';
   const scene=$("lionDemoScene"),grid=$("lionDemoGrid"),progress=$("lionDemoProgress");
@@ -431,7 +426,7 @@ function launchGame(game){
  if(game==="falling"){window.location.assign("./falling-block.html");return;}
  if(game==="rotation"){window.location.assign("./rotation-lab.html");return;}
  if(game==="shape"){window.location.assign("./shape-logic.html");return;}
- if(["fruit-match","fruit-sort","fruit-triple-match","juicy-factory","fruit-harvest","pack-and-basket"].includes(game)){window.location.assign("./fruit-games.html?game="+game);return;}
+ if(game==="food"){window.location.assign("./fruit-games.html");return;}if(["fruit-match","fruit-sort","fruit-triple-match","juicy-factory","fruit-harvest","pack-and-basket"].includes(game)){window.location.assign("./fruit-games.html?game="+game);return;}
 }
 const slideCollection=$("slideCollection");
 slideCollection.addEventListener("change",()=>{setActiveSlideCollection(slideCollection.value);openSliding(0);});
