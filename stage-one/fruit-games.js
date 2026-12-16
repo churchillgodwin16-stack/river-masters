@@ -11,7 +11,7 @@ let g=G[0],stage=1,moves=0,score=0,done=false,board=[],selected=null,history=[],
 const rand=n=>Math.floor(Math.random()*n),shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const clone=x=>JSON.parse(JSON.stringify(x));
 function timedStage(){return true}
-function stageSeconds(){return Math.max(60,110-stage*4)}
+function stageSeconds(){return Math.max(60,114-stage*4)}
 function matchGoalText(){if(matchMode==="score")return "REACH "+targetScore()+" POINTS";return "COLLECT "+matchRequired+" "+matchTargetFruit+" ("+matchCollected+"/"+matchRequired+")"}
 function objectiveText(){if(g.id==="fruit-match")return matchGoalText();if(g.id==="fruit-sort")return "SORT EVERY TUBE · "+moves+" MOVES LEFT";if(g.id==="fruit-triple-match")return "CLEAR ALL TRIPLES · TRAY "+tripleTray.length+"/7";if(g.id==="juicy-factory")return "SHIP "+factoryOrder.length+" ORDERS IN SEQUENCE";if(g.id==="fruit-harvest")return "GROW THE ORCHARD · "+score+" / "+(180+stage*70);return "CLEAR "+(1+Math.floor((stage-1)/4))+" ROWS/COLUMNS · "+packLines+" CLEARED"}
 function stopClock(){if(stageClock){clearInterval(stageClock);stageClock=null}}
