@@ -10,13 +10,13 @@ const $=id=>document.getElementById(id),qs=new URLSearchParams(location.search),
 let g=G[0],stage=1,moves=0,score=0,done=false,board=[],selected=null,history=[],sortTubes=[],factory=[],factoryOrder=[],harvestCols=[],packPieces=[],packBoard=[],tripleTray=[],tripleHidden=[],tripleTop=[],dragStart=null,dragHandled=false,audioCtx=null,stageClock=null,timeLeft=0,matchCollected=0,matchTargetFruit="",matchRequired=0,matchMode="collect",packLines=0,stageMovesStart=0;
 const rand=n=>Math.floor(Math.random()*n),shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const clone=x=>JSON.parse(JSON.stringify(x));
-function timedStage(){return stage%3===0}
-function stageSeconds(){return Math.max(55,105-stage*3)}
+function timedStage(){return true}
+function stageSeconds(){return Math.max(60,110-stage*4)}
 function matchGoalText(){if(matchMode==="score")return "REACH "+targetScore()+" POINTS";return "COLLECT "+matchRequired+" "+matchTargetFruit+" ("+matchCollected+"/"+matchRequired+")"}
 function objectiveText(){if(g.id==="fruit-match")return matchGoalText();if(g.id==="fruit-sort")return "SORT EVERY TUBE · "+moves+" MOVES LEFT";if(g.id==="fruit-triple-match")return "CLEAR ALL TRIPLES · TRAY "+tripleTray.length+"/7";if(g.id==="juicy-factory")return "SHIP "+factoryOrder.length+" ORDERS IN SEQUENCE";if(g.id==="fruit-harvest")return "GROW THE ORCHARD · "+score+" / "+(180+stage*70);return "CLEAR "+(1+Math.floor((stage-1)/4))+" ROWS/COLUMNS · "+packLines+" CLEARED"}
 function stopClock(){if(stageClock){clearInterval(stageClock);stageClock=null}}
 function startClock(){stopClock();timeLeft=timedStage()?stageSeconds():0;renderClock();if(!timedStage())return;stageClock=setInterval(()=>{if(done){stopClock();return}timeLeft--;renderClock();if(timeLeft<=0){stopClock();fail("TIME UP! The stage objective was not completed. Try a smarter plan.")}},1000)}
-function renderClock(){const el=$("movesLabel");if(!el)return;el.textContent=timedStage()?"TIME "+Math.floor(timeLeft/60)+":"+String(timeLeft%60).padStart(2,"0"):((g.id==="fruit-harvest"?"DROPS ":"MOVES ")+moves)}
+function renderClock(){const el=$("timerLabel");if(el)el.textContent="⏱ "+Math.floor(timeLeft/60)+":"+String(timeLeft%60).padStart(2,"0");const mv=$("movesLabel");if(mv)mv.textContent=(g.id==="fruit-harvest"?"DROPS ":"MOVES ")+moves;}
 
 function picker(){
  const root=$("picker");
