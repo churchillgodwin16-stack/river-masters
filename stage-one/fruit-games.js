@@ -10,6 +10,31 @@ const $=id=>document.getElementById(id),qs=new URLSearchParams(location.search),
 let g=G[0],stage=1,moves=0,score=0,done=false,board=[],selected=null,history=[],sortTubes=[],factory=[],factoryOrder=[],harvestCols=[],packPieces=[],packBoard=[],tripleTray=[],tripleHidden=[],tripleTop=[];
 const rand=n=>Math.floor(Math.random()*n),shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const clone=x=>JSON.parse(JSON.stringify(x));
+function picker(){
+ const root=$("picker");
+ root.innerHTML="";
+ G.forEach(game=>{
+  const card=document.createElement("button");
+  card.type="button";
+  card.className="game";
+  card.setAttribute("aria-label","Play "+game.name);
+  const art=document.createElement("span");
+  art.className="art";
+  art.textContent=game.e.slice(0,3).join(" ");
+  const title=document.createElement("strong");
+  title.textContent=game.name;
+  const desc=document.createElement("small");
+  desc.textContent=game.d;
+  const action=document.createElement("span");
+  action.className="pill primary";
+  action.style.display="inline-block";
+  action.style.margin="12px 12px 0";
+  action.textContent="PLAY · 12 STAGES →";
+  card.append(art,title,desc,action);
+  card.addEventListener("click",()=>start(game,1));
+  root.append(card);
+ });
+}
 function start(x,s){g=x;stage=Math.max(1,Math.min(12,s));moves=Math.max(10,26-stage);score=0;done=false;selected=null;history=[];board=[];sortTubes=[];factory=[];factoryOrder=[];harvestCols=[];packPieces=[];packBoard=[];tripleTray=[];tripleHidden=[];tripleTop=[];$("picker").classList.add("hidden");$("play").classList.remove("hidden");$("gameName").textContent=g.name.toUpperCase();$("stageLabel").textContent="STAGE "+stage+" / 12";$("next").classList.add("hidden");$("win").classList.add("hidden");setup();renderStages();draw();say(g.d);}
 function setup(){if(g.id==="fruit-match"){const n=7+Math.min(2,Math.floor((stage-1)/4));board=Array.from({length:49},()=>g.e[rand(n)]);for(let tries=0;tries<80&&findMatches().size;tries++)board=Array.from({length:49},()=>g.e[rand(n)]);moves=26-stage;return;}
 if(g.id==="fruit-sort"){const colors=3+Math.min(3,Math.floor((stage-1)/3)),items=shuffle(Array.from({length:colors},(_,c)=>Array(4).fill(g.e[c])).flat());sortTubes=Array.from({length:colors},(_,i)=>items.slice(i*4,i*4+4));sortTubes=shuffle(sortTubes);sortTubes.push([]);moves=42+stage*2;return;}
